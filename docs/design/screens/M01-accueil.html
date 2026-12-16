@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>M01 — Accueil</title>
+<link rel="stylesheet" href="_kit/bookgo.css">
+</head>
+<body>
+
+<section class="screen" data-state="normal">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Trouver un livre</h1>
+    <div class="section">
+      <label class="input"><i class="icon i-search_rounded" aria-hidden="true"></i><input placeholder="Titre ou auteur" aria-label="Rechercher par titre ou auteur"></label>
+      <div class="scroll-x">
+        <button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Tous</button>
+        <button class="chip">Roman</button>
+        <button class="chip">Développement personnel</button>
+        <button class="chip">Histoire</button>
+        <button class="chip">Jeunesse</button>
+      </div>
+    </div>
+    <div class="grid-2">
+      <a class="stack" href="#"><div class="cover" data-tone="1"><span>La Boîte à merveilles</span><small>Ahmed Sefrioui</small></div>
+        <div class="tight"><h2 class="body clamp-2">La Boîte à merveilles</h2><p class="supporting clamp-1">Ahmed Sefrioui</p><span class="status s-success">Disponible</span></div></a>
+      <a class="stack" href="#"><div class="cover" data-tone="2"><span>Atomic Habits</span><small>James Clear</small></div>
+        <div class="tight"><h2 class="body clamp-2">Atomic Habits</h2><p class="supporting clamp-1">James Clear</p><span class="status s-success">Disponible</span></div></a>
+      <a class="stack" href="#"><div class="cover" data-tone="4" dir="rtl" lang="ar"><span>الخبز الحافي</span><small>محمد شكري</small></div>
+        <div class="tight"><h2 class="body clamp-2" dir="rtl" lang="ar">الخبز الحافي</h2><p class="supporting clamp-1" dir="rtl" lang="ar">محمد شكري</p><span class="status s-success">Disponible</span></div></a>
+      <a class="stack" href="#"><div class="cover"><span>Vingt mille lieues sous les mers</span></div>
+        <div class="tight"><h2 class="body clamp-2">Vingt mille lieues sous les mers, édition intégrale illustrée</h2><p class="supporting clamp-1">Jules Verne</p><span class="status s-success">Disponible</span></div></a>
+    </div>
+  </main>
+  <nav class="tabs"><a class="tab" aria-current="page" href="#"><i class="icon i-home_rounded" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="chargement">
+  <div class="statusbar"></div>
+  <main class="content" aria-busy="true">
+    <h1 class="headline">Trouver un livre</h1>
+    <div class="section">
+      <label class="input"><i class="icon i-search_rounded" aria-hidden="true"></i><input placeholder="Titre ou auteur" aria-label="Rechercher par titre ou auteur"></label>
+      <div class="row"><span class="skel" style="width:80px;height:48px;border-radius:24px"></span><span class="skel" style="width:96px;height:48px;border-radius:24px"></span><span class="skel" style="width:112px;height:48px;border-radius:24px"></span></div>
+    </div>
+    <div class="grid-2">
+      <div class="stack"><span class="skel" style="aspect-ratio:2/3"></span><span class="skel" style="width:90%"></span><span class="skel" style="width:60%"></span></div>
+      <div class="stack"><span class="skel" style="aspect-ratio:2/3"></span><span class="skel" style="width:80%"></span><span class="skel" style="width:50%"></span></div>
+    </div>
+  </main>
+  <nav class="tabs"><a class="tab" aria-current="page" href="#"><i class="icon i-home_rounded" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="vide">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Trouver un livre</h1>
+    <div class="section">
+      <label class="input active"><i class="icon i-search_rounded" aria-hidden="true"></i><input value="Naguib Mahfouz" aria-label="Rechercher par titre ou auteur"></label>
+      <div class="scroll-x">
+        <button class="chip">Tous</button>
+        <button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Histoire</button>
+        <button class="chip">Roman</button>
+        <button class="chip">Jeunesse</button>
+      </div>
+    </div>
+    <div class="center">
+      <div class="tight"><h2 class="title">Aucun livre trouvé</h2><p class="supporting">Aucun résultat pour « Naguib Mahfouz » dans Histoire.</p></div>
+      <button class="btn btn-secondary">Effacer les filtres</button>
+    </div>
+  </main>
+  <nav class="tabs"><a class="tab" aria-current="page" href="#"><i class="icon i-home_rounded" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="erreur">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Trouver un livre</h1>
+    <label class="input"><i class="icon i-search_rounded" aria-hidden="true"></i><input placeholder="Titre ou auteur" aria-label="Rechercher par titre ou auteur"></label>
+    <div class="center">
+      <div class="tight"><h2 class="title">Connexion impossible</h2><p class="supporting">Vérifiez votre réseau, puis réessayez.</p></div>
+      <button class="btn btn-secondary">Réessayer</button>
+    </div>
+  </main>
+  <nav class="tabs"><a class="tab" aria-current="page" href="#"><i class="icon i-home_rounded" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+</body>
+</html>

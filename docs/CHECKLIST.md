@@ -1,0 +1,260 @@
+# BookGo — Plan de réalisation
+
+**Références :** PRD v1.2, SFD v1.0, TECHNICAL-SPEC v1.3, API-CONTRACTS v1.0, DATABASE v1.0, DESIGN v1.0
+
+Chaque jalon livre une fonctionnalité complète, du backend à l'écran. On termine un jalon avant de commencer le suivant.
+
+## Avancement
+
+- [ ] Jalon 0 — Préparation
+- [ ] Jalon 1 — Socle backend
+- [ ] Jalon 2 — Comptes et connexion
+- [ ] Jalon 3 — Livres
+- [ ] Jalon 4 — Emprunts
+- [ ] Jalon 5 — Livreurs
+- [ ] Jalon 6 — Demande de livraison et affectation
+- [ ] Jalon 7 — Collecte, remise et paiement
+- [ ] Jalon 8 — Retour, annulation et signalement
+- [ ] Jalon 9 — Administration web
+- [ ] Jalon 10 — Recette finale
+
+## Règles
+
+1. Cocher une case seulement quand sa définition de « terminé » est remplie, dans la même modification que le code.
+2. Cocher un jalon ci-dessus seulement quand toutes ses cases sont cochées.
+3. Si une vérification n'a pas pu être faite, laisser la case vide et écrire la raison à côté.
+4. Si une case cochée ne fonctionne plus, la décocher.
+
+### Terminé, pour un écran Flutter
+
+1. La maquette est faite avec le skill `bookgo-screens` et validée par l'équipe.
+2. Le code suit le skill `flutter-apply-architecture-best-practices`, avec Riverpod comme indiqué dans `CLAUDE.md`.
+3. Les tests du repository, du ViewModel et de l'écran passent, y compris les états chargement, vide et erreur.
+4. **Le rendu a été regardé :** des captures de l'écran Flutter réel, à 360 px, à 412 px et avec le texte à 200 %, correspondent à la maquette. Les tests « golden » de Flutter peuvent les produire sans appareil.
+5. `flutter analyze` ne signale rien et `flutter test` passe en entier.
+
+### Terminé, pour le backend
+
+1. Les règles métier et les droits d'accès sont testés, y compris les refus.
+2. Les routes, champs et codes d'erreur correspondent à `API-CONTRACTS.md` et à la documentation OpenAPI.
+3. Les migrations s'exécutent sur une base PostgreSQL vide et Hibernate valide le schéma.
+4. `./mvnw verify` passe dans le service.
+
+### Terminé, pour un jalon
+
+1. Toutes ses cases sont cochées et les tests des jalons précédents passent toujours.
+2. Son scénario de vérification a été exécuté avec l'application mobile (ou web) et le vrai backend, pas avec des données simulées.
+3. `CLAUDE.md` décrit l'état réel du projet et les commandes qui fonctionnent.
+
+## Jalon 0 — Préparation
+
+- [x] Projet Flutter créé, avec thème, client API, stockage du jeton et routeur ; analyse, tests et build Android réussis
+- [x] Guide de design et skill de maquettes
+- [ ] Police Figtree intégrée à l'application à la place de Roboto
+- [ ] Application lancée sur un téléphone ou un émulateur
+- [ ] Docker démarré, dans une version compatible avec `TECH-STACK.md`
+- [ ] Java 21 utilisé pour le backend
+- [ ] Version de Flutter décidée : 3.50.3 comme prévu, ou 3.47.7 comme installé
+- [x] Premier commit Git
+
+### Décisions à prendre
+
+Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqué ; une fois pris, l'écrire dans le document concerné.
+
+| Sujet | Proposition | Avant le |
+|---|---|---|
+| Durée du jeton | 30 minutes, sans renouvellement | Jalon 2 |
+| Catégories et états des livres | Liste courte fixe ; états NEW, GOOD, USED, WORN | Jalon 3 |
+| Couverture | PNG, JPEG ou WebP, 5 Mo maximum | Jalon 3 |
+| Données manquantes dans l'API (`DESIGN.md`, section 11) | Ajouter le livre et le nom de l'emprunteur à `BorrowingDto`, le livre et le nom du livreur à `DeliveryDto` | Jalon 4 |
+| Durée d'emprunt | Aucune date limite dans le MVP | Jalon 4 |
+| Prix minimum initial | 10,00 MAD | Jalon 6 |
+| Codes | Six chiffres, 5 essais | Jalon 6 |
+| Outils React | Vite et TypeScript | Jalon 9 |
+
+## Jalon 1 — Socle backend
+
+- [ ] `config-server` : lit `backend/config-repo/` et distribue la configuration (8888)
+- [ ] `backend/config-repo/` : un fichier commun et un fichier par service, sans aucun secret
+- [ ] `discovery-server` : registre Eureka (8761)
+- [ ] `api-gateway` : routes publiques déclarées une par une, CORS, `/internal/**` inaccessible (8080)
+- [ ] `user-service`, `book-service` et `delivery-service` : squelettes en couches, configurés par le Config Server et enregistrés dans Eureka
+- [ ] PostgreSQL : trois bases, avec un utilisateur limité par base
+- [ ] `docker-compose.yml` avec tags d'images explicites, volumes et ordre de démarrage (Config Server, Eureka, puis le reste), et `.env.example`
+- [ ] Format d'erreur commun et documentation OpenAPI dans chaque service
+- [ ] Tests d'intégration sur un vrai PostgreSQL, car les index uniques partiels en dépendent
+- [ ] Les tests de chaque service passent sans Config Server démarré
+- [ ] **Vérification :** `docker compose up --build` démarre tout, chaque service reçoit sa configuration du Config Server, les trois services apparaissent dans Eureka et une route `/internal` appelée par la Gateway est refusée
+
+## Jalon 2 — Comptes et connexion
+
+- [ ] Décision prise : durée du jeton
+
+**Backend (user-service)**
+- [ ] Migration `V1__create_users_and_roles.sql`
+- [ ] Inscription : crée toujours un MEMBER, email unique, mot de passe haché avec BCrypt
+- [ ] Connexion et JWT, avec vérification dans la Gateway et dans les services
+- [ ] Consultation et modification de son profil ; compte suspendu refusé
+- [ ] Création contrôlée du premier compte ADMIN
+- [ ] Endpoint interne `/internal/users/{id}`, avec identifiants de service
+
+**Mobile**
+- [ ] S01 — Connexion
+- [ ] S02 — Inscription
+- [ ] S03 — Profil et déconnexion
+- [ ] Redirection selon la session ; retour à la connexion quand le jeton expire
+
+**Vérification**
+- [ ] TEST-01 : inscription puis connexion d'un membre sur l'application
+
+## Jalon 3 — Livres
+
+- [ ] Décision prise : catégories, états du livre et limites de la couverture
+
+**Backend (book-service)**
+- [ ] Migration `V1__create_books.sql`
+- [ ] Publication, modification et retrait logique, réservés au propriétaire
+- [ ] Catalogue paginé, recherche par titre ou auteur, filtre par catégorie, `owner=me`
+- [ ] Couverture : contrôle du format et de la taille, nom généré par le serveur, volume persistant
+
+**Mobile**
+- [ ] Barre d'onglets de l'espace membre
+- [ ] M01 — Accueil (maquette dessinée, à valider)
+- [ ] M02 — Détail du livre
+- [ ] M03 — Ma bibliothèque
+- [ ] M04 — Ajouter ou modifier un livre, avec reprise si l'envoi de la photo échoue
+
+**Vérification**
+- [ ] TEST-02 : un membre publie un livre avec sa photo, un autre le trouve par recherche
+
+## Jalon 4 — Emprunts
+
+- [ ] Décision prise : données manquantes dans l'API et durée d'emprunt
+
+**Backend (book-service)**
+- [ ] Migration `V2__create_borrowings.sql`, avec l'index unique partiel sur `book_id`
+- [ ] Demande d'emprunt : refus pour son propre livre, réutilisation d'une demande déjà en attente
+- [ ] Acceptation : livre et emprunt mis à jour dans une seule transaction, avec verrou
+- [ ] Refus, annulation sans mission liée, liste et détail selon le rôle
+- [ ] Test de concurrence : deux acceptations simultanées, une seule réussit
+
+**Mobile**
+- [ ] Demande d'emprunt depuis M02
+- [ ] M05 — Mes emprunts
+- [ ] M06 — Détail de l'emprunt : vues propriétaire et emprunteur
+
+**Vérification**
+- [ ] TEST-03 : demande, acceptation, puis livre affiché « Réservé »
+
+## Jalon 5 — Livreurs
+
+**Backend (user-service)**
+- [ ] Migration `V2__create_drivers.sql`
+- [ ] Candidature : un seul profil par compte
+- [ ] Approbation ou refus par un ADMIN ; l'approbation ajoute DRIVER et conserve MEMBER, dans la même transaction
+- [ ] Disponibilité, réservée aux livreurs approuvés et actifs
+- [ ] Endpoints internes d'éligibilité, dont la recherche par compte (`by-user`)
+
+**Mobile**
+- [ ] M09 — Candidature livreur et suivi de la réponse
+- [ ] Passage entre l'espace membre et l'espace livreur, et barre d'onglets livreur
+
+**Vérification**
+- [ ] TEST-05 : candidature envoyée, approuvée par l'API d'administration, espace livreur accessible après reconnexion
+
+## Jalon 6 — Demande de livraison et affectation
+
+- [ ] Décision prise : prix minimum initial et règles des codes
+
+**Backend**
+- [ ] Migrations `V1`, `V2` et `V3` de delivery-service
+- [ ] Consultation et modification du prix minimum
+- [ ] Book Service : `reserve-delivery` et `sync`, idempotents
+- [ ] Création d'une mission avec `Idempotency-Key`, sous l'UUID réservé ; prix figés ; prix inférieur au minimum refusé
+- [ ] `pending_sync` écrit dans la transaction locale et tâche planifiée de reprise
+- [ ] Missions disponibles sans adresse précise, refus sans effet pour les autres livreurs
+- [ ] Acceptation par mise à jour conditionnelle ; `driver_id` contient `drivers.id`
+- [ ] Deux codes chiffrés générés à l'affectation ; chaque membre ne lit que le sien, jamais le livreur ni l'administrateur
+- [ ] Test de concurrence : deux livreurs acceptent, un seul obtient la mission
+- [ ] Test de reprise : Book Service arrêté puis relancé, sans doublon
+
+**Mobile**
+- [ ] M07 — Demande de livraison
+- [ ] M08 — Suivi de livraison, avec le code
+- [ ] L01 — Accueil livreur et disponibilité
+- [ ] L02 — Détail de la mission
+
+**Vérification**
+- [ ] TEST-04 : un prix inférieur au minimum est refusé
+- [ ] TEST-06 : une mission n'est affectée qu'à un seul livreur
+
+## Jalon 7 — Collecte, remise et paiement
+
+**Backend (delivery-service)**
+- [ ] Vérification de la collecte, départ, vérification de la remise, dans cet ordre uniquement
+- [ ] Code incorrect sans changement de statut, usage unique, blocage après le nombre d'essais, aucun code dans les journaux
+- [ ] Remise aller : `OUTBOUND_RECEIVED` rend l'emprunt et le livre BORROWED, même sans paiement
+- [ ] Paiement simulé du montant figé, enregistré une seule fois, puis mission COMPLETED
+- [ ] Échec de mission : le livre reste indisponible
+
+**Mobile**
+- [ ] L03 — Mission en cours, une étape à la fois
+- [ ] L04 — Historique
+- [ ] M06 et M08 à jour après la remise
+
+**Vérification**
+- [ ] TEST-07 : codes faux et codes justes, à la collecte et à la remise
+- [ ] TEST-08 : paiement simulé enregistré une seule fois
+
+## Jalon 8 — Retour, annulation et signalement
+
+**Backend**
+- [ ] Mission RETURN : adresses et participants inversés, emprunt RETURNING
+- [ ] Remise retour : `RETURN_RECEIVED` termine l'emprunt et rend le livre AVAILABLE
+- [ ] Annulation d'une mission avant affectation, puis de l'emprunt ; réservation libérée seulement après la mission
+- [ ] Création et liste des signalements, réservées aux participants
+
+**Mobile**
+- [ ] « Organiser le retour » depuis M06, avec M07 et M08
+- [ ] Annulation d'une mission et d'un emprunt
+- [ ] M10 — Signalement, accessible depuis M06, M08 et L03
+
+**Vérification**
+- [ ] TEST-09 : retour complet, avec un autre livreur que l'aller
+- [ ] TEST-10 : le livre restitué peut être emprunté à nouveau
+
+## Jalon 9 — Administration web
+
+`DESIGN.md` et le skill `bookgo-screens` ne couvrent pas ces écrans.
+
+- [ ] Décision prise : outils React
+
+**Backend**
+- [ ] Listes d'administration : comptes, candidatures, emprunts, livraisons, signalements
+- [ ] Suspension d'un compte et traitement d'un signalement
+
+**Web**
+- [ ] Projet React créé, avec `package-lock.json`, tests et règles de design
+- [ ] Connexion réservée au rôle ADMIN
+- [ ] A01 — Utilisateurs
+- [ ] A02 — Livreurs
+- [ ] A03 — Supervision, sans aucun code de vérification
+- [ ] A04 — Tarification
+- [ ] A05 — Signalements
+
+**Vérification**
+- [ ] TEST-11 : un membre signale un problème, l'administrateur le traite
+- [ ] Un nouveau prix minimum ne change pas les missions existantes
+- [ ] Chaque écran a été regardé dans le navigateur, avec les états chargement, vide et erreur
+
+## Jalon 10 — Recette finale
+
+- [ ] TEST-12 : pour chaque rôle, les accès interdits sont refusés
+- [ ] TEST-01 à TEST-12 rejoués à la suite, en partant de bases vides
+- [ ] Parcours complet aller et retour sur un téléphone, avec deux membres et deux livreurs
+- [ ] Données conservées après le redémarrage de Docker
+- [ ] Aucun secret, mot de passe ou code dans Git ou dans les journaux
+- [ ] Application lancée sur iOS, ou choix de présenter uniquement Android
+- [ ] Données de démonstration prêtes pour la soutenance
+- [ ] `README.md` : installation testée en suivant uniquement ses instructions
+- [ ] Documents et OpenAPI conformes au code livré

@@ -1,0 +1,48 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+key.properties
+.claude/settings.local.json
+
+# Java / Maven (backend)
+target/
+*.class
+*.log
+hs_err_pid*
+
+# Flutter / Dart (mobile)
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+/mobile/build/
+/mobile/coverage/
+/mobile/android/.gradle/
+/mobile/android/local.properties
+/mobile/android/app/debug/
+/mobile/android/app/profile/
+/mobile/android/app/release/
+/mobile/ios/Pods/
+/mobile/ios/.symlinks/
+/mobile/ios/Flutter/ephemeral/
+/mobile/ios/Flutter/Generated.xcconfig
+/mobile/ios/Flutter/flutter_export_environment.sh
+xcuserdata/
+
+# Node / React (admin)
+node_modules/
+/admin/dist/
+/admin/build/
+/admin/coverage/
+
+# IDE and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store

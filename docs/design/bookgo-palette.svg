@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="660" viewBox="0 0 880 660" role="img" aria-labelledby="title"><title id="title">BookGo light palette</title>
+<rect x="0" y="0" width="880" height="660" rx="0" fill="#FFFFFF" stroke="none"/>
+<rect x="24" y="24" width="832" height="152" rx="24" fill="#FFE58F" stroke="none"/>
+<text x="52" y="73" font-family="Roboto, Helvetica, sans-serif" font-size="28" font-weight="600" fill="#252A34">BookGo</text>
+<text x="52" y="140" font-family="Roboto, Helvetica, sans-serif" font-size="46" font-weight="600" fill="#252A34">Sunshine palette</text>
+<rect x="40" y="202" width="56" height="42" rx="8" fill="#FFE58F" stroke="none"/>
+<text x="112" y="228" font-family="Roboto, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#252A34">Primary</text>
+<text x="310" y="228" font-family="Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#252A34">#FFE58F</text>
+<rect x="40" y="270" width="56" height="42" rx="8" fill="#FFF4CC" stroke="none"/>
+<text x="112" y="296" font-family="Roboto, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#252A34">Primary container</text>
+<text x="310" y="296" font-family="Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#252A34">#FFF4CC</text>
+<rect x="40" y="338" width="56" height="42" rx="8" fill="#252A34" stroke="none"/>
+<text x="112" y="364" font-family="Roboto, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#252A34">On primary</text>
+<text x="310" y="364" font-family="Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#252A34">#252A34</text>
+<rect x="40" y="406" width="56" height="42" rx="8" fill="#FFFFFF" stroke="#D4D7DC"/>
+<text x="112" y="432" font-family="Roboto, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#252A34">Background</text>
+<text x="310" y="432" font-family="Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#252A34">#FFFFFF</text>
+<rect x="40" y="474" width="56" height="42" rx="8" fill="#F7F8FA" stroke="#D4D7DC"/>
+<text x="112" y="500" font-family="Roboto, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#252A34">Surface</text>
+<text x="310" y="500" font-family="Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#252A34">#F7F8FA</text>
+<rect x="40" y="542" width="56" height="42" rx="8" fill="#252A34" stroke="none"/>
+<text x="112" y="568" font-family="Roboto, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#252A34">Primary text</text>
+<text x="310" y="568" font-family="Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#252A34">#252A34</text>
+<rect x="460" y="202" width="56" height="42" rx="8" fill="#626671" stroke="none"/>
+<text x="532" y="228" font-family="Roboto, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#252A34">Secondary text</text>
+<text x="730" y="228" font-family="Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#252A34">#626671</text>
+<rect x="460" y="270" width="56" height="42" rx="8" fill="#B45309" stroke="none"/>
+<text x="532" y="296" font-family="Roboto, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#252A34">Pending</text>
+<text x="730" y="296" font-family="Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#252A34">#B45309</text>
+<rect x="460" y="338" width="56" height="42" rx="8" fill="#2563EB" stroke="none"/>
+<text x="532" y="364" font-family="Roboto, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#252A34">In progress</text>
+<text x="730" y="364" font-family="Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#252A34">#2563EB</text>
+<rect x="460" y="406" width="56" height="42" rx="8" fill="#16A34A" stroke="none"/>
+<text x="532" y="432" font-family="Roboto, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#252A34">Success</text>
+<text x="730" y="432" font-family="Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#252A34">#16A34A</text>
+<rect x="460" y="474" width="56" height="42" rx="8" fill="#DC2626" stroke="none"/>
+<text x="532" y="500" font-family="Roboto, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#252A34">Error</text>
+<text x="730" y="500" font-family="Roboto, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#252A34">#DC2626</text>
+</svg>

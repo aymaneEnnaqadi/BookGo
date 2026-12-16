@@ -1,0 +1,109 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project state
+
+BookGo is a book-lending app for Morocco (a PFA, final-year student project): members lend physical books for free, and drivers deliver and return them for a fee proposed by the borrower.
+
+**The repo contains specifications and the base of the mobile app.** `mobile/` has the theme, API client, token storage and router; its login screen is a placeholder and no feature is built yet. `admin/` and the `backend/*` service directories are empty, `backend/config-server/`, `backend/config-repo/` and `backend/discovery-server/` (required by the spec) do not exist yet, and `README.md` and `docker-compose.yml` are empty files. Only `mobile/` can be built, linted and tested. When you scaffold a component, replace the matching line under "Commands" with what actually works.
+
+The docs are in French. User-facing text and API error `message` values are French; identifiers, enum values and JSON fields are English.
+
+## Delivery plan
+
+`docs/CHECKLIST.md` is the plan and the record of progress, in milestones (« jalons ») 0 to 10. For any implementation work:
+
+1. Read it first. Work on the first unfinished milestone unless the user asks for something else.
+2. For every Flutter task, invoke the `flutter-apply-architecture-best-practices` skill before writing code. For a screen without an approved mockup, use `bookgo-screens` first.
+3. An item is done only when its tests pass **and**, for a screen, you have looked at pictures of the real Flutter rendering and they match the mockup. The full definitions are in the checklist.
+4. Check the item (`[x]`) in the same change as the code. Check the milestone under « Avancement » only when all its items are checked.
+5. If something could not be verified, leave it unchecked, write why next to it, and tell the user.
+
+## Where to look
+
+| Question | Source |
+|---|---|
+| What to build next, what is done | `docs/CHECKLIST.md` |
+| Scope, what is excluded from the MVP | `docs/PRD.md` |
+| Business rules, statuses, validation scenarios TEST-01 to TEST-12 | `docs/SFD.md` |
+| Architecture, layers, folder structure, ports | `docs/TECHNICAL-SPEC.md` |
+| Routes, DTOs, access rules, error codes, internal APIs | `docs/API-CONTRACTS.md` |
+| Tables, constraints, indexes, migration file names | `docs/DATABASE.md` |
+| Versions | `docs/TECH-STACK.md` |
+| Screen IDs (S/M/L/A) and navigation | `docs/SCREEN-INVENTORY.md` |
+| How to design each screen, status labels, contrast rules | `docs/DESIGN.md` |
+| Screen mockups (made with the `bookgo-screens` skill) | `docs/design/screens/` |
+| Design tokens (light mode only) | `docs/design/bookgo-tokens.json` |
+
+`API-CONTRACTS.md` and `DATABASE.md` are more detailed than `TECHNICAL-SPEC.md` on endpoints and schema. If an implementation changes a route or DTO, update `API-CONTRACTS.md` and the OpenAPI docs with it.
+
+Both end with a "Points à valider" section: token lifetime, verification code format and attempts, cover limits, initial minimum price, and loan duration are proposals, not decisions.
+
+## Commands
+
+Only the mobile commands work today. The others follow from the chosen stack and apply once each component is scaffolded:
+
+- Backend service (Maven Wrapper): `./mvnw spring-boot:run`, `./mvnw verify`; single test: `./mvnw test -Dtest=ClassName#methodName`
+- Mobile, from `mobile/`: `flutter run`, `flutter analyze`, `flutter test`; single test: `flutter test path/to/file_test.dart --plain-name "test name"`. The API defaults to port 8080 on the host machine; for a physical device add `--dart-define=API_BASE_URL=http://<computer-ip>:8080/api/v1` to `flutter run`
+- Full backend stack: `docker compose up --build`
+
+The admin scripts depend on the React tooling, which has not been chosen.
+
+## Architecture
+
+Flutter (members and drivers) and React (admins) call only the API Gateway, at `/api/v1`. The gateway routes to three Spring Boot services through Eureka. Public routes are declared explicitly, so `/internal/**` endpoints are never reachable through it.
+
+| Component | Port | Database | Source of truth for |
+|---|---|---|---|
+| config-server | 8888 | none | configuration of the other services, read from `backend/config-repo/` |
+| discovery-server | 8761 | none | service registry |
+| api-gateway | 8080 | none | JWT check, CORS, routing |
+| user-service | 8081 | `users_db` | accounts, roles, driver applications and availability; issues JWTs |
+| book-service | 8082 | `books_db` | books, borrowings, cover images (Docker volume) |
+| delivery-service | 8083 | `deliveries_db` | missions, codes, pricing, simulated payments, incidents |
+
+Configuration is centralized. Each service's own `application.yml` holds only its name and the config server address; everything else goes in `backend/config-repo/` (`application.yml` for shared settings, `<service>.yml` for each service). Never write a secret there: use `${VARIABLE}` references filled from the environment. Startup order is config-server, discovery-server, then the rest. Tests must run without a config server.
+
+One PostgreSQL container hosts the three databases, each with its own restricted user. References between services are plain UUIDs with no foreign key, validated by calling the owning service.
+
+Business services are layered: `controller` → `service` interface (`IBookService`) → `service/impl` (`BookServiceImpl`) → `repository`, with DTOs and mappers at the boundary. Flyway owns the schema; Hibernate only validates it. Flutter is layered MVVM: `lib/data/{models,repositories,services}`, `lib/domain/{models,use_cases}` (use cases optional) and `lib/ui/{core,features/<feature>/{view_models,views}}`, with Riverpod, dio and go_router. It follows `.agents/skills/flutter-apply-architecture-best-practices/SKILL.md`, except that ViewModels are Riverpod `Notifier`/`AsyncNotifier` classes, not `ChangeNotifier`, and providers do the dependency injection.
+
+Kafka, Redis, Kubernetes, Elasticsearch, CQRS, event sourcing and distributed transactions are explicitly excluded. Do not add technology without a justification.
+
+### The cross-service delivery flow
+
+This is the hardest part of the system and is spread across four docs.
+
+1. The owner accepts a borrowing. Book Service locks the book and updates book and borrowing in one transaction. A partial unique index on `book_id` (ACCEPTED, BORROWED, RETURNING) guarantees a single active borrowing.
+2. The borrower creates a mission with an `Idempotency-Key`. Delivery Service first reserves the mission UUID with Book Service (`reserve-delivery`), then creates the mission under that same UUID.
+3. A driver accepts through a conditional `PENDING → ASSIGNED` update, so only one concurrent acceptance succeeds. Two codes (pickup and delivery) are then generated and stored encrypted.
+4. The driver enters the codes shown by the sender and the recipient: `ASSIGNED → PICKED_UP → IN_TRANSIT → DELIVERED`. Recording the simulated payment moves the mission to `COMPLETED`.
+5. Changes that Book Service must know about are written to `pending_sync` in the same local transaction as the change itself, then sent to `/internal/borrowings/{id}/sync`. A scheduled task retries them. Handlers must be idempotent; permanent business conflicts are reported, not retried.
+
+| Sync event | Effect in Book Service |
+|---|---|
+| `DELIVERY_CREATED` for a RETURN | borrowing `RETURNING`, book stays `BORROWED` |
+| `OUTBOUND_RECEIVED` | borrowing and book `BORROWED` |
+| `RETURN_RECEIVED` | borrowing `COMPLETED`, book `AVAILABLE` |
+| `DELIVERY_CANCELLED` | releases the reservation or the return link |
+
+### Rules that are easy to get wrong
+
+- The borrowing status follows the verified handover, not the payment. A borrowing can be `BORROWED` while its mission is still `DELIVERED` and unpaid.
+- `deliveries.driver_id` references `drivers.id`, not `users.id`. Resolve it from the authenticated user through the `by-user` eligibility endpoint.
+- Derive actors, payer and payment amount on the server; never accept them from the client. The borrower always pays, for both outbound and return.
+- The minimum and proposed prices are frozen in the mission at confirmation. Later admin changes do not affect it, and drivers cannot change the price.
+- A driver refusing a mission changes nothing: it stays available to the others.
+- A `FAILED` mission is not replaced automatically, and the book stays unavailable. Only `CANCELLED` missions are excluded from the unique `(borrowing_id, type)` index.
+- Drivers never see the expected code, admins never receive codes, and codes are never logged. Before assignment, drivers get only `DeliverySummaryDto`, without precise addresses.
+- Approving a driver adds `DRIVER` and keeps `MEMBER`. Public registration always creates `MEMBER`.
+- Money is `BigDecimal` / `NUMERIC(10,2)` and travels in JSON as a string (`"15.00"`).
+
+## Versions
+
+Let the Spring Boot and Spring Cloud BOMs manage the versions they cover; do not override them individually. Use explicit Docker image tags, never `latest`, and commit lockfiles (`pubspec.lock`, `package-lock.json`).
+
+## Design
+
+Penpot work follows `AGENTS.md`. Use the semantic tokens in `docs/design/bookgo-tokens.json` rather than raw values. `taste/bookgo/` holds a vendored design-canvas runtime (`canvas.js`, `annotate.js`) that should not be edited; its content belongs in an `index.html` that does not exist yet.
