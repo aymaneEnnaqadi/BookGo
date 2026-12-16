@@ -1,0 +1,12 @@
+# Replaces the main application.yml in tests, so they run without a config server.
+# The settings still come from the real files of backend/config-repo.
+spring:
+  application:
+    name: discovery-server
+  config:
+    import:
+      - file:../config-repo/application.yml
+      - file:../config-repo/discovery-server.yml
+  cloud:
+    config:
+      enabled: false

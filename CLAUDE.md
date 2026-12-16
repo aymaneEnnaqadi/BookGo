@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 BookGo is a book-lending app for Morocco (a PFA, final-year student project): members lend physical books for free, and drivers deliver and return them for a fee proposed by the borrower.
 
-**The repo contains specifications, the base of the mobile app and the config server.** `mobile/` has the theme, API client, token storage and router; its login screen is a placeholder and no feature is built yet. `backend/config-server/` works and serves `backend/config-repo/`, whose service files hold only ports and database settings so far. `admin/` and the other `backend/*` service directories are empty, `backend/discovery-server/` (required by the spec) does not exist yet, and `README.md` and `docker-compose.yml` are empty files. Only `mobile/` and `backend/config-server/` can be built and tested. When you scaffold a component, replace the matching line under "Commands" with what actually works.
+**The repo contains specifications, the base of the mobile app, the config server and the discovery server.** `mobile/` has the theme, API client, token storage and router; its login screen is a placeholder and no feature is built yet. `backend/config-server/` works and serves `backend/config-repo/`, whose service files hold only ports and database settings so far. `backend/discovery-server/` works and takes its settings from the config server. `admin/` and the other `backend/*` service directories are empty, and `README.md` and `docker-compose.yml` are empty files. Only `mobile/`, `backend/config-server/` and `backend/discovery-server/` can be built and tested. When you scaffold a component, replace the matching line under "Commands" with what actually works.
 
 The docs are in French. User-facing text and API error `message` values are French; identifiers, enum values and JSON fields are English.
 
@@ -42,7 +42,7 @@ Both end with a "Points à valider" section: token lifetime, verification code f
 
 ## Commands
 
-The mobile commands work today, and the backend ones work in `backend/config-server/`. The others follow from the chosen stack and apply once each component is scaffolded:
+The mobile commands work today, and the backend ones work in `backend/config-server/` and `backend/discovery-server/`. The others follow from the chosen stack and apply once each component is scaffolded:
 
 - Backend service (Maven Wrapper, from the service's directory). The build refuses any Java other than 21; on macOS run `export JAVA_HOME=$(/usr/libexec/java_home -v 21)` first: `./mvnw spring-boot:run`, `./mvnw verify`; single test: `./mvnw test -Dtest=ClassName#methodName`
 - Mobile, from `mobile/`: `flutter run`, `flutter analyze`, `flutter test`; single test: `flutter test path/to/file_test.dart --plain-name "test name"`. The API defaults to port 8080 on the host machine; for a physical device add `--dart-define=API_BASE_URL=http://<computer-ip>:8080/api/v1` to `flutter run`
@@ -63,7 +63,7 @@ Flutter (members and drivers) and React (admins) call only the API Gateway, at `
 | book-service | 8082 | `books_db` | books, borrowings, cover images (Docker volume) |
 | delivery-service | 8083 | `deliveries_db` | missions, codes, pricing, simulated payments, incidents |
 
-Configuration is centralized. Each service's own `application.yml` holds only its name and the config server address; everything else goes in `backend/config-repo/` (`application.yml` for shared settings, `<service>.yml` for each service). Never write a secret there: use `${VARIABLE}` references filled from the environment. Startup order is config-server, discovery-server, then the rest. Tests must run without a config server.
+Configuration is centralized. Each service's own `application.yml` holds only its name and the config server address; everything else goes in `backend/config-repo/` (`application.yml` for shared settings, `<service>.yml` for each service). Never write a secret there: use `${VARIABLE}` references filled from the environment. Startup order is config-server, discovery-server, then the rest. Tests must run without a config server: each service has a `src/test/resources/application.yml` that replaces the main one and imports the real `config-repo` files.
 
 One PostgreSQL container hosts the three databases, each with its own restricted user. References between services are plain UUIDs with no foreign key, validated by calling the owning service.
 

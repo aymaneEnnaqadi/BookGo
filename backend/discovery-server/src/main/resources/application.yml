@@ -1,0 +1,13 @@
+# Only the name and how to reach the config server.
+# Everything else is in backend/config-repo/discovery-server.yml.
+spring:
+  application:
+    name: discovery-server
+  config:
+    import: "configserver:${CONFIG_SERVER_URL:http://localhost:8888}"
+  cloud:
+    config:
+      # Retry while the config server starts, then stop with an error.
+      fail-fast: true
+      retry:
+        max-attempts: 10

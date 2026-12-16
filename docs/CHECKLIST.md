@@ -76,7 +76,7 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 
 - [x] `config-server` : lit `backend/config-repo/` et distribue la configuration (8888)
 - [ ] `backend/config-repo/` : un fichier commun et un fichier par service, sans aucun secret
-- [ ] `discovery-server` : registre Eureka (8761)
+- [x] `discovery-server` : registre Eureka (8761)
 - [ ] `api-gateway` : routes publiques déclarées une par une, CORS, `/internal/**` inaccessible (8080)
 - [ ] `user-service`, `book-service` et `delivery-service` : squelettes en couches, configurés par le Config Server et enregistrés dans Eureka
 - [ ] PostgreSQL : trois bases, avec un utilisateur limité par base
