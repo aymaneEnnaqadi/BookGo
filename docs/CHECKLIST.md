@@ -63,7 +63,6 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 
 | Sujet | Proposition | Avant le |
 |---|---|---|
-| Durée du jeton | 30 minutes, sans renouvellement | Jalon 2 |
 | Catégories et états des livres | Liste courte fixe ; états NEW, GOOD, USED, WORN | Jalon 3 |
 | Couverture | PNG, JPEG ou WebP, 5 Mo maximum | Jalon 3 |
 | Données manquantes dans l'API (`DESIGN.md`, section 11) | Ajouter le livre et le nom de l'emprunteur à `BorrowingDto`, le livre et le nom du livreur à `DeliveryDto` | Jalon 4 |
@@ -88,7 +87,7 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 
 ## Jalon 2 — Comptes et connexion
 
-- [ ] Décision prise : durée du jeton
+- [x] Décision prise : le jeton dure 3 heures, sans renouvellement
 
 **Backend (user-service)**
 - [ ] Migration `V1__create_users_and_roles.sql`

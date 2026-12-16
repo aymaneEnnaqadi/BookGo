@@ -71,7 +71,7 @@ Les informations de profil sont accessibles uniquement au titulaire et à l'admi
 | GET /admin/drivers | ADMIN | page, size, applicationStatus? | 200 page de AdminDriverDto |
 | PATCH /admin/drivers/{id}/status | ADMIN | applicationStatus : APPROVED ou REJECTED, rejectionReason? | 200 AdminDriverDto |
 
-L'inscription crée un compte MEMBER ; role n'est pas accepté dans le corps de la requête. L'approbation livreur ajoute DRIVER. Seul un livreur approuvé et actif peut passer disponible. La déconnexion supprime le jeton côté client ; aucun refresh token n'est exigé pour le MVP. Une nouvelle connexion actualise les rôles après une approbation. Durée de jeton proposée : 30 minutes ; les opérations sensibles vérifient aussi l'état actuel du compte.
+L'inscription crée un compte MEMBER ; role n'est pas accepté dans le corps de la requête. L'approbation livreur ajoute DRIVER. Seul un livreur approuvé et actif peut passer disponible. La déconnexion supprime le jeton côté client ; aucun refresh token n'est exigé pour le MVP. Une nouvelle connexion actualise les rôles après une approbation. Le jeton dure 3 heures, sans renouvellement ; les opérations sensibles vérifient aussi l'état actuel du compte.
 
 ### 2.3 Exemple : connexion
 
@@ -87,7 +87,7 @@ Réponse 200 (valeurs fictives) :
 {
   "accessToken":"<jwt>",
   "tokenType":"Bearer",
-  "expiresInSeconds":1800,
+  "expiresInSeconds":10800,
   "user":{
     "id":"10000000-0000-4000-8000-000000000001",
     "fullName":"Aymane",
@@ -342,7 +342,6 @@ Les appels répétés avec la même opération doivent être sans effet supplém
 
 ## 8. Points à valider
 
-- Durée du jeton JWT et stratégie de renouvellement minimale.
 - Formats de couverture et limite de taille.
 - Format, validité et nombre de tentatives des codes de vérification.
 - Valeur initiale du prix minimum.

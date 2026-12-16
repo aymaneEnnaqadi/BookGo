@@ -38,14 +38,14 @@ The docs are in French. User-facing text and API error `message` values are Fren
 
 `API-CONTRACTS.md` and `DATABASE.md` are more detailed than `TECHNICAL-SPEC.md` on endpoints and schema. If an implementation changes a route or DTO, update `API-CONTRACTS.md` and the OpenAPI docs with it.
 
-Both end with a "Points à valider" section: token lifetime, verification code format and attempts, cover limits, initial minimum price, and loan duration are proposals, not decisions.
+Both end with a "Points à valider" section: verification code format and attempts, cover limits, initial minimum price, and loan duration are proposals, not decisions.
 
 ## Commands
 
 These commands work today:
 
 - Backend service (Maven Wrapper, from the service's directory). The build refuses any Java other than 21; on macOS run `export JAVA_HOME=$(/usr/libexec/java_home -v 21)` first: `./mvnw spring-boot:run`, `./mvnw verify`; single test: `./mvnw test -Dtest=ClassName#methodName`
-- Mobile, from `mobile/`: `flutter run`, `flutter analyze`, `flutter test`; single test: `flutter test path/to/file_test.dart --plain-name "test name"`. The API defaults to port 8080 on the host machine; for a physical device add `--dart-define=API_BASE_URL=http://<computer-ip>:8080/api/v1` to `flutter run`
+- Mobile, from `mobile/`: `flutter run` (in a browser: `flutter run -d chrome --web-port 5050`, the only web address the gateway allows by default), `flutter analyze`, `flutter test`; single test: `flutter test path/to/file_test.dart --plain-name "test name"`. The API defaults to port 8080 on the host machine; for a physical device add `--dart-define=API_BASE_URL=http://<computer-ip>:8080/api/v1` to `flutter run`
 - Full backend stack, from the repo root: copy `.env.example` to `.env` and fill it in, then `docker compose up --build`. All services share `backend/Dockerfile`, which skips the tests because they need Docker. Stop the same services in the IDE first, since they use the same ports
 - Backend from an IDE: `docker compose up -d postgres`, then start config-server, discovery-server and the services you need. A business service needs its own `<NAME>_DB_USER` and `<NAME>_DB_PASSWORD` variables, with the values of `.env`
 - The service tests start a real PostgreSQL with Testcontainers, so Docker must be running
@@ -61,7 +61,7 @@ Flutter (members and drivers) and React (admins) call only the API Gateway, at `
 | config-server | 8888 | none | configuration of the other services, read from `backend/config-repo/` |
 | discovery-server | 8761 | none | service registry |
 | api-gateway | 8080 | none | JWT check, CORS, routing |
-| user-service | 8081 | `users_db` | accounts, roles, driver applications and availability; issues JWTs |
+| user-service | 8081 | `users_db` | accounts, roles, driver applications and availability; issues JWTs (valid for 3 hours, no refresh) |
 | book-service | 8082 | `books_db` | books, borrowings, cover images (Docker volume) |
 | delivery-service | 8083 | `deliveries_db` | missions, codes, pricing, simulated payments, incidents |
 
