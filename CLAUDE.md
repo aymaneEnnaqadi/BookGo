@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 BookGo is a book-lending app for Morocco (a PFA, final-year student project): members lend physical books for free, and drivers deliver and return them for a fee proposed by the borrower.
 
-**The repo contains specifications and the base of the mobile app.** `mobile/` has the theme, API client, token storage and router; its login screen is a placeholder and no feature is built yet. `admin/` and the `backend/*` service directories are empty, `backend/config-server/`, `backend/config-repo/` and `backend/discovery-server/` (required by the spec) do not exist yet, and `README.md` and `docker-compose.yml` are empty files. Only `mobile/` can be built, linted and tested. When you scaffold a component, replace the matching line under "Commands" with what actually works.
+**The repo contains specifications, the base of the mobile app and the config server.** `mobile/` has the theme, API client, token storage and router; its login screen is a placeholder and no feature is built yet. `backend/config-server/` works and serves `backend/config-repo/`, whose service files hold only ports and database settings so far. `admin/` and the other `backend/*` service directories are empty, `backend/discovery-server/` (required by the spec) does not exist yet, and `README.md` and `docker-compose.yml` are empty files. Only `mobile/` and `backend/config-server/` can be built and tested. When you scaffold a component, replace the matching line under "Commands" with what actually works.
 
 The docs are in French. User-facing text and API error `message` values are French; identifiers, enum values and JSON fields are English.
 
@@ -42,9 +42,9 @@ Both end with a "Points à valider" section: token lifetime, verification code f
 
 ## Commands
 
-Only the mobile commands work today. The others follow from the chosen stack and apply once each component is scaffolded:
+The mobile commands work today, and the backend ones work in `backend/config-server/`. The others follow from the chosen stack and apply once each component is scaffolded:
 
-- Backend service (Maven Wrapper): `./mvnw spring-boot:run`, `./mvnw verify`; single test: `./mvnw test -Dtest=ClassName#methodName`
+- Backend service (Maven Wrapper, from the service's directory). The build refuses any Java other than 21; on macOS run `export JAVA_HOME=$(/usr/libexec/java_home -v 21)` first: `./mvnw spring-boot:run`, `./mvnw verify`; single test: `./mvnw test -Dtest=ClassName#methodName`
 - Mobile, from `mobile/`: `flutter run`, `flutter analyze`, `flutter test`; single test: `flutter test path/to/file_test.dart --plain-name "test name"`. The API defaults to port 8080 on the host machine; for a physical device add `--dart-define=API_BASE_URL=http://<computer-ip>:8080/api/v1` to `flutter run`
 - Full backend stack: `docker compose up --build`
 

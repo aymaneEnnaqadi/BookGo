@@ -1,0 +1,8 @@
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/books_db
+    username: ${BOOKS_DB_USER}
+    password: ${BOOKS_DB_PASSWORD}

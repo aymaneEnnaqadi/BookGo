@@ -51,9 +51,9 @@ Chaque jalon livre une fonctionnalité complète, du backend à l'écran. On ter
 - [x] Projet Flutter créé, avec thème, client API, stockage du jeton et routeur ; analyse, tests et build Android réussis
 - [x] Guide de design et skill de maquettes
 - [x] Police Figtree intégrée à l'application à la place de Roboto
-- [x] Application lancée sur un téléphone ou un émulateur (simulateur iOS)
+- [ ] Application lancée sur un téléphone ou un émulateur — le build iOS échoue : composant iOS 26.2 absent de Xcode
 - [x] Docker démarré, dans une version compatible avec `TECH-STACK.md`
-- [ ] Java 21 utilisé pour le backend
+- [x] Java 21 utilisé pour le backend
 - [x] Version de Flutter décidée : 3.47.7, la version installée
 - [x] Premier commit Git
 
@@ -74,7 +74,7 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 
 ## Jalon 1 — Socle backend
 
-- [ ] `config-server` : lit `backend/config-repo/` et distribue la configuration (8888)
+- [x] `config-server` : lit `backend/config-repo/` et distribue la configuration (8888)
 - [ ] `backend/config-repo/` : un fichier commun et un fichier par service, sans aucun secret
 - [ ] `discovery-server` : registre Eureka (8761)
 - [ ] `api-gateway` : routes publiques déclarées une par une, CORS, `/internal/**` inaccessible (8080)

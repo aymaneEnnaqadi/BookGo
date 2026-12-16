@@ -1,0 +1,21 @@
+# The config server cannot read its own settings from itself, so they are all here.
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          # Relative to backend/config-server; Docker Compose sets the mounted path.
+          search-locations: file:${CONFIG_REPO_PATH:../config-repo}/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
