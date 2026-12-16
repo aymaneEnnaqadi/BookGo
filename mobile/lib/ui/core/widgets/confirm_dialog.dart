@@ -9,6 +9,7 @@ Future<bool> confirm(
   required String title,
   required String message,
   required String action,
+  String cancel = 'Annuler',
 }) async {
   final isConfirmed = await showDialog<bool>(
     context: context,
@@ -34,7 +35,7 @@ Future<bool> confirm(
             const SizedBox(height: AppSpacing.list),
             OutlinedButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Annuler'),
+              child: Text(cancel, textAlign: TextAlign.center),
             ),
           ],
         ),

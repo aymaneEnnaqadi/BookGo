@@ -3,18 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../domain/models/book.dart';
+import '../../../core/lists/paged_list_page.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/action_row.dart';
 import '../../../core/widgets/app_sheet.dart';
-import '../../../core/widgets/auto_direction_text.dart';
-import '../../../core/widgets/book_cover.dart';
+import '../../../core/widgets/book_row.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import '../../../core/widgets/message_block.dart';
 import '../../../core/widgets/status_badge.dart';
 import '../view_models/library_view_model.dart';
-import 'book_list_page.dart';
-import 'book_skeletons.dart';
 
 enum _BookAction { edit, withdraw }
 
@@ -81,19 +79,19 @@ class LibraryView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return BookListPage(
+    return PagedListPage(
       title: 'Ma bibliothèque',
       list: ref.watch(libraryViewModelProvider),
       viewModel: ref.read(libraryViewModelProvider.notifier),
-      skeleton: const LibrarySkeleton(),
+      skeleton: const BookRowsSkeleton(label: 'Chargement de vos livres'),
       empty: const MessageBlock(
         title: 'Aucun livre pour le moment',
         message: 'Publiez un livre que vous aimeriez prêter.',
       ),
-      rowCount: (list) => list.books.length,
-      rowBuilder: (list, index) => _BookRow(
-        book: list.books[index],
-        onMenu: () => _openMenu(context, ref, list.books[index]),
+      rowCount: (list) => list.items.length,
+      rowBuilder: (list, index) => _OwnBookRow(
+        book: list.items[index],
+        onMenu: () => _openMenu(context, ref, list.items[index]),
       ),
       bottom: FilledButton(
         onPressed: () => context.go(AppRoutes.addBook),
@@ -103,8 +101,8 @@ class LibraryView extends ConsumerWidget {
   }
 }
 
-class _BookRow extends StatelessWidget {
-  const _BookRow({required this.book, required this.onMenu});
+class _OwnBookRow extends StatelessWidget {
+  const _OwnBookRow({required this.book, required this.onMenu});
 
   final Book book;
   final VoidCallback onMenu;
@@ -115,47 +113,12 @@ class _BookRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
-          child: Semantics(
-            button: true,
-            child: InkWell(
-              onTap: () => context.go(AppRoutes.libraryBook(book.id)),
-              borderRadius: BorderRadius.circular(AppRadius.cover),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: AppSpacing.list,
-                children: [
-                  SizedBox(
-                    width: 64,
-                    child: BookCover(
-                      title: book.title,
-                      coverUrl: book.coverUrl,
-                      size: CoverSize.small,
-                    ),
-                  ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: AppSpacing.tight,
-                      children: [
-                        AutoDirectionText(
-                          book.title,
-                          style: AppTextStyles.body,
-                          maxLines: 2,
-                        ),
-                        AutoDirectionText(
-                          book.author,
-                          style: AppTextStyles.supporting.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
-                          maxLines: 1,
-                        ),
-                        StatusBadge.book(book.status),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          child: BookRow(
+            title: book.title,
+            coverUrl: book.coverUrl,
+            subtitle: book.author,
+            status: StatusBadge.book(book.status),
+            onTap: () => context.go(AppRoutes.libraryBook(book.id)),
           ),
         ),
         if (book.canBeEdited)

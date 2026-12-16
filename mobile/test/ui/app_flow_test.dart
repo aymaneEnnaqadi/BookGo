@@ -120,6 +120,7 @@ void main() {
       AppRoutes.catalogueBook('1'),
       AppRoutes.addBook,
       AppRoutes.activity,
+      AppRoutes.borrowing('1'),
       AppRoutes.editProfile,
       '/autre',
     ]) {

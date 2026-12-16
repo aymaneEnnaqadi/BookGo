@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bookgo/data/repositories/session_repository.dart';
 import 'package:bookgo/data/services/book_api.dart';
+import 'package:bookgo/data/services/borrowing_api.dart';
 import 'package:bookgo/data/services/photo_picker.dart';
 import 'package:bookgo/data/services/token_storage.dart';
 import 'package:bookgo/domain/models/book.dart';
@@ -14,19 +15,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/fake_books.dart';
+import '../../../support/fake_borrowings.dart';
 import '../../../support/fakes.dart';
 
 void main() {
   late FakeBookApi api;
+  late FakeBorrowingApi borrowings;
   late FakePhotoPicker photos;
   late ProviderContainer container;
 
   setUp(() {
     api = FakeBookApi();
+    borrowings = FakeBorrowingApi(api);
     photos = FakePhotoPicker();
     container = ProviderContainer(
       overrides: [
         bookApiProvider.overrideWithValue(api),
+        borrowingApiProvider.overrideWithValue(borrowings),
         photoPickerProvider.overrideWithValue(photos),
         tokenStorageProvider.overrideWithValue(
           FakeTokenStorage(token: salmaToken),
@@ -51,7 +56,7 @@ void main() {
       for (final book
           in (await (container..listen(catalogueViewModelProvider, (_, _) {}))
                   .read(catalogueViewModelProvider.future))
-              .books)
+              .items)
         book.title,
     ];
 
@@ -124,7 +129,7 @@ void main() {
       api.beforeSearch = () async => throw networkError;
       await viewModel().loadMore();
       final list = container.read(catalogueViewModelProvider).value!;
-      expect(list.books, hasLength(20));
+      expect(list.items, hasLength(20));
       expect(list.moreError, networkError.message);
 
       api.beforeSearch = () async {};
@@ -157,7 +162,7 @@ void main() {
       for (final book
           in (await (container..listen(libraryViewModelProvider, (_, _) {}))
                   .read(libraryViewModelProvider.future))
-              .books)
+              .items)
         book.status,
     ];
 
@@ -287,10 +292,12 @@ void main() {
     api.books = [bookModel(id: 'mine', ownerId: salma.id), bookModel()];
     final provider = bookDetailViewModelProvider('mine');
     container.listen(provider, (_, _) {});
-    final viewModel = container.read(provider.notifier);
 
-    expect(viewModel.isMine(await container.read(provider.future)), isTrue);
-    expect(viewModel.isMine(bookModel().toDomain()), isFalse);
+    expect((await container.read(provider.future)).isMine, isTrue);
+    expect(borrowings.calls, isEmpty);
+    final other = bookDetailViewModelProvider(bookModel().id);
+    container.listen(other, (_, _) {});
+    expect((await container.read(other.future)).isMine, isFalse);
 
     await api.save(
       id: 'mine',
@@ -305,7 +312,7 @@ void main() {
         .read(libraryViewModelProvider.notifier)
         .withdraw(api.books.first.toDomain());
     await Future<void>.delayed(Duration.zero);
-    final book = await container.read(provider.future);
+    final book = (await container.read(provider.future)).book;
     expect(book.title, 'Nouveau titre');
     expect(book.status, BookStatus.unavailable);
   });

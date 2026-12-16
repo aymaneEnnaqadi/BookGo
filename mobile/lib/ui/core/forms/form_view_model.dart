@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 
 import '../../../domain/models/app_exception.dart';
 
@@ -75,6 +76,27 @@ abstract class FormViewModel extends Notifier<FormStatus> {
     } on AppException catch (error) {
       if (ref.mounted) state = FormStatus.failed(error);
       return false;
+    }
+  }
+
+  /// Runs [action], then waits until the screen behind the form is loaded
+  /// again, given by [screen]. An old button never comes back for a moment.
+  @protected
+  Future<void> thenReload(
+    Future<void> Function() action, {
+    required ProviderListenable<Future<Object?>> screen,
+  }) async {
+    try {
+      await action();
+    } finally {
+      // The user can leave the screen before the end.
+      if (ref.mounted) {
+        try {
+          await ref.read(screen);
+        } on Exception {
+          // The screen shows its own error.
+        }
+      }
     }
   }
 }

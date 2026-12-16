@@ -29,6 +29,73 @@
   </div>
 </section>
 
+<section class="screen" data-state="envoi">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div style="width:200px;max-width:100%;margin:0 auto"><div class="cover" data-tone="1"><span>La Boîte à merveilles</span><small>Ahmed Sefrioui</small></div></div>
+    <div class="stack">
+      <div class="tight"><h1 class="headline">La Boîte à merveilles</h1><p class="body" style="color:var(--color-text-secondary)">Ahmed Sefrioui</p></div>
+      <span class="status s-success">Disponible</span>
+    </div>
+    <p class="body">L’enfance d’un petit garçon dans la médina de Fès. Édition de poche, quelques pages cornées.</p>
+    <dl class="stack">
+      <div><dt class="supporting">Propriétaire</dt><dd class="body" style="margin:0">Youssef Amrani</dd></div>
+      <div><dt class="supporting">État du livre</dt><dd class="body" style="margin:0">Bon état</dd></div>
+      <div><dt class="supporting">Catégorie</dt><dd class="body" style="margin:0">Roman</dd></div>
+    </dl>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary" disabled><i class="spinner"></i>Envoi en cours</button>
+    <p class="supporting" style="text-align:center">Emprunt gratuit, transport payant</p>
+  </div>
+</section>
+
+<section class="screen" data-state="erreur-envoi">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div style="width:200px;max-width:100%;margin:0 auto"><div class="cover" data-tone="1"><span>La Boîte à merveilles</span><small>Ahmed Sefrioui</small></div></div>
+    <div class="stack">
+      <div class="tight"><h1 class="headline">La Boîte à merveilles</h1><p class="body" style="color:var(--color-text-secondary)">Ahmed Sefrioui</p></div>
+      <span class="status s-success">Disponible</span>
+    </div>
+    <p class="body">L’enfance d’un petit garçon dans la médina de Fès. Édition de poche, quelques pages cornées.</p>
+    <dl class="stack">
+      <div><dt class="supporting">Propriétaire</dt><dd class="body" style="margin:0">Youssef Amrani</dd></div>
+      <div><dt class="supporting">État du livre</dt><dd class="body" style="margin:0">Bon état</dd></div>
+      <div><dt class="supporting">Catégorie</dt><dd class="body" style="margin:0">Roman</dd></div>
+    </dl>
+  </main>
+  <div class="bottom">
+    <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Connexion impossible. Vérifiez votre réseau, puis réessayez.</span></p>
+    <button class="btn btn-primary">Demander l’emprunt</button>
+    <p class="supporting" style="text-align:center">Emprunt gratuit, transport payant</p>
+  </div>
+</section>
+
+<section class="screen" data-state="deja-demande">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div style="width:200px;max-width:100%;margin:0 auto"><div class="cover" data-tone="1"><span>La Boîte à merveilles</span><small>Ahmed Sefrioui</small></div></div>
+    <div class="stack">
+      <div class="tight"><h1 class="headline">La Boîte à merveilles</h1><p class="body" style="color:var(--color-text-secondary)">Ahmed Sefrioui</p></div>
+      <span class="status s-success">Disponible</span>
+    </div>
+    <p class="body">L’enfance d’un petit garçon dans la médina de Fès. Édition de poche, quelques pages cornées.</p>
+    <dl class="stack">
+      <div><dt class="supporting">Propriétaire</dt><dd class="body" style="margin:0">Youssef Amrani</dd></div>
+      <div><dt class="supporting">État du livre</dt><dd class="body" style="margin:0">Bon état</dd></div>
+      <div><dt class="supporting">Catégorie</dt><dd class="body" style="margin:0">Roman</dd></div>
+    </dl>
+  </main>
+  <div class="bottom">
+    <p class="body" style="text-align:center">Vous avez demandé ce livre. Youssef Amrani doit répondre.</p>
+    <button class="btn btn-secondary">Voir ma demande</button>
+  </div>
+</section>
+
 <section class="screen" data-state="mon-livre">
   <div class="statusbar"></div>
   <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
@@ -68,6 +135,28 @@
   </main>
   <div class="bottom">
     <p class="body" style="text-align:center">Ce livre est réservé pour un autre membre. Revenez plus tard.</p>
+  </div>
+</section>
+
+<section class="screen" data-state="reserve-pour-moi">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div style="width:200px;max-width:100%;margin:0 auto"><div class="cover" data-tone="2"><span>Atomic Habits</span><small>James Clear</small></div></div>
+    <div class="stack">
+      <div class="tight"><h1 class="headline">Atomic Habits</h1><p class="body" style="color:var(--color-text-secondary)">James Clear</p></div>
+      <span class="status s-pending">Réservé</span>
+    </div>
+    <p class="body">Lu une fois, sans annotation. Version anglaise.</p>
+    <dl class="stack">
+      <div><dt class="supporting">Propriétaire</dt><dd class="body" style="margin:0">Salma Bennani</dd></div>
+      <div><dt class="supporting">État du livre</dt><dd class="body" style="margin:0">Neuf</dd></div>
+      <div><dt class="supporting">Catégorie</dt><dd class="body" style="margin:0">Développement personnel</dd></div>
+    </dl>
+  </main>
+  <div class="bottom">
+    <p class="body" style="text-align:center">Ce livre est réservé pour vous.</p>
+    <button class="btn btn-secondary">Voir mon emprunt</button>
   </div>
 </section>
 

@@ -25,8 +25,6 @@ import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Duration;
-import java.time.Instant;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -35,7 +33,6 @@ import java.util.UUID;
 import java.util.stream.Stream;
 import java.util.zip.CRC32;
 
-import javax.crypto.spec.SecretKeySpec;
 import javax.imageio.ImageIO;
 
 import com.jayway.jsonpath.JsonPath;
@@ -56,9 +53,6 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockMultipartFile;
-import org.springframework.security.oauth2.jwt.JwtClaimsSet;
-import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
-import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
@@ -103,6 +97,7 @@ class BookApiTests {
 
 	@BeforeEach
 	void startEmpty() throws IOException {
+		this.jdbc.update("delete from borrowings");
 		this.jdbc.update("delete from books");
 		for (Path cover : coverFiles()) {
 			Files.delete(cover);
@@ -338,6 +333,20 @@ class BookApiTests {
 		}
 	}
 
+	@Test
+	void memberWhoAskedForAWithdrawnBookStillSeesItsCover() throws Exception {
+		UUID nadia = UUID.fromString("10000000-0000-4000-8000-000000000003");
+		String id = publish(SALMA, "Atomic Habits", "James Clear");
+		sendCover(id, jpeg(60, 90)).andExpect(status().isOk());
+		perform(withBody(post("/api/v1/borrowings"), Map.of("bookId", id)), YOUSSEF).andExpect(status().isCreated());
+
+		withdraw(id).andExpect(status().isNoContent());
+
+		perform(get(BOOKS + "/" + id + "/cover"), YOUSSEF).andExpect(status().isOk());
+		perform(get(BOOKS + "/" + id), YOUSSEF).andExpect(status().isNotFound());
+		perform(get(BOOKS + "/" + id + "/cover"), nadia).andExpect(status().isNotFound());
+	}
+
 	@ParameterizedTest
 	@ValueSource(strings = { "RESERVED", "BORROWED" })
 	void reservedOrBorrowedBookCannotBeWithdrawn(String status) throws Exception {
@@ -455,7 +464,7 @@ class BookApiTests {
 	@Test
 	void booksAreForMembers() throws Exception {
 		this.mvc.perform(get(BOOKS)).andExpect(status().isUnauthorized());
-		this.mvc.perform(get(BOOKS).header("Authorization", "Bearer " + token(SALMA, "ADMIN")))
+		this.mvc.perform(get(BOOKS).header("Authorization", "Bearer " + TestTokens.create(SALMA, "ADMIN")))
 			.andExpect(status().isForbidden())
 			.andExpect(jsonPath("$.code").value("ACCESS_DENIED"));
 	}
@@ -534,27 +543,12 @@ class BookApiTests {
 	}
 
 	private ResultActions perform(AbstractMockHttpServletRequestBuilder<?> request, UUID member) throws Exception {
-		return this.mvc.perform(request.header("Authorization", "Bearer " + token(member, "MEMBER")));
+		return this.mvc.perform(request.header("Authorization", "Bearer " + TestTokens.create(member, "MEMBER")));
 	}
 
 	private AbstractMockHttpServletRequestBuilder<?> withBody(AbstractMockHttpServletRequestBuilder<?> request,
 			Map<String, String> body) {
 		return request.contentType(MediaType.APPLICATION_JSON).content(this.json.writeValueAsString(body));
-	}
-
-	/** Signed like the tokens of user-service, with the secret of src/test/resources/application.yml. */
-	private static String token(UUID user, String role) {
-		byte[] secret = "test-secret-with-more-than-32-characters".getBytes(StandardCharsets.UTF_8);
-		JwtClaimsSet claims = JwtClaimsSet.builder()
-			.subject(user.toString())
-			.claim("roles", List.of(role))
-			.issuedAt(Instant.now())
-			.expiresAt(Instant.now().plus(Duration.ofHours(3)))
-			.build();
-		return NimbusJwtEncoder.withSecretKey(new SecretKeySpec(secret, "HmacSHA256"))
-			.build()
-			.encode(JwtEncoderParameters.from(claims))
-			.getTokenValue();
 	}
 
 	private static byte[] jpeg(int width, int height) {

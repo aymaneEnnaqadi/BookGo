@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_tokens.dart';
-import 'error_line.dart';
+import 'bottom_actions.dart';
 
 /// Layout of a form: its content scrolls, its button stays at the bottom.
 class FormPage extends StatelessWidget {
@@ -22,7 +22,6 @@ class FormPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final message = this.message;
     return Scaffold(
       appBar: hasBackButton ? AppBar() : null,
       body: SafeArea(
@@ -42,23 +41,7 @@ class FormPage extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.only(bottom: AppSpacing.section),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.inset,
-            AppSpacing.list,
-            AppSpacing.inset,
-            0,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.icon,
-            children: [if (message != null) ErrorLine(message), ...actions],
-          ),
-        ),
-      ),
+      bottomNavigationBar: BottomActions(error: message, children: actions),
     );
   }
 }

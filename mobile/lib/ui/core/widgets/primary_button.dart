@@ -22,21 +22,33 @@ class PrimaryButton extends StatelessWidget {
     return FilledButton(
       onPressed: isSending ? null : onPressed,
       child: isSending
-          ? Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const SizedBox.square(
-                  dimension: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.icon),
-                Flexible(child: Text(sendingLabel)),
-              ],
-            )
+          ? SendingLabel(sendingLabel)
           : Text(label, textAlign: TextAlign.center),
+    );
+  }
+}
+
+/// Text of a disabled button while its action is sent.
+class SendingLabel extends StatelessWidget {
+  const SendingLabel(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      spacing: AppSpacing.icon,
+      children: [
+        const SizedBox.square(
+          dimension: 20,
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+            color: AppColors.textSecondary,
+          ),
+        ),
+        Flexible(child: Text(text)),
+      ],
     );
   }
 }

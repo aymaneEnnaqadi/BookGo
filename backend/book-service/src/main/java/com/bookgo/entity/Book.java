@@ -74,6 +74,15 @@ public class Book {
 		this.coverPath = coverPath;
 	}
 
+	/** For the borrower whose request was accepted. */
+	public void reserve() {
+		this.status = BookStatus.RESERVED;
+	}
+
+	public void release() {
+		this.status = BookStatus.AVAILABLE;
+	}
+
 	public void withdraw() {
 		this.status = BookStatus.UNAVAILABLE;
 	}

@@ -92,12 +92,3 @@ class BookDraft {
   final BookCondition? condition;
   final String description;
 }
-
-class BookPage {
-  const BookPage({required this.books, required this.total});
-
-  final List<Book> books;
-
-  /// Number of books in all the pages.
-  final int total;
-}

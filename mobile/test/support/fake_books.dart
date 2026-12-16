@@ -52,10 +52,10 @@ const notFound = AppException(
   message: "Ce livre n'est plus disponible.",
 );
 
-/// The smallest PNG: one pixel.
 /// Not a picture.
 final notAPicture = utf8.encode('BookGo is not a picture');
 
+/// The smallest PNG: one pixel.
 final onePixel = base64Decode(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA'
   '60e6kgAAAABJRU5ErkJggg==',
@@ -165,6 +165,8 @@ class FakeBookApi implements BookApi {
     calls.add('getCover $url');
     return onGetCover(url);
   }
+
+  void setStatus(String id, String status) => _change(id, status: status);
 
   BookModel _change(String id, {String? coverUrl, String? status}) {
     final old = books.firstWhere((book) => book.id == id);

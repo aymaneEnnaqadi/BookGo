@@ -17,6 +17,7 @@ import com.bookgo.exception.BusinessException;
 import com.bookgo.exception.InvalidCoverException;
 import com.bookgo.mapper.BookMapper;
 import com.bookgo.repository.BookRepository;
+import com.bookgo.repository.BorrowingRepository;
 import com.bookgo.service.IBookService;
 import com.bookgo.service.ICoverStorage;
 
@@ -34,6 +35,8 @@ public class BookServiceImpl implements IBookService {
 
 	private final BookRepository books;
 
+	private final BorrowingRepository borrowings;
+
 	private final BookMapper mapper;
 
 	private final UserClient users;
@@ -42,9 +45,10 @@ public class BookServiceImpl implements IBookService {
 
 	private final TransactionOperations transaction;
 
-	public BookServiceImpl(BookRepository books, BookMapper mapper, UserClient users, ICoverStorage covers,
-			TransactionOperations transaction) {
+	public BookServiceImpl(BookRepository books, BorrowingRepository borrowings, BookMapper mapper, UserClient users,
+			ICoverStorage covers, TransactionOperations transaction) {
 		this.books = books;
+		this.borrowings = borrowings;
 		this.mapper = mapper;
 		this.users = users;
 		this.covers = covers;
@@ -73,7 +77,7 @@ public class BookServiceImpl implements IBookService {
 
 	@Override
 	public BookDto publish(UUID userId, BookRequest request) {
-		InternalUserDto owner = findActive(userId);
+		InternalUserDto owner = this.users.getActiveUser(userId);
 		return this.transaction.execute((status) -> {
 			this.books.renameOwner(userId, owner.displayName());
 			Book book = new Book(userId, owner.displayName());
@@ -84,7 +88,7 @@ public class BookServiceImpl implements IBookService {
 
 	@Override
 	public BookDto update(UUID userId, UUID bookId, BookRequest request) {
-		InternalUserDto owner = findActive(userId);
+		InternalUserDto owner = this.users.getActiveUser(userId);
 		return this.transaction.execute((status) -> {
 			this.books.renameOwner(userId, owner.displayName());
 			Book book = findOwnForUpdate(userId, bookId);
@@ -96,13 +100,14 @@ public class BookServiceImpl implements IBookService {
 
 	@Override
 	public void withdraw(UUID userId, UUID bookId) {
-		findActive(userId);
+		this.users.getActiveUser(userId);
 		this.transaction.executeWithoutResult((status) -> {
 			Book book = findOwnForUpdate(userId, bookId);
 			if (book.getStatus() == BookStatus.RESERVED || book.getStatus() == BookStatus.BORROWED) {
 				throw unavailable("Ce livre est réservé ou emprunté. Vous pourrez le retirer après son retour.");
 			}
 			book.withdraw();
+			this.borrowings.rejectPendingRequests(bookId);
 		});
 	}
 
@@ -111,7 +116,7 @@ public class BookServiceImpl implements IBookService {
 		if (file == null) {
 			throw new InvalidCoverException();
 		}
-		findActive(userId);
+		this.users.getActiveUser(userId);
 		// Checked before the image is opened, then again under the lock.
 		this.transaction.executeWithoutResult((status) -> refuseWithdrawn(findOwnForUpdate(userId, bookId)));
 		String newCover = this.covers.store(file);
@@ -137,7 +142,12 @@ public class BookServiceImpl implements IBookService {
 	@Override
 	@Transactional(readOnly = true)
 	public Resource getCover(UUID userId, UUID bookId) {
-		String cover = findVisible(userId, bookId).getCoverPath();
+		Book book = this.books.findById(bookId).orElseThrow(BookServiceImpl::notFound);
+		// A withdrawn book stays in the list of borrowings of the members who asked for it.
+		if (book.isWithdrawn() && !book.isOwnedBy(userId) && !this.borrowings.hasRequested(bookId, userId)) {
+			throw notFound();
+		}
+		String cover = book.getCoverPath();
 		if (cover == null) {
 			throw notFound();
 		}
@@ -146,17 +156,6 @@ public class BookServiceImpl implements IBookService {
 			throw notFound();
 		}
 		return file;
-	}
-
-	/** The token stays valid for hours, so the state of the account is asked before each change. */
-	private InternalUserDto findActive(UUID userId) {
-		InternalUserDto user = this.users.findUser(userId)
-			.orElseThrow(() -> new BusinessException(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED",
-					"Votre session a expiré. Reconnectez-vous."));
-		if (!user.active()) {
-			throw new BusinessException(HttpStatus.FORBIDDEN, "ACCOUNT_INACTIVE", "Ce compte est suspendu.");
-		}
-		return user;
 	}
 
 	private Book findVisible(UUID userId, UUID bookId) {

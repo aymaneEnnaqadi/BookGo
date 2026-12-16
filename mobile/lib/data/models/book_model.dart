@@ -1,4 +1,5 @@
 import '../../domain/models/book.dart';
+import '../../domain/models/result_page.dart';
 
 /// `BookDto` of `docs/API-CONTRACTS.md`.
 class BookModel {
@@ -73,8 +74,8 @@ class BookPageModel {
   final List<BookModel> content;
   final int totalElements;
 
-  BookPage toDomain() => BookPage(
-    books: [for (final book in content) book.toDomain()],
+  ResultPage<Book> toDomain() => ResultPage(
+    items: [for (final book in content) book.toDomain()],
     total: totalElements,
   );
 }

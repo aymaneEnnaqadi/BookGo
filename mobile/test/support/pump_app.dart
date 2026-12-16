@@ -1,6 +1,7 @@
 import 'package:bookgo/data/repositories/session_repository.dart';
 import 'package:bookgo/data/services/account_api.dart';
 import 'package:bookgo/data/services/book_api.dart';
+import 'package:bookgo/data/services/borrowing_api.dart';
 import 'package:bookgo/data/services/photo_picker.dart';
 import 'package:bookgo/data/services/token_storage.dart';
 import 'package:bookgo/main.dart';
@@ -9,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_books.dart';
+import 'fake_borrowings.dart';
 import 'fakes.dart';
 
 /// Starts the whole application like `main`, with a fake server and storage.
@@ -16,6 +18,7 @@ Future<ProviderContainer> pumpApp(
   WidgetTester tester, {
   FakeAccountApi? api,
   FakeBookApi? books,
+  FakeBorrowingApi? borrowings,
   FakePhotoPicker? photos,
   FakeTokenStorage? storage,
   Size size = const Size(360, 780),
@@ -27,10 +30,14 @@ Future<ProviderContainer> pumpApp(
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearAllTestValues);
 
+  final bookApi = books ?? borrowings?.books ?? FakeBookApi();
   final container = ProviderContainer(
     overrides: [
       accountApiProvider.overrideWithValue(api ?? FakeAccountApi()),
-      bookApiProvider.overrideWithValue(books ?? FakeBookApi()),
+      bookApiProvider.overrideWithValue(bookApi),
+      borrowingApiProvider.overrideWithValue(
+        borrowings ?? FakeBorrowingApi(bookApi),
+      ),
       photoPickerProvider.overrideWithValue(photos ?? FakePhotoPicker()),
       tokenStorageProvider.overrideWithValue(storage ?? FakeTokenStorage()),
     ],

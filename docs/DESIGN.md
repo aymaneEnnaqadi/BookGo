@@ -217,6 +217,7 @@ Pour chaque écran, « action » désigne l'unique bouton jaune.
 **M02 — Détail du livre.** Grande couverture, titre, auteur, statut, puis propriétaire, état du livre, catégorie et description.
 - Action : « Demander l'emprunt », avec la mention « Emprunt gratuit, transport payant ».
 - Livre non disponible : remplacer le bouton par une phrase qui explique pourquoi. Son propre livre : « Modifier » à la place.
+- Livre déjà demandé : dire où en est la demande et proposer « Voir ma demande » en secondaire.
 
 **M03 — Ma bibliothèque.** Liste des livres du membre avec leur statut.
 - Action : « Ajouter un livre ».
@@ -234,10 +235,13 @@ Pour chaque écran, « action » désigne l'unique bouton jaune.
 | Statut | Propriétaire | Emprunteur |
 |---|---|---|
 | PENDING | Action « Accepter », puis saisie de l'adresse de collecte dans un panneau ; « Refuser » en secondaire | Attente ; « Annuler la demande » |
-| ACCEPTED | Attente de la livraison | Action « Organiser la livraison », ou « Suivre la livraison » si elle existe |
+| ACCEPTED | Attente de la livraison ; « Annuler l'emprunt » tant qu'elle n'existe pas | Action « Organiser la livraison », ou « Suivre la livraison » si elle existe ; « Annuler l'emprunt » tant qu'elle n'existe pas |
 | BORROWED | Livre chez l'emprunteur | Action « Organiser le retour » |
 | RETURNING | Action « Suivre le retour » | Action « Suivre le retour » |
 | COMPLETED | Dates de l'emprunt | Dates de l'emprunt |
+
+- PENDING alors que le livre est réservé ou emprunté : le propriétaire ne peut pas accepter. Expliquer pourquoi et garder « Refuser ».
+- Dans le panneau d'acceptation, dire qui verra l'adresse : le livreur affecté et l'emprunteur, une fois la livraison organisée.
 
 **M07 — Demande de livraison.** Un seul écran pour l'aller et le retour. Trajet, adresse de l'emprunteur à saisir, puis prix : minimum, supplément, total en `headline`.
 - Action : « Confirmer pour 15,00 MAD », avec le montant réel dans le bouton.
@@ -315,8 +319,6 @@ Les contrats d'API actuels ne fournissent pas certaines données utiles aux écr
 
 | Écran | Donnée manquante | Conséquence |
 |---|---|---|
-| M05, M06 | `BorrowingDto` ne contient ni titre, ni couverture | Un appel à `GET /books/{id}` par emprunt, ou des champs à ajouter |
-| M06 | Nom de l'emprunteur | Le propriétaire doit répondre à une demande sans savoir de qui elle vient |
 | M08 | Nom du livreur | L'écran peut seulement indiquer « Livreur affecté » |
 | L03 | Titre du livre | Le livreur ne peut pas vérifier quel livre il collecte |
 

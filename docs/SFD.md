@@ -83,7 +83,11 @@ Les membres peuvent :
 - Un membre ne peut pas emprunter son propre livre.
 - Une demande doit être acceptée par le propriétaire.
 - Un livre ne peut avoir qu'un seul emprunt actif.
-- Les autres demandes ne peuvent pas être acceptées lorsque le livre est réservé.
+- Les autres demandes ne peuvent pas être acceptées lorsque le livre est réservé. Elles restent en attente jusqu'à ce que le livre soit de nouveau disponible.
+- L'emprunteur peut annuler sa demande en attente.
+- Après l'acceptation, l'emprunteur ou le propriétaire peut annuler l'emprunt tant qu'aucune livraison n'existe. Le livre redevient disponible.
+- Retirer un livre du catalogue refuse ses demandes en attente.
+- L'emprunt n'a pas de durée imposée.
 - L'emprunt est gratuit.
 - La propriété du livre reste inchangée.
 

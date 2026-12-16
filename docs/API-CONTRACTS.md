@@ -119,12 +119,14 @@ Réponse 200 (valeurs fictives) :
 | DTO | Champs |
 |---|---|
 | BookDto | id, ownerId, ownerName, title, author, category, description, condition, coverUrl (nullable), status |
-| BorrowingDto | id, bookId, ownerId, borrowerId, status, acceptedAt?, borrowedAt?, returnedAt?, outboundDeliveryId?, returnDeliveryId? |
+| BorrowingDto | id, bookId, bookTitle, bookAuthor, bookCoverUrl (nullable), bookStatus, ownerId, ownerName, borrowerId, borrowerName, status, createdAt, acceptedAt?, borrowedAt?, returnedAt?, outboundDeliveryId?, returnDeliveryId? |
 | AdminBorrowingDto | BorrowingDto + données de supervision nécessaires |
 
-ownerName est un nom d'affichage ; aucun contact ou adresse n'est exposé dans le catalogue. Book Service en garde une copie, mise à jour sur tous les livres du membre quand il publie ou modifie un livre : après un changement de nom, l'ancien nom peut rester visible jusque-là. L'adresse du propriétaire confirmée à l'acceptation reste privée et est transmise à Delivery Service uniquement par l'API interne.
+ownerName est un nom d'affichage ; aucun contact ou adresse n'est exposé dans le catalogue. Book Service en garde une copie, mise à jour sur tous les livres du membre quand il publie ou modifie un livre : après un changement de nom, l'ancien nom peut rester visible jusque-là. L'adresse du propriétaire confirmée à l'acceptation reste privée : aucun BorrowingDto ne la contient, et elle est transmise à Delivery Service uniquement par l'API interne.
 
-coverUrl est relatif à /api/v1, par exemple /books/{id}/cover?v=<version>. Il change avec la photo, qui peut donc être gardée en cache ; sa lecture exige le jeton.
+Dans BorrowingDto, les champs book… et ownerName décrivent le livre tel qu'il est maintenant. borrowerName est le nom affiché au moment de la demande. createdAt est la date de la demande.
+
+coverUrl (et bookCoverUrl) est relatif à /api/v1, par exemple /books/{id}/cover?v=<version>. Il change avec la photo, qui peut donc être gardée en cache ; sa lecture exige le jeton.
 
 Règles de saisie d'un livre, à la publication et à la modification :
 
@@ -150,11 +152,11 @@ Les textes affichés pour ces valeurs sont dans DESIGN.md, section 7.
 | PUT /books/{id}/cover | Propriétaire | multipart/form-data, champ file | 200 BookDto |
 | GET /books/{id}/cover | Membre autorisé | — | 200 image binaire |
 | POST /borrowings | MEMBER | bookId | 201 BorrowingDto |
-| GET /borrowings | MEMBER | scope=all/incoming/outgoing?, status?, page, size | 200 page de BorrowingDto |
+| GET /borrowings | MEMBER | scope=all/incoming/outgoing?, status? (répétable), bookId?, page, size | 200 page de BorrowingDto |
 | GET /borrowings/{id} | Propriétaire ou emprunteur | — | 200 BorrowingDto |
 | PATCH /borrowings/{id}/accept | Propriétaire | ownerPickupAddress | 200 BorrowingDto |
 | PATCH /borrowings/{id}/reject | Propriétaire | — | 200 BorrowingDto |
-| PATCH /borrowings/{id}/cancel | Emprunteur | — | 200 BorrowingDto après annulation valide |
+| PATCH /borrowings/{id}/cancel | Emprunteur ; propriétaire après son acceptation | — | 200 BorrowingDto après annulation valide |
 | GET /admin/borrowings | ADMIN | status?, page, size | 200 page de AdminBorrowingDto |
 
 La couverture est une image JPEG ou PNG de 5 Mo et 25 millions de pixels maximum ; sinon, 400 INVALID_COVER. Le contenu du fichier est vérifié, pas seulement son type annoncé. Le serveur redessine l'image en JPEG, 1 200 px au plus sur le grand côté, ce qui supprime les données cachées de la photo, dont la position GPS. Le client envoie d'abord le livre, puis la couverture.
@@ -163,9 +165,17 @@ Le catalogue ne montre que les livres AVAILABLE, du plus récent au plus ancien.
 
 Publier, modifier, retirer un livre et envoyer une couverture vérifient l'état du compte auprès de User Service : 403 ACCOUNT_INACTIVE si le compte est suspendu, 503 SERVICE_UNAVAILABLE si le service ne répond pas. Un autre membre que le propriétaire reçoit 403 ACCESS_DENIED.
 
-Le retrait est définitif : le livre passe UNAVAILABLE, reste visible pour son propriétaire et donne 404 aux autres. Répéter le retrait renvoie 204. Retirer un livre RESERVED ou BORROWED, ou modifier un livre retiré, renvoie 409 BOOK_UNAVAILABLE.
+Le retrait est définitif : le livre passe UNAVAILABLE, reste visible pour son propriétaire et donne 404 aux autres. Répéter le retrait renvoie 204. Retirer un livre RESERVED ou BORROWED, ou modifier un livre retiré, renvoie 409 BOOK_UNAVAILABLE. Le retrait refuse les demandes encore PENDING ; leurs emprunteurs voient toujours la couverture du livre.
 
-Le zéro doublon actif est garanti par les contraintes du modèle. Une demande déjà PENDING pour le même emprunteur et le même livre est réutilisée au lieu d'être recréée, sous verrou local du livre. L'acceptation est atomique. Une annulation après collecte est interdite ; une mission liée doit être annulée ou son absence confirmée avant libération de la réservation.
+Demander un emprunt exige un livre AVAILABLE : 404 s'il est retiré, 409 BOOK_UNAVAILABLE s'il est RESERVED ou BORROWED, 400 OWN_BOOK_BORROWING pour son propre livre. Une demande déjà PENDING pour le même emprunteur et le même livre est réutilisée au lieu d'être recréée, sous verrou local du livre.
+
+Accepter réserve le livre dans la même transaction. ownerPickupAddress est obligatoire, 300 caractères maximum. Les autres demandes du livre restent PENDING ; les accepter renvoie 409 BOOK_UNAVAILABLE tant que le livre n'est pas redevenu AVAILABLE. Le zéro doublon actif est aussi garanti par les contraintes du modèle.
+
+L'emprunteur annule sa demande PENDING. Après l'acceptation, l'emprunteur ou le propriétaire peut annuler tant qu'aucune mission n'est liée, ce qui rend le livre AVAILABLE. Une annulation après collecte est interdite ; une mission liée doit être annulée avant libération de la réservation. Toute autre transition renvoie 409 INVALID_BORROWING_STATE.
+
+Demander, accepter, refuser et annuler vérifient l'état du compte auprès de User Service, comme pour les livres. Un tiers reçoit 404 ; un participant qui n'a pas droit à l'action reçoit 403 ACCESS_DENIED.
+
+GET /borrowings va du plus récent au plus ancien ; avec scope=incoming, les demandes PENDING passent en premier.
 
 ### 3.3 Exemple : publier puis demander un emprunt
 
@@ -187,9 +197,16 @@ Réponse 201 :
 {
   "id":"30000000-0000-4000-8000-000000000001",
   "bookId":"20000000-0000-4000-8000-000000000001",
+  "bookTitle":"Atomic Habits",
+  "bookAuthor":"James Clear",
+  "bookCoverUrl":null,
+  "bookStatus":"AVAILABLE",
   "ownerId":"10000000-0000-4000-8000-000000000002",
+  "ownerName":"Youssef Amrani",
   "borrowerId":"10000000-0000-4000-8000-000000000001",
+  "borrowerName":"Salma Bennani",
   "status":"PENDING",
+  "createdAt":"2026-12-16T10:00:00Z",
   "acceptedAt":null,
   "borrowedAt":null,
   "returnedAt":null,
@@ -380,7 +397,6 @@ Les appels répétés avec la même opération doivent être sans effet supplém
 
 - Format, validité et nombre de tentatives des codes de vérification.
 - Valeur initiale du prix minimum.
-- Durée d'emprunt éventuelle.
 - Règles du mot de passe et du téléphone (section 2.2).
 
 Les routes et DTO constituent le contrat commun de développement. Ils pourront être ajustés lors de l'implémentation, à condition de mettre à jour ce document et la documentation Swagger/OpenAPI.

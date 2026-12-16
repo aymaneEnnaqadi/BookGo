@@ -3,15 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../domain/models/book.dart';
+import '../../../core/lists/paged_list_page.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../core/widgets/app_chip.dart';
+import '../../../core/widgets/app_chip_bar.dart';
 import '../../../core/widgets/auto_direction_text.dart';
 import '../../../core/widgets/book_cover.dart';
 import '../../../core/widgets/message_block.dart';
 import '../../../core/widgets/status_badge.dart';
 import '../view_models/catalogue_view_model.dart';
-import 'book_list_page.dart';
 import 'book_skeletons.dart';
 
 /// M01 - Accueil.
@@ -40,7 +40,7 @@ class _CatalogueViewState extends ConsumerState<CatalogueView> {
   Widget build(BuildContext context) {
     final filters = ref.watch(catalogueFiltersProvider);
     final filtersViewModel = ref.read(catalogueFiltersProvider.notifier);
-    return BookListPage(
+    return PagedListPage(
       title: 'Trouver un livre',
       header: [
         Padding(
@@ -76,7 +76,9 @@ class _CatalogueViewState extends ConsumerState<CatalogueView> {
             ),
           ),
         ),
-        _Categories(
+        AppChipBar(
+          options: const [null, ...BookCategory.values],
+          labelOf: (category) => category?.label ?? 'Tous',
           selected: filters.category,
           onChanged: filtersViewModel.choose,
         ),
@@ -99,15 +101,15 @@ class _CatalogueViewState extends ConsumerState<CatalogueView> {
               onAction: _clear,
             ),
       // Two books per line.
-      rowCount: (list) => (list.books.length + 1) ~/ 2,
+      rowCount: (list) => (list.items.length + 1) ~/ 2,
       rowBuilder: (list, index) => Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSpacing.list,
         children: [
           for (final i in [index * 2, index * 2 + 1])
             Expanded(
-              child: i < list.books.length
-                  ? _BookCard(list.books[i])
+              child: i < list.items.length
+                  ? _BookCard(list.items[i])
                   : const SizedBox.shrink(),
             ),
         ],
@@ -121,32 +123,6 @@ class _CatalogueViewState extends ConsumerState<CatalogueView> {
         ? ''
         : ' dans ${filters.category!.label}';
     return 'Aucun résultat$query$category.';
-  }
-}
-
-class _Categories extends StatelessWidget {
-  const _Categories({required this.selected, required this.onChanged});
-
-  final BookCategory? selected;
-  final ValueChanged<BookCategory?> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.inset),
-      child: Row(
-        spacing: AppSpacing.icon,
-        children: [
-          for (final category in [null, ...BookCategory.values])
-            AppChip(
-              label: category?.label ?? 'Tous',
-              isSelected: category == selected,
-              onTap: () => onChanged(category),
-            ),
-        ],
-      ),
-    );
   }
 }
 

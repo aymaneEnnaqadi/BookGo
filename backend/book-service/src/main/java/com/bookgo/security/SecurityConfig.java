@@ -25,7 +25,7 @@ public class SecurityConfig {
 				.denyAll()
 				.requestMatchers("/api/v1/admin/**")
 				.hasRole("ADMIN")
-				.requestMatchers("/api/v1/books/**")
+				.requestMatchers("/api/v1/books/**", "/api/v1/borrowings/**")
 				.hasRole("MEMBER")
 				.anyRequest()
 				.authenticated())

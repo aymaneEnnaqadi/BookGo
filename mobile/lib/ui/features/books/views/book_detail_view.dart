@@ -4,19 +4,23 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../domain/models/app_exception.dart';
 import '../../../../domain/models/book.dart';
+import '../../../../domain/models/borrowing.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/async_content.dart';
 import '../../../core/widgets/auto_direction_text.dart';
 import '../../../core/widgets/book_cover.dart';
+import '../../../core/widgets/bottom_actions.dart';
 import '../../../core/widgets/info_line.dart';
 import '../../../core/widgets/load_error.dart';
 import '../../../core/widgets/message_block.dart';
+import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/status_badge.dart';
 import '../view_models/book_detail_view_model.dart';
+import '../view_models/borrow_request_view_model.dart';
 import 'book_skeletons.dart';
 
-/// M02 - Détail du livre. "Demander l'emprunt" comes with milestone 4.
+/// M02 - Détail du livre.
 class BookDetailView extends ConsumerWidget {
   const BookDetailView({super.key, required this.id, required this.editRoute});
 
@@ -45,40 +49,20 @@ class BookDetailView extends ConsumerWidget {
               : LoadError(error: error, onRetry: viewModel.reload),
         ),
       ),
-      data: (book) => _BookDetail(
-        book: book,
-        isMine: viewModel.isMine(book),
-        editRoute: editRoute,
-      ),
+      data: (detail) => _BookDetail(detail: detail, editRoute: editRoute),
     );
   }
 }
 
 class _BookDetail extends StatelessWidget {
-  const _BookDetail({
-    required this.book,
-    required this.isMine,
-    required this.editRoute,
-  });
+  const _BookDetail({required this.detail, required this.editRoute});
 
-  final Book book;
-  final bool isMine;
+  final BookDetail detail;
   final String editRoute;
-
-  /// Why there is no button, or null.
-  String? get _explanation => switch (book.status) {
-    BookStatus.available => null,
-    BookStatus.unavailable => 'Vous avez retiré ce livre du catalogue.',
-    _ when isMine => null,
-    BookStatus.reserved =>
-      'Ce livre est réservé pour un autre membre. Revenez plus tard.',
-    BookStatus.borrowed =>
-      'Ce livre est emprunté en ce moment. Revenez plus tard.',
-  };
 
   @override
   Widget build(BuildContext context) {
-    final explanation = _explanation;
+    final BookDetail(:book, :isMine) = detail;
     return Scaffold(
       appBar: AppBar(),
       body: ListView(
@@ -124,42 +108,107 @@ class _BookDetail extends StatelessWidget {
           InfoLine(label: 'Catégorie', value: book.category.label),
         ],
       ),
-      bottomNavigationBar: switch ((explanation, isMine)) {
-        (final text?, _) => _Bottom(
-          child: Text(
-            text,
-            style: AppTextStyles.body,
-            textAlign: TextAlign.center,
-          ),
-        ),
-        (_, true) => _Bottom(
-          child: FilledButton(
-            onPressed: () => context.go(editRoute),
-            child: const Text('Modifier'),
-          ),
-        ),
-        _ => null,
-      },
+      bottomNavigationBar: _Actions(detail: detail, editRoute: editRoute),
     );
   }
 }
 
-class _Bottom extends StatelessWidget {
-  const _Bottom({required this.child});
+/// What the user can do with the book, or why they can do nothing.
+class _Actions extends StatelessWidget {
+  const _Actions({required this.detail, required this.editRoute});
 
-  final Widget child;
+  final BookDetail detail;
+  final String editRoute;
 
   @override
-  Widget build(BuildContext context) => SafeArea(
-    minimum: const EdgeInsets.only(bottom: AppSpacing.section),
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.inset,
-        AppSpacing.list,
-        AppSpacing.inset,
-        0,
+  Widget build(BuildContext context) {
+    final BookDetail(:book, :isMine, :borrowing) = detail;
+    if (borrowing != null) {
+      return BottomActions(
+        children: [
+          _explanation(_ownBorrowing(book, borrowing)),
+          OutlinedButton(
+            onPressed: () => context.go(AppRoutes.borrowing(borrowing.id)),
+            child: Text(
+              borrowing.isPending ? 'Voir ma demande' : 'Voir mon emprunt',
+            ),
+          ),
+        ],
+      );
+    }
+    if (isMine && book.canBeEdited) {
+      return BottomActions(
+        children: [
+          FilledButton(
+            onPressed: () => context.go(editRoute),
+            child: const Text('Modifier'),
+          ),
+        ],
+      );
+    }
+    return switch (book.status) {
+      BookStatus.available => _RequestButton(bookId: book.id),
+      BookStatus.reserved => BottomActions(
+        children: [
+          _explanation(
+            'Ce livre est réservé pour un autre membre. Revenez plus tard.',
+          ),
+        ],
       ),
-      child: child,
-    ),
-  );
+      BookStatus.borrowed => BottomActions(
+        children: [
+          _explanation(
+            'Ce livre est emprunté en ce moment. Revenez plus tard.',
+          ),
+        ],
+      ),
+      BookStatus.unavailable => BottomActions(
+        children: [_explanation('Vous avez retiré ce livre du catalogue.')],
+      ),
+    };
+  }
+
+  static Widget _explanation(String text) =>
+      Text(text, style: AppTextStyles.body, textAlign: TextAlign.center);
+
+  static String _ownBorrowing(Book book, Borrowing borrowing) =>
+      switch (borrowing.status) {
+        BorrowingStatus.pending when book.status == BookStatus.available =>
+          'Vous avez demandé ce livre. ${book.ownerName} doit répondre.',
+        BorrowingStatus.pending =>
+          'Ce livre est réservé pour un autre membre. Votre demande reste en '
+              'attente.',
+        BorrowingStatus.accepted => 'Ce livre est réservé pour vous.',
+        _ => 'Vous avez ce livre en ce moment.',
+      };
+}
+
+class _RequestButton extends ConsumerWidget {
+  const _RequestButton({required this.bookId});
+
+  final String bookId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final provider = borrowRequestViewModelProvider(bookId);
+    final status = ref.watch(provider);
+    return BottomActions(
+      error: status.message,
+      children: [
+        PrimaryButton(
+          label: "Demander l'emprunt",
+          sendingLabel: 'Envoi en cours',
+          isSending: status.isSending,
+          onPressed: () => ref.read(provider.notifier).send(),
+        ),
+        Text(
+          'Emprunt gratuit, transport payant',
+          style: AppTextStyles.supporting.copyWith(
+            color: AppColors.textSecondary,
+          ),
+          textAlign: TextAlign.center,
+        ),
+      ],
+    );
+  }
 }

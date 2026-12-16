@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../domain/models/book.dart';
+import '../../../domain/models/borrowing.dart';
 import '../theme/app_tokens.dart';
 
 /// Dot and text of a status. The color never says anything alone.
@@ -14,6 +15,18 @@ class StatusBadge extends StatelessWidget {
         BookStatus.reserved => AppColors.statusPending,
         BookStatus.borrowed => AppColors.statusProgress,
         BookStatus.unavailable => AppColors.textSecondary,
+      };
+
+  StatusBadge.borrowing(BorrowingStatus status, {super.key})
+    : label = status.label,
+      color = switch (status) {
+        BorrowingStatus.pending => AppColors.statusPending,
+        BorrowingStatus.accepted ||
+        BorrowingStatus.borrowed ||
+        BorrowingStatus.returning => AppColors.statusProgress,
+        BorrowingStatus.completed => AppColors.statusSuccess,
+        BorrowingStatus.rejected => AppColors.statusError,
+        BorrowingStatus.cancelled => AppColors.textSecondary,
       };
 
   final String label;

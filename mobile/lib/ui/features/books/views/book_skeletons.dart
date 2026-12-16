@@ -33,42 +33,6 @@ class CatalogueSkeleton extends StatelessWidget {
   }
 }
 
-/// M03 while the books load.
-class LibrarySkeleton extends StatelessWidget {
-  const LibrarySkeleton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: 'Chargement de vos livres',
-      child: Column(
-        spacing: AppSpacing.section,
-        children: [
-          for (final title in const [0.9, 0.7, 0.8])
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: AppSpacing.list,
-              children: [
-                const SizedBox(width: 64, child: _cover),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: AppSpacing.list,
-                    children: [
-                      SkeletonBlock(width: title, height: 24),
-                      const SkeletonBlock(width: 0.5, height: 20),
-                      const SkeletonBlock(width: 0.4, height: 20),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-        ],
-      ),
-    );
-  }
-}
-
 /// M02 while the book loads.
 class BookDetailSkeleton extends StatelessWidget {
   const BookDetailSkeleton({super.key});

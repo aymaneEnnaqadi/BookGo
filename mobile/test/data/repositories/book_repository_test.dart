@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:bookgo/data/repositories/book_repository.dart';
 import 'package:bookgo/data/services/api_client.dart';
@@ -11,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/fake_books.dart';
+import '../../support/fake_server.dart';
 import '../../support/fakes.dart';
 
 const _book = {
@@ -26,48 +26,14 @@ const _book = {
   'status': 'RESERVED',
 };
 
-/// Replaces the network below dio, with the answers of the API contract.
-class _Server implements HttpClientAdapter {
-  int status = 200;
-  Object answer = _book;
-  late RequestOptions request;
-  late String body;
-
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<void>? cancelFuture,
-  ) async {
-    request = options;
-    final bytes = [
-      if (requestStream != null)
-        for (final part in await requestStream.toList()) ...part,
-    ];
-    body = utf8.decode(bytes, allowMalformed: true);
-    final answer = this.answer;
-    if (answer is Uint8List) return ResponseBody.fromBytes(answer, status);
-    return ResponseBody.fromString(
-      jsonEncode(answer),
-      status,
-      headers: {
-        Headers.contentTypeHeader: [Headers.jsonContentType],
-      },
-    );
-  }
-
-  @override
-  void close({bool force = false}) {}
-}
-
 void main() {
-  late _Server server;
+  late FakeServer server;
   late ProviderContainer container;
 
   BookRepository books() => container.read(bookRepositoryProvider);
 
   setUp(() {
-    server = _Server();
+    server = FakeServer(_book);
     container = ProviderContainer(
       overrides: [
         tokenStorageProvider.overrideWithValue(FakeTokenStorage(token: 'jwt')),
@@ -118,7 +84,7 @@ void main() {
       'page': '1',
       'size': '20',
     });
-    expect(page.books.single.title, 'Atomic Habits');
+    expect(page.items.single.title, 'Atomic Habits');
     expect(page.total, 21);
 
     await books().searchCatalogue(query: '', category: null, page: 0);

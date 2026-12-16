@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_tokens.dart';
-import '../../../core/widgets/async_content.dart';
-import '../../../core/widgets/error_line.dart';
-import '../../../core/widgets/load_error.dart';
-import '../view_models/book_list_view_model.dart';
+import '../theme/app_tokens.dart';
+import '../widgets/async_content.dart';
+import '../widgets/error_line.dart';
+import '../widgets/load_error.dart';
+import 'paged_list_view_model.dart';
 
-/// Common layout of M01 and M03: a title, then books that load while the user
-/// scrolls.
-class BookListPage extends StatelessWidget {
-  const BookListPage({
+/// Common layout of M01, M03 and M05: a title, then a list that loads while the
+/// user scrolls.
+class PagedListPage<T> extends StatelessWidget {
+  const PagedListPage({
     super.key,
     required this.title,
     this.header = const [],
@@ -25,14 +25,14 @@ class BookListPage extends StatelessWidget {
 
   final String title;
 
-  /// Between the title and the books.
+  /// Between the title and the list.
   final List<Widget> header;
-  final AsyncValue<BookList> list;
-  final BookListViewModel viewModel;
+  final AsyncValue<PagedList<T>> list;
+  final PagedListViewModel<T> viewModel;
   final Widget skeleton;
   final Widget empty;
-  final int Function(BookList list) rowCount;
-  final Widget Function(BookList list, int index) rowBuilder;
+  final int Function(PagedList<T> list) rowCount;
+  final Widget Function(PagedList<T> list, int index) rowBuilder;
 
   /// Button above the tab bar.
   final Widget? bottom;
@@ -83,7 +83,7 @@ class BookListPage extends StatelessWidget {
                     error: (error) => _center(
                       LoadError(error: error, onRetry: viewModel.refresh),
                     ),
-                    data: (list) => list.books.isEmpty
+                    data: (list) => list.items.isEmpty
                         ? _center(empty)
                         : SliverList.separated(
                             itemCount: rowCount(list) + 1,
@@ -119,11 +119,11 @@ class BookListPage extends StatelessWidget {
       SliverFillRemaining(hasScrollBody: false, child: child);
 }
 
-/// Under the last book: the next page is loading, or could not be loaded.
+/// Under the last item: the next page is loading, or could not be loaded.
 class _ListEnd extends StatelessWidget {
   const _ListEnd({required this.list, required this.onRetry});
 
-  final BookList list;
+  final PagedList<Object?> list;
   final VoidCallback onRetry;
 
   @override
@@ -132,7 +132,7 @@ class _ListEnd extends StatelessWidget {
       return const Center(
         child: CircularProgressIndicator(
           color: AppColors.textSecondary,
-          semanticsLabel: 'Chargement des livres suivants',
+          semanticsLabel: 'Chargement de la suite',
         ),
       );
     }

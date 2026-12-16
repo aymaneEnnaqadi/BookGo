@@ -9,7 +9,8 @@ import '../../features/books/views/book_detail_view.dart';
 import '../../features/books/views/book_form_view.dart';
 import '../../features/books/views/catalogue_view.dart';
 import '../../features/books/views/library_view.dart';
-import '../../features/borrowings/views/activity_view.dart';
+import '../../features/borrowings/views/borrowing_detail_view.dart';
+import '../../features/borrowings/views/borrowing_list_view.dart';
 import '../../features/profile/views/edit_profile_view.dart';
 import '../../features/profile/views/profile_view.dart';
 import '../widgets/member_tabs.dart';
@@ -29,6 +30,9 @@ abstract final class AppRoutes {
   // The detail opens above the tab it comes from, to go back to it.
   static String catalogueBook(String id) => '$home/books/$id';
   static String libraryBook(String id) => '$library/books/$id';
+  static String borrowing(String id) => '$activity/borrowings/$id';
+  static String borrowedBook(String borrowingId, String bookId) =>
+      '${borrowing(borrowingId)}/books/$bookId';
   static String editLibraryBook(String id) => '${libraryBook(id)}/edit';
 }
 
@@ -50,11 +54,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: routes,
   );
 
-  GoRoute bookPages(String tab) => page(
+  GoRoute bookPages() => page(
     'books/:id',
     (state) => BookDetailView(
       id: state.pathParameters['id']!,
-      editRoute: '$tab/books/${state.pathParameters['id']}/edit',
+      editRoute: '${state.matchedLocation}/edit',
     ),
     routes: [
       page('edit', (state) => EditBookView(id: state.pathParameters['id']!)),
@@ -98,14 +102,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => MemberTabs(shell: shell),
         branches: [
-          tab(AppRoutes.home, const CatalogueView(), [
-            bookPages(AppRoutes.home),
-          ]),
+          tab(AppRoutes.home, const CatalogueView(), [bookPages()]),
           tab(AppRoutes.library, const LibraryView(), [
             page('add', (_) => const AddBookView()),
-            bookPages(AppRoutes.library),
+            bookPages(),
           ]),
-          tab(AppRoutes.activity, const ActivityView()),
+          tab(AppRoutes.activity, const BorrowingListView(), [
+            page(
+              'borrowings/:borrowingId',
+              (state) =>
+                  BorrowingDetailView(id: state.pathParameters['borrowingId']!),
+              routes: [bookPages()],
+            ),
+          ]),
           tab(AppRoutes.profile, const ProfileView(), [
             page('edit', (_) => const EditProfileView()),
           ]),

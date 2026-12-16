@@ -1,8 +1,12 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_books.dart';
+import 'fake_borrowings.dart';
 import 'fakes.dart';
 import 'pump_app.dart';
 
@@ -16,6 +20,10 @@ const _formats = {
   '360-texte-200': (Size(360, 780), 2.0),
 };
 
+/// Photo of a book of the mockups.
+Uint8List coverPhoto(String name) =>
+    File('test/support/covers/$name.png').readAsBytesSync();
+
 typedef GoldenSteps = Future<void> Function(
   WidgetTester tester,
   ProviderContainer container,
@@ -26,6 +34,7 @@ void golden(
   bool signedIn = false,
   FakeAccountApi Function()? accounts,
   FakeBookApi Function()? books,
+  FakeBorrowingApi Function()? borrowings,
   FakePhotoPicker Function()? photos,
   GoldenSteps? steps,
   bool isAnimated = false,
@@ -36,6 +45,7 @@ void golden(
         tester,
         api: accounts?.call(),
         books: books?.call(),
+        borrowings: borrowings?.call(),
         photos: photos?.call(),
         storage: FakeTokenStorage(
           token: signedIn ? salmaToken : null,

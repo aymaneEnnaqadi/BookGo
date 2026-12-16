@@ -2,8 +2,6 @@
 library;
 
 import 'dart:async';
-import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:bookgo/data/models/book_model.dart';
 import 'package:bookgo/ui/core/router/app_router.dart';
@@ -12,12 +10,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/fake_books.dart';
+import '../../support/fake_borrowings.dart';
 import '../../support/fakes.dart';
 import '../../support/golden.dart';
 import '../../support/pump_app.dart';
-
-Uint8List _cover(String name) =>
-    File('test/support/covers/$name.png').readAsBytesSync();
 
 // The books of the mockups.
 final _boite = bookModel(id: 'boite', coverUrl: 'boite');
@@ -81,6 +77,7 @@ void _golden(
   String name, {
   List<BookModel> books = const [],
   void Function(FakeBookApi api)? server,
+  void Function(FakeBorrowingApi api)? borrowings,
   String? photo,
   required String route,
   GoldenSteps? steps,
@@ -88,14 +85,16 @@ void _golden(
 }) => golden(
   name,
   signedIn: true,
-  books: () {
-    final api = FakeBookApi(books)
-      ..onGetCover = (url) async => _cover(url.split('/').first);
+  borrowings: () {
+    final api = FakeBookApi(books)..onGetCover = (url) async => coverPhoto(url);
     server?.call(api);
-    return api;
+    final borrowingApi = FakeBorrowingApi(api);
+    borrowings?.call(borrowingApi);
+    return borrowingApi;
   },
   photos: () =>
-      FakePhotoPicker()..photo = photo == null ? notAPicture : _cover(photo),
+      FakePhotoPicker()
+        ..photo = photo == null ? notAPicture : coverPhoto(photo),
   steps: (tester, container) async {
     container.read(appRouterProvider).go(route);
     await tester.pumpAndSettle();
@@ -178,6 +177,34 @@ void main() {
     'M02-normal',
     route: AppRoutes.catalogueBook('boite'),
     books: [_boite],
+  );
+  _golden(
+    'M02-envoi',
+    route: AppRoutes.catalogueBook('boite'),
+    books: [_boite],
+    borrowings: (api) => api.beforeChange = () => never,
+    steps: (tester, _) => tapText(tester, "Demander l'emprunt"),
+    isAnimated: true,
+  );
+  _golden(
+    'M02-erreur-envoi',
+    route: AppRoutes.catalogueBook('boite'),
+    books: [_boite],
+    borrowings: (api) => api.beforeChange = fail,
+    steps: (tester, _) => tapText(tester, "Demander l'emprunt"),
+  );
+  _golden(
+    'M02-deja-demande',
+    route: AppRoutes.catalogueBook('boite'),
+    books: [_boite],
+    borrowings: (api) => api.borrowings = [borrowingModel(bookId: 'boite')],
+  );
+  _golden(
+    'M02-reserve-pour-moi',
+    route: AppRoutes.catalogueBook('habits'),
+    books: [_habits],
+    borrowings: (api) =>
+        api.borrowings = [borrowingModel(bookId: 'habits', status: 'ACCEPTED')],
   );
   _golden(
     'M02-mon-livre',
@@ -294,6 +321,4 @@ void main() {
     route: AppRoutes.editLibraryBook('boite'),
     books: [bookModel(id: 'boite', ownerId: salma.id, coverUrl: 'boite')],
   );
-
-  _golden('M05-vide', route: AppRoutes.activity);
 }

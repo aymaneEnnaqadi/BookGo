@@ -10,7 +10,7 @@ Chaque jalon livre une fonctionnalité complète, du backend à l'écran. On ter
 - [x] Jalon 1 — Socle backend
 - [x] Jalon 2 — Comptes et connexion
 - [x] Jalon 3 — Livres
-- [ ] Jalon 4 — Emprunts
+- [x] Jalon 4 — Emprunts
 - [ ] Jalon 5 — Livreurs
 - [ ] Jalon 6 — Demande de livraison et affectation
 - [ ] Jalon 7 — Collecte, remise et paiement
@@ -117,7 +117,7 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 **Mobile**
 - [x] Barre d'onglets de l'espace membre
 - [x] M01 — Accueil
-- [x] M02 — Détail du livre (« Demander l'emprunt » arrive au jalon 4)
+- [x] M02 — Détail du livre (« Demander l'emprunt » est ajouté au jalon 4)
 - [x] M03 — Ma bibliothèque
 - [x] M04 — Ajouter ou modifier un livre, avec reprise si l'envoi de la photo échoue
 
@@ -126,22 +126,22 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 
 ## Jalon 4 — Emprunts
 
-- [ ] Décision prise : données manquantes dans l'API et durée d'emprunt
+- [x] Décision prise : titre, couverture et noms ajoutés à l'API ; pas de durée d'emprunt
 
 **Backend (book-service)**
-- [ ] Migration `V2__create_borrowings.sql`, avec l'index unique partiel sur `book_id`
-- [ ] Demande d'emprunt : refus pour son propre livre, réutilisation d'une demande déjà en attente
-- [ ] Acceptation : livre et emprunt mis à jour dans une seule transaction, avec verrou
-- [ ] Refus, annulation sans mission liée, liste et détail selon le rôle
-- [ ] Test de concurrence : deux acceptations simultanées, une seule réussit
+- [x] Migration `V2__create_borrowings.sql`, avec l'index unique partiel sur `book_id`
+- [x] Demande d'emprunt : refus pour son propre livre, réutilisation d'une demande déjà en attente
+- [x] Acceptation : livre et emprunt mis à jour dans une seule transaction, avec verrou
+- [x] Refus, annulation sans mission liée, liste et détail selon le rôle
+- [x] Test de concurrence : deux acceptations simultanées, une seule réussit
 
 **Mobile**
-- [ ] Demande d'emprunt depuis M02 : le bouton de la maquette n'est pas encore dans l'application
-- [ ] M05 — Mes emprunts : remplace la page vide de l'onglet « Activité »
-- [ ] M06 — Détail de l'emprunt : vues propriétaire et emprunteur
+- [x] Demande d'emprunt depuis M02, et rappel de la demande ou de l'emprunt en cours
+- [x] M05 — Mes emprunts : envoyées, reçues et historique
+- [x] M06 — Détail de l'emprunt : vues propriétaire et emprunteur ; « Organiser la livraison » arrive au jalon 6 avec M07, et les textes des statuts BORROWED et RETURNING aux jalons 7 et 8
 
 **Vérification**
-- [ ] TEST-03 : demande, acceptation, puis livre affiché « Réservé »
+- [x] TEST-03 : demande, acceptation, puis livre affiché « Réservé »
 
 ## Jalon 5 — Livreurs
 
@@ -176,7 +176,7 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 - [ ] Test de reprise : Book Service arrêté puis relancé, sans doublon
 
 **Mobile**
-- [ ] M07 — Demande de livraison
+- [ ] M07 — Demande de livraison, ouverte par « Organiser la livraison » de M06
 - [ ] M08 — Suivi de livraison, avec le code
 - [ ] L01 — Accueil livreur et disponibilité
 - [ ] L02 — Détail de la mission

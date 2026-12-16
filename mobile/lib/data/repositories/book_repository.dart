@@ -3,37 +3,37 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/models/book.dart';
+import '../../domain/models/result_page.dart';
 import '../services/book_api.dart';
 
 final bookRepositoryProvider = Provider<BookRepository>(
   (ref) => BookRepository(
     ref.watch(bookApiProvider),
-    onChanged: ref.read(bookChangesProvider.notifier)._add,
+    onChanged: ref.read(bookChangesProvider.notifier).announce,
   ),
 );
 
-/// Changes when the user publishes, edits or withdraws a book. The screens
-/// that show books listen to it, to load them again.
+/// Changes when the user publishes, edits or withdraws a book, or when a
+/// borrowing changes its status. The screens that show books listen to it, to
+/// load them again.
 final bookChangesProvider = NotifierProvider<BookChanges, int>(BookChanges.new);
 
 class BookChanges extends Notifier<int> {
   @override
   int build() => 0;
 
-  void _add() => state++;
+  void announce() => state++;
 }
 
 /// Every method throws an `AppException` on failure.
 class BookRepository {
   const BookRepository(this._api, {required this.onChanged});
 
-  static const pageSize = 20;
-
   final BookApi _api;
   final void Function() onChanged;
 
   /// Books that can be borrowed, the newest first.
-  Future<BookPage> searchCatalogue({
+  Future<ResultPage<Book>> searchCatalogue({
     required String query,
     required BookCategory? category,
     required int page,
@@ -41,12 +41,16 @@ class BookRepository {
     query: query,
     category: category?.code,
     page: page,
-    size: pageSize,
+    size: ResultPage.size,
   )).toDomain();
 
   /// All the books of the user, also those withdrawn.
-  Future<BookPage> getOwnBooks({required int page}) async =>
-      (await _api.search(isMine: true, page: page, size: pageSize)).toDomain();
+  Future<ResultPage<Book>> getOwnBooks({required int page}) async =>
+      (await _api.search(
+        isMine: true,
+        page: page,
+        size: ResultPage.size,
+      )).toDomain();
 
   Future<Book> getBook(String id) async => (await _api.getBook(id)).toDomain();
 

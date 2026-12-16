@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../data/repositories/book_repository.dart';
 import '../../../../domain/models/book.dart';
+import '../../../../domain/models/result_page.dart';
+import '../../../core/lists/paged_list_view_model.dart';
 import 'book_list_view_model.dart';
 
 @immutable
@@ -66,7 +68,7 @@ class CatalogueFiltersViewModel extends Notifier<CatalogueFilters> {
 }
 
 final catalogueViewModelProvider =
-    AsyncNotifierProvider.autoDispose<CatalogueViewModel, BookList>(
+    AsyncNotifierProvider.autoDispose<CatalogueViewModel, PagedList<Book>>(
       CatalogueViewModel.new,
       // The user retries with the button.
       retry: (_, _) => null,
@@ -78,13 +80,13 @@ class CatalogueViewModel extends BookListViewModel {
   late CatalogueFilters _filters;
 
   @override
-  Future<BookList> build() {
+  Future<PagedList<Book>> build() {
     _filters = ref.watch(catalogueFiltersProvider);
     return super.build();
   }
 
   @override
-  Future<BookPage> fetch(int page) => ref
+  Future<ResultPage<Book>> fetch(int page) => ref
       .read(bookRepositoryProvider)
       .searchCatalogue(
         query: _filters.query,

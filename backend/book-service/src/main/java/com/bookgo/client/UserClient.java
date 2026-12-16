@@ -40,8 +40,18 @@ public class UserClient {
 			.build();
 	}
 
+	/** The token stays valid for hours, so the state of the account is asked before each change. */
+	public InternalUserDto getActiveUser(UUID id) {
+		InternalUserDto user = findUser(id).orElseThrow(() -> new BusinessException(HttpStatus.UNAUTHORIZED,
+				"UNAUTHENTICATED", "Votre session a expiré. Reconnectez-vous."));
+		if (!user.active()) {
+			throw new BusinessException(HttpStatus.FORBIDDEN, "ACCOUNT_INACTIVE", "Ce compte est suspendu.");
+		}
+		return user;
+	}
+
 	/** Empty when the account does not exist. */
-	public Optional<InternalUserDto> findUser(UUID id) {
+	private Optional<InternalUserDto> findUser(UUID id) {
 		try {
 			return Optional
 				.ofNullable(this.http.get().uri("/internal/users/{id}", id).retrieve().body(InternalUserDto.class));

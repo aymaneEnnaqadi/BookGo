@@ -70,6 +70,8 @@ void main() {
 
     await tap(tester, find.byType(BookCover));
     expect(find.text('Youssef Amrani'), findsOneWidget);
+    await tester.drag(find.byType(ListView).last, const Offset(0, -300));
+    await tester.pumpAndSettle();
     expect(find.text('Développement personnel'), findsOneWidget);
     expect(find.text('Modifier'), findsNothing);
     expect(find.byType(NavigationBar), findsNothing);
@@ -283,7 +285,7 @@ void main() {
     await open(tester);
     await search(tester, 'habits');
     await openTab(tester, 'Activité');
-    expect(find.text('Aucun emprunt pour le moment'), findsOneWidget);
+    expect(find.text('Aucune demande envoyée'), findsOneWidget);
     await tap(tester, find.text('Trouver un livre'));
     expect(find.text('habits'), findsOneWidget);
   });

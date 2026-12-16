@@ -16,12 +16,11 @@ public class BookMapper {
 	}
 
 	public PageDto<BookDto> toDto(Page<Book> page) {
-		return new PageDto<>(page.map(this::toDto).getContent(), page.getNumber(), page.getSize(),
-				page.getTotalElements());
+		return PageDto.of(page.map(this::toDto));
 	}
 
 	/** The address changes with the photo, so the applications can keep the photo in their cache. */
-	private static String coverUrl(Book book) {
+	static String coverUrl(Book book) {
 		String path = book.getCoverPath();
 		return (path == null) ? null
 				: "/books/" + book.getId() + "/cover?v=" + path.substring(0, path.lastIndexOf('.'));

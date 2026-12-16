@@ -40,7 +40,7 @@ class EditBookView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Once loaded, the form stays, even if the book is loading again.
     return switch (ref.watch(bookDetailViewModelProvider(id))) {
-      AsyncValue(:final value?) => _BookForm(book: value),
+      AsyncValue(:final value?) => _BookForm(book: value.book),
       AsyncValue(isLoading: true) => Scaffold(
         appBar: AppBar(),
         body: const BookDetailSkeleton(),

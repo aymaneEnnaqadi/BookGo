@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>M05 — Mes emprunts</title>
+<link rel="stylesheet" href="_kit/bookgo.css">
+</head>
+<body>
+
+<section class="screen" data-state="envoyees">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Mes emprunts</h1>
+    <div class="section">
+      <div class="scroll-x"><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Envoyées</button><button class="chip" aria-pressed="false">Reçues</button><button class="chip" aria-pressed="false">Historique</button></div>
+    </div>
+    <ul class="stack" style="gap:24px">
+      <li><a class="book-row" href="#"><div class="cover" data-tone="1"><span>L</span></div><div class="tight grow"><h3 class="body clamp-2">La Boîte à merveilles</h3><p class="supporting clamp-2">Propriétaire&nbsp;: Youssef Amrani</p><span class="status s-pending">En attente de réponse</span></div></a></li>
+      <li><a class="book-row" href="#"><div class="cover" data-tone="4" dir="rtl" lang="ar"><span>ا</span></div><div class="tight grow"><h3 class="body clamp-2" dir="rtl" lang="ar">الخبز الحافي</h3><p class="supporting clamp-2">Propriétaire&nbsp;: Nadia El Fassi</p><span class="status s-progress">Demande acceptée</span></div></a></li>
+      <li><a class="book-row" href="#"><div class="cover" data-tone="3"><span>L</span></div><div class="tight grow"><h3 class="body clamp-2">Le Passé simple</h3><p class="supporting clamp-2">Propriétaire&nbsp;: Omar Tazi</p><span class="status s-progress">Livre emprunté</span></div></a></li>
+    </ul>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" aria-current="page" href="#"><i class="icon i-swap_horiz_rounded" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="recues">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Mes emprunts</h1>
+    <div class="section">
+      <div class="scroll-x"><button class="chip" aria-pressed="false">Envoyées</button><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Reçues</button><button class="chip" aria-pressed="false">Historique</button></div>
+    </div>
+    <section class="stack" style="gap:16px"><h2 class="title">À vous de répondre</h2>
+    <ul class="stack" style="gap:24px">
+      <li><a class="book-row" href="#"><div class="cover" data-tone="2"><span>A</span></div><div class="tight grow"><h3 class="body clamp-2">Atomic Habits</h3><p class="supporting clamp-2">Emprunteur&nbsp;: Karim Alaoui</p><span class="status s-pending">En attente de réponse</span></div></a></li>
+      <li><a class="book-row" href="#"><div class="cover"><span>V</span></div><div class="tight grow"><h3 class="body clamp-2">Vingt mille lieues sous les mers, édition intégrale illustrée</h3><p class="supporting clamp-2">Emprunteur&nbsp;: Nadia El Fassi</p><span class="status s-pending">En attente de réponse</span></div></a></li>
+    </ul>
+    </section>
+    <section class="stack" style="gap:16px"><h2 class="title">En cours</h2>
+    <ul class="stack" style="gap:24px">
+      <li><a class="book-row" href="#"><div class="cover" data-tone="3"><span>L</span></div><div class="tight grow"><h3 class="body clamp-2">Le Passé simple</h3><p class="supporting clamp-2">Emprunteur&nbsp;: Omar Tazi</p><span class="status s-progress">Demande acceptée</span></div></a></li>
+    </ul>
+    </section>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" aria-current="page" href="#"><i class="icon i-swap_horiz_rounded" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="historique">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Mes emprunts</h1>
+    <div class="section">
+      <div class="scroll-x"><button class="chip" aria-pressed="false">Envoyées</button><button class="chip" aria-pressed="false">Reçues</button><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Historique</button></div>
+    </div>
+    <ul class="stack" style="gap:24px">
+      <li><a class="book-row" href="#"><div class="cover" data-tone="2"><span>A</span></div><div class="tight grow"><h3 class="body clamp-2">Atomic Habits</h3><p class="supporting clamp-2">Emprunteur&nbsp;: Nadia El Fassi</p><span class="status s-success">Livre restitué</span></div></a></li>
+      <li><a class="book-row" href="#"><div class="cover" data-tone="4" dir="rtl" lang="ar"><span>ا</span></div><div class="tight grow"><h3 class="body clamp-2" dir="rtl" lang="ar">الخبز الحافي</h3><p class="supporting clamp-2">Propriétaire&nbsp;: Nadia El Fassi</p><span class="status s-neutral">Emprunt annulé</span></div></a></li>
+      <li><a class="book-row" href="#"><div class="cover" data-tone="1"><span>L</span></div><div class="tight grow"><h3 class="body clamp-2">La Boîte à merveilles</h3><p class="supporting clamp-2">Propriétaire&nbsp;: Youssef Amrani</p><span class="status s-error">Demande refusée</span></div></a></li>
+    </ul>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" aria-current="page" href="#"><i class="icon i-swap_horiz_rounded" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="chargement">
+  <div class="statusbar"></div>
+  <main class="content" aria-busy="true">
+    <h1 class="headline">Mes emprunts</h1>
+    <div class="section">
+      <div class="scroll-x"><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Envoyées</button><button class="chip" aria-pressed="false">Reçues</button><button class="chip" aria-pressed="false">Historique</button></div>
+    </div>
+    <ul class="stack" style="gap:24px">
+      <li class="book-row"><span class="skel" style="width:64px;aspect-ratio:2/3"></span><div class="stack grow"><span class="skel" style="width:90%;height:24px"></span><span class="skel" style="width:50%;height:20px"></span><span class="skel" style="width:40%;height:20px"></span></div></li>
+      <li class="book-row"><span class="skel" style="width:64px;aspect-ratio:2/3"></span><div class="stack grow"><span class="skel" style="width:70%;height:24px"></span><span class="skel" style="width:50%;height:20px"></span><span class="skel" style="width:40%;height:20px"></span></div></li>
+      <li class="book-row"><span class="skel" style="width:64px;aspect-ratio:2/3"></span><div class="stack grow"><span class="skel" style="width:80%;height:24px"></span><span class="skel" style="width:50%;height:20px"></span><span class="skel" style="width:40%;height:20px"></span></div></li>
+    </ul>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" aria-current="page" href="#"><i class="icon i-swap_horiz_rounded" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="vide-envoyees">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Mes emprunts</h1>
+    <div class="section">
+      <div class="scroll-x"><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Envoyées</button><button class="chip" aria-pressed="false">Reçues</button><button class="chip" aria-pressed="false">Historique</button></div>
+    </div>
+    <div class="center"><div class="tight"><h2 class="title">Aucune demande envoyée</h2><p class="supporting">Trouvez un livre à emprunter.</p></div><button class="btn btn-secondary">Trouver un livre</button></div>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" aria-current="page" href="#"><i class="icon i-swap_horiz_rounded" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="vide-recues">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Mes emprunts</h1>
+    <div class="section">
+      <div class="scroll-x"><button class="chip" aria-pressed="false">Envoyées</button><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Reçues</button><button class="chip" aria-pressed="false">Historique</button></div>
+    </div>
+    <div class="center"><div class="tight"><h2 class="title">Aucune demande reçue</h2><p class="supporting">Les demandes pour vos livres s’afficheront ici.</p></div></div>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" aria-current="page" href="#"><i class="icon i-swap_horiz_rounded" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="vide-historique">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Mes emprunts</h1>
+    <div class="section">
+      <div class="scroll-x"><button class="chip" aria-pressed="false">Envoyées</button><button class="chip" aria-pressed="false">Reçues</button><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Historique</button></div>
+    </div>
+    <div class="center"><div class="tight"><h2 class="title">Aucun emprunt terminé</h2><p class="supporting">Les emprunts rendus, refusés ou annulés s’afficheront ici.</p></div></div>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" aria-current="page" href="#"><i class="icon i-swap_horiz_rounded" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="erreur">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Mes emprunts</h1>
+    <div class="section">
+      <div class="scroll-x"><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Envoyées</button><button class="chip" aria-pressed="false">Reçues</button><button class="chip" aria-pressed="false">Historique</button></div>
+    </div>
+    <div class="center"><div class="tight"><h2 class="title">Connexion impossible</h2><p class="supporting">Vérifiez votre réseau, puis réessayez.</p></div><button class="btn btn-secondary">Réessayer</button></div>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" aria-current="page" href="#"><i class="icon i-swap_horiz_rounded" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+</body>
+</html>

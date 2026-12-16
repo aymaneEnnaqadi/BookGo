@@ -115,6 +115,7 @@ erDiagram
         uuid book_id FK
         uuid owner_id
         uuid borrower_id
+        varchar borrower_name
         varchar status
         text owner_pickup_address
         timestamptz borrowed_at
@@ -149,8 +150,9 @@ Une ligne représente un exemplaire physique. La couverture est stockée dans un
 | book_id | UUID | FK books.id |
 | owner_id | UUID | REF users.id, propriétaire au moment de la demande |
 | borrower_id | UUID | REF users.id |
+| borrower_name | VARCHAR(120) | Copie du nom affiché au moment de la demande |
 | status | VARCHAR(20) | PENDING, ACCEPTED, REJECTED, BORROWED, RETURNING, COMPLETED, CANCELLED |
-| owner_pickup_address | TEXT | Adresse confirmée par le propriétaire ; NULL avant acceptation |
+| owner_pickup_address | TEXT | Adresse confirmée par le propriétaire, 300 caractères maximum ; NULL avant acceptation |
 | outbound_delivery_id | UUID | REF deliveries.id, NULL |
 | return_delivery_id | UUID | REF deliveries.id, NULL |
 | accepted_at | TIMESTAMPTZ | NULL avant acceptation |
@@ -159,9 +161,11 @@ Une ligne représente un exemplaire physique. La couverture est stockée dans un
 
 CHECK owner_id <> borrower_id. Le propriétaire de l'emprunt doit correspondre au propriétaire du livre. Les références aux missions servent à coordonner la création, le retour et l'annulation, sans FK interbase.
 
-**Contrainte essentielle :** index unique partiel sur book_id lorsque status est ACCEPTED, BORROWED ou RETURNING. L'acceptation verrouille le livre, vérifie sa disponibilité, réserve le livre et accepte la demande dans une seule transaction Book Service. Les autres demandes en attente ne peuvent pas réussir tant que l'exemplaire est réservé ou emprunté.
+**Contrainte essentielle :** index unique partiel sur book_id lorsque status est ACCEPTED, BORROWED ou RETURNING. L'acceptation verrouille le livre, vérifie sa disponibilité, réserve le livre et accepte la demande dans une seule transaction Book Service. Les autres demandes en attente ne peuvent pas réussir tant que l'exemplaire est réservé ou emprunté : elles restent PENDING. Un second index unique partiel, sur (book_id, borrower_id) lorsque status est PENDING, empêche deux demandes en attente du même membre.
 
-Aucune date d'échéance obligatoire n'est ajoutée dans cette version : la durée du prêt reste à décider. Il n'y a ni prolongation ni pénalité.
+Toute modification d'un emprunt verrouille d'abord son livre, puis lit l'emprunt : les opérations sur un même livre passent donc l'une après l'autre.
+
+L'emprunt n'a pas de durée dans cette version, donc pas de date d'échéance, de prolongation ni de pénalité.
 
 ## 4. Delivery Service — deliveries_db
 
@@ -390,7 +394,6 @@ Le script d'initialisation PostgreSQL crée les trois bases, leurs propriétaire
 
 - Prix minimum initial de démonstration en MAD.
 - Politique des codes : nombre maximal de tentatives, durée de validité et traitement des blocages.
-- Absence de durée d'emprunt obligatoire dans le MVP ou adoption d'une durée convenue.
 - Validation des flux de récupération après échec de communication, annulation et double demande.
 
 Ce document décrit les modèles logiques et contraintes proposés. Les migrations SQL effectives et les tests de concurrence seront réalisés pendant l'implémentation.
