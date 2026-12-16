@@ -20,7 +20,8 @@ import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.WebExceptionHandler;
 
 /**
- * Answers in the common format when the gateway itself fails: unknown route, or service that cannot be reached.
+ * Answers in the common format when the gateway itself fails: refused token, unknown route, or service that
+ * cannot be reached.
  * Errors returned by a service go through unchanged.
  */
 @Component
@@ -69,6 +70,8 @@ public class GatewayErrorHandler implements WebExceptionHandler {
 	private ErrorDto errorOf(HttpStatusCode status) {
 		String traceId = UUID.randomUUID().toString();
 		return switch (status.value()) {
+			case 401 -> new ErrorDto("UNAUTHENTICATED", "Votre session a expiré. Reconnectez-vous.", List.of(), traceId);
+			case 403 -> new ErrorDto("ACCESS_DENIED", "Vous n'avez pas accès à cette ressource.", List.of(), traceId);
 			case 404 -> new ErrorDto("NOT_FOUND", "Ressource introuvable.", List.of(), traceId);
 			case 503 -> new ErrorDto("SERVICE_UNAVAILABLE",
 					"Ce service est momentanément indisponible. Réessayez plus tard.", List.of(), traceId);

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>S01 — Connexion</title>
+<link rel="stylesheet" href="_kit/bookgo.css">
+</head>
+<body>
+
+<section class="screen" data-state="normal">
+  <div class="statusbar"></div>
+  <main class="content" style="padding-top:56px;gap:32px">
+    <div class="stack"><h1 class="headline">BookGo</h1><p class="body">Prêtez vos livres, empruntez ceux des autres membres.</p></div>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="normal-email">Adresse email</label>
+        <div class="input"><input id="normal-email" type="email"></div>
+      </div>
+      <div class="field">
+        <label for="normal-mdp">Mot de passe</label>
+        <div class="input"><input id="normal-mdp" type="password"><button class="iconbtn" style="margin:-12px -12px -12px 0" aria-label="Afficher le mot de passe"><i class="icon i-visibility_outlined" aria-hidden="true"></i></button></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Se connecter</button>
+    <a class="btn" href="#">Créer un compte</a>
+  </div>
+</section>
+
+<section class="screen" data-state="champs-vides">
+  <div class="statusbar"></div>
+  <main class="content" style="padding-top:56px;gap:32px">
+    <div class="stack"><h1 class="headline">BookGo</h1><p class="body">Prêtez vos livres, empruntez ceux des autres membres.</p></div>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="champs-vides-email">Adresse email</label>
+        <div class="input invalid"><input id="champs-vides-email" type="email"></div>
+        <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Saisissez votre adresse email.</span></p>
+      </div>
+      <div class="field">
+        <label for="champs-vides-mdp">Mot de passe</label>
+        <div class="input invalid"><input id="champs-vides-mdp" type="password"><button class="iconbtn" style="margin:-12px -12px -12px 0" aria-label="Afficher le mot de passe"><i class="icon i-visibility_outlined" aria-hidden="true"></i></button></div>
+        <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Saisissez votre mot de passe.</span></p>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Se connecter</button>
+    <a class="btn" href="#">Créer un compte</a>
+  </div>
+</section>
+
+<section class="screen" data-state="envoi">
+  <div class="statusbar"></div>
+  <main class="content" style="padding-top:56px;gap:32px">
+    <div class="stack"><h1 class="headline">BookGo</h1><p class="body">Prêtez vos livres, empruntez ceux des autres membres.</p></div>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="envoi-email">Adresse email</label>
+        <div class="input"><input id="envoi-email" type="email" value="salma.bennani@example.com"></div>
+      </div>
+      <div class="field">
+        <label for="envoi-mdp">Mot de passe</label>
+        <div class="input"><input id="envoi-mdp" type="password" value="motdepasse"><button class="iconbtn" style="margin:-12px -12px -12px 0" aria-label="Afficher le mot de passe"><i class="icon i-visibility_outlined" aria-hidden="true"></i></button></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary" disabled><i class="spinner" aria-hidden="true"></i>Connexion en cours</button>
+    <a class="btn" href="#">Créer un compte</a>
+  </div>
+</section>
+
+<section class="screen" data-state="erreur-identifiants">
+  <div class="statusbar"></div>
+  <main class="content" style="padding-top:56px;gap:32px">
+    <div class="stack"><h1 class="headline">BookGo</h1><p class="body">Prêtez vos livres, empruntez ceux des autres membres.</p></div>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="erreur-identifiants-email">Adresse email</label>
+        <div class="input"><input id="erreur-identifiants-email" type="email" value="salma.bennani@example.com"></div>
+      </div>
+      <div class="field">
+        <label for="erreur-identifiants-mdp">Mot de passe</label>
+        <div class="input"><input id="erreur-identifiants-mdp" type="password" value="motdepasse"><button class="iconbtn" style="margin:-12px -12px -12px 0" aria-label="Afficher le mot de passe"><i class="icon i-visibility_outlined" aria-hidden="true"></i></button></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Email ou mot de passe incorrect.</span></p>
+    <button class="btn btn-primary">Se connecter</button>
+    <a class="btn" href="#">Créer un compte</a>
+  </div>
+</section>
+
+<section class="screen" data-state="compte-suspendu">
+  <div class="statusbar"></div>
+  <main class="content" style="padding-top:56px;gap:32px">
+    <div class="stack"><h1 class="headline">BookGo</h1><p class="body">Prêtez vos livres, empruntez ceux des autres membres.</p></div>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="compte-suspendu-email">Adresse email</label>
+        <div class="input"><input id="compte-suspendu-email" type="email" value="salma.bennani@example.com"></div>
+      </div>
+      <div class="field">
+        <label for="compte-suspendu-mdp">Mot de passe</label>
+        <div class="input"><input id="compte-suspendu-mdp" type="password" value="motdepasse"><button class="iconbtn" style="margin:-12px -12px -12px 0" aria-label="Afficher le mot de passe"><i class="icon i-visibility_outlined" aria-hidden="true"></i></button></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Ce compte est suspendu. Vous ne pouvez pas vous connecter.</span></p>
+    <button class="btn btn-primary">Se connecter</button>
+    <a class="btn" href="#">Créer un compte</a>
+  </div>
+</section>
+
+<section class="screen" data-state="hors-connexion">
+  <div class="statusbar"></div>
+  <main class="content" style="padding-top:56px;gap:32px">
+    <div class="stack"><h1 class="headline">BookGo</h1><p class="body">Prêtez vos livres, empruntez ceux des autres membres.</p></div>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="hors-connexion-email">Adresse email</label>
+        <div class="input"><input id="hors-connexion-email" type="email" value="salma.bennani@example.com"></div>
+      </div>
+      <div class="field">
+        <label for="hors-connexion-mdp">Mot de passe</label>
+        <div class="input"><input id="hors-connexion-mdp" type="password" value="motdepasse"><button class="iconbtn" style="margin:-12px -12px -12px 0" aria-label="Afficher le mot de passe"><i class="icon i-visibility_outlined" aria-hidden="true"></i></button></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Connexion au serveur impossible. Vérifiez votre réseau, puis réessayez.</span></p>
+    <button class="btn btn-primary">Se connecter</button>
+    <a class="btn" href="#">Créer un compte</a>
+  </div>
+</section>
+
+<section class="screen" data-state="session-expiree">
+  <div class="statusbar"></div>
+  <main class="content" style="padding-top:56px;gap:32px">
+    <div class="stack"><h1 class="headline">BookGo</h1><p class="body">Prêtez vos livres, empruntez ceux des autres membres.</p></div>
+    <div class="card"><p class="row" style="align-items:flex-start"><i class="icon i-info_outline_rounded" aria-hidden="true"></i><span class="grow">Votre session a expiré. <span style="display:block">Reconnectez-vous.</span></span></p></div>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="session-expiree-email">Adresse email</label>
+        <div class="input"><input id="session-expiree-email" type="email" value="salma.bennani@example.com"></div>
+      </div>
+      <div class="field">
+        <label for="session-expiree-mdp">Mot de passe</label>
+        <div class="input"><input id="session-expiree-mdp" type="password"><button class="iconbtn" style="margin:-12px -12px -12px 0" aria-label="Afficher le mot de passe"><i class="icon i-visibility_outlined" aria-hidden="true"></i></button></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Se connecter</button>
+    <a class="btn" href="#">Créer un compte</a>
+  </div>
+</section>
+
+</body>
+</html>

@@ -12,6 +12,8 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -27,6 +29,18 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler(BusinessException.class)
 	ResponseEntity<Object> handleBusiness(BusinessException ex) {
 		return respond(ex, ex.getStatus(), new HttpHeaders(), ex.getCode(), ex.getMessage(), List.of());
+	}
+
+	@ExceptionHandler(AuthenticationException.class)
+	ResponseEntity<Object> handleUnauthenticated(AuthenticationException ex) {
+		return respond(ex, HttpStatus.UNAUTHORIZED, new HttpHeaders(), "UNAUTHENTICATED",
+				"Votre session a expiré. Reconnectez-vous.", List.of());
+	}
+
+	@ExceptionHandler(AccessDeniedException.class)
+	ResponseEntity<Object> handleAccessDenied(AccessDeniedException ex) {
+		return respond(ex, HttpStatus.FORBIDDEN, new HttpHeaders(), "ACCESS_DENIED",
+				"Vous n'avez pas accès à cette ressource.", List.of());
 	}
 
 	@ExceptionHandler(Exception.class)

@@ -1,0 +1,24 @@
+package com.bookgo.service;
+
+import java.util.UUID;
+
+import com.bookgo.dto.InternalUserDto;
+import com.bookgo.dto.RegisterRequest;
+import com.bookgo.dto.UpdateProfileRequest;
+import com.bookgo.dto.UserDto;
+
+public interface IUserService {
+
+	/** Public registration: always a MEMBER. */
+	UserDto register(RegisterRequest request);
+
+	/** Creates the administrator, unless there is already one. Returns whether it was created. */
+	boolean createFirstAdmin(RegisterRequest request);
+
+	UserDto getProfile(UUID userId);
+
+	UserDto updateProfile(UUID userId, UpdateProfileRequest request);
+
+	InternalUserDto getInternalUser(UUID userId);
+
+}

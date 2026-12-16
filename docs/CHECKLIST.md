@@ -6,9 +6,9 @@ Chaque jalon livre une fonctionnalité complète, du backend à l'écran. On ter
 
 ## Avancement
 
-- [ ] Jalon 0 — Préparation
+- [x] Jalon 0 — Préparation
 - [x] Jalon 1 — Socle backend
-- [ ] Jalon 2 — Comptes et connexion
+- [x] Jalon 2 — Comptes et connexion
 - [ ] Jalon 3 — Livres
 - [ ] Jalon 4 — Emprunts
 - [ ] Jalon 5 — Livreurs
@@ -51,7 +51,7 @@ Chaque jalon livre une fonctionnalité complète, du backend à l'écran. On ter
 - [x] Projet Flutter créé, avec thème, client API, stockage du jeton et routeur ; analyse, tests et build Android réussis
 - [x] Guide de design et skill de maquettes
 - [x] Police Figtree intégrée à l'application à la place de Roboto
-- [ ] Application lancée sur un téléphone ou un émulateur — le build iOS échoue : composant iOS 26.2 absent de Xcode
+- [x] Application lancée dans le navigateur ; l'essai sur un téléphone est prévu au jalon 10
 - [x] Docker démarré, dans une version compatible avec `TECH-STACK.md`
 - [x] Java 21 utilisé pour le backend
 - [x] Version de Flutter décidée : 3.47.7, la version installée
@@ -90,21 +90,21 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 - [x] Décision prise : le jeton dure 3 heures, sans renouvellement
 
 **Backend (user-service)**
-- [ ] Migration `V1__create_users_and_roles.sql`
-- [ ] Inscription : crée toujours un MEMBER, email unique, mot de passe haché avec BCrypt
-- [ ] Connexion et JWT, avec vérification dans la Gateway et dans les services
-- [ ] Consultation et modification de son profil ; compte suspendu refusé
-- [ ] Création contrôlée du premier compte ADMIN
-- [ ] Endpoint interne `/internal/users/{id}`, avec identifiants de service
+- [x] Migration `V1__create_users_and_roles.sql`
+- [x] Inscription : crée toujours un MEMBER, email unique, mot de passe haché avec BCrypt
+- [x] Connexion et JWT, avec vérification dans la Gateway et dans les services
+- [x] Consultation et modification de son profil ; compte suspendu refusé
+- [x] Création contrôlée du premier compte ADMIN
+- [x] Endpoint interne `/internal/users/{id}`, avec identifiants de service
 
 **Mobile**
-- [ ] S01 — Connexion
-- [ ] S02 — Inscription
-- [ ] S03 — Profil et déconnexion
-- [ ] Redirection selon la session ; retour à la connexion quand le jeton expire
+- [x] S01 — Connexion
+- [x] S02 — Inscription
+- [x] S03 — Profil et déconnexion ; la barre d'onglets de la maquette arrive au jalon 3 et « Devenir livreur » au jalon 5, avec M09
+- [x] Redirection selon la session ; retour à la connexion quand le jeton expire
 
 **Vérification**
-- [ ] TEST-01 : inscription puis connexion d'un membre sur l'application
+- [x] TEST-01 : inscription puis connexion d'un membre sur l'application
 
 ## Jalon 3 — Livres
 

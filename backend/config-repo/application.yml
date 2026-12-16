@@ -6,8 +6,20 @@ eureka:
   instance:
     prefer-ip-address: true
 
-# Used only by the services that have a database.
+bookgo:
+  jwt:
+    # Signs the tokens in user-service and checks them in the gateway and the services: 32 characters or more.
+    secret: ${JWT_SECRET}
+
 spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # The "roles" claim gives ROLE_MEMBER, ROLE_DRIVER and ROLE_ADMIN.
+          authorities-claim-name: roles
+          authority-prefix: ROLE_
+  # Used only by the services that have a database.
   jpa:
     open-in-view: false
     hibernate:

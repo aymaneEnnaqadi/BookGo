@@ -73,6 +73,19 @@ Les informations de profil sont accessibles uniquement au titulaire et à l'admi
 
 L'inscription crée un compte MEMBER ; role n'est pas accepté dans le corps de la requête. L'approbation livreur ajoute DRIVER. Seul un livreur approuvé et actif peut passer disponible. La déconnexion supprime le jeton côté client ; aucun refresh token n'est exigé pour le MVP. Une nouvelle connexion actualise les rôles après une approbation. Le jeton dure 3 heures, sans renouvellement ; les opérations sensibles vérifient aussi l'état actuel du compte.
 
+Règles de saisie, appliquées à l'inscription et à la modification du profil :
+
+| Champ | Règle |
+|---|---|
+| fullName | Obligatoire, 120 caractères maximum |
+| email | Obligatoire, 254 caractères maximum ; enregistré en minuscules |
+| phone | Obligatoire ; 9 à 15 chiffres, avec ou sans + ; espaces, points et tirets retirés |
+| password | Obligatoire ; 8 caractères minimum, 72 octets maximum (limite de BCrypt) ; inscription uniquement |
+
+Un email inconnu et un mot de passe incorrect donnent la même réponse INVALID_CREDENTIALS. ACCOUNT_INACTIVE n'est renvoyé à la connexion que si le mot de passe est correct.
+
+Le premier compte ADMIN est créé au démarrage de User Service à partir des variables ADMIN_*, s'il n'en existe aucun. Aucune route ne permet de le créer, et un compte existant n'est jamais promu.
+
 ### 2.3 Exemple : connexion
 
 Requête POST /auth/login :
@@ -284,7 +297,7 @@ Le service vérifie la participation à l'emprunt ou à la mission. Un incident 
 
 ## 5. API internes
 
-Les appels suivants ont lieu directement entre microservices, via Eureka et un client REST load-balanced. Ils ne sont pas routés publiquement par la Gateway. Les endpoints internes requièrent des identifiants de service dédiés. Les noms et champs ci-dessous sont le contrat proposé.
+Les appels suivants ont lieu directement entre microservices, via Eureka et un client REST load-balanced. Ils ne sont pas routés publiquement par la Gateway. Les endpoints internes requièrent des identifiants de service dédiés, envoyés en HTTP Basic (INTERNAL_API_USER et INTERNAL_API_PASSWORD) ; le jeton d'un utilisateur n'y donne pas accès. Les noms et champs ci-dessous sont le contrat proposé.
 
 | Destination | Méthode et endpoint interne | Entrée / réponse |
 |---|---|---|
@@ -312,6 +325,8 @@ Les appels répétés avec la même opération doivent être sans effet supplém
 | INTERNAL_ERROR | 500 | Erreur interne, retrouvée dans les journaux grâce à traceId |
 | EMAIL_ALREADY_EXISTS | 409 | Adresse email déjà utilisée |
 | INVALID_CREDENTIALS | 401 | Identifiants incorrects |
+| UNAUTHENTICATED | 401 | Jeton manquant, invalide ou expiré, ou compte inexistant |
+| ACCESS_DENIED | 403 | Rôle insuffisant pour cette ressource |
 | ACCOUNT_INACTIVE | 403 | Compte suspendu |
 | DRIVER_NOT_APPROVED | 403 | Candidature non approuvée |
 | DRIVER_UNAVAILABLE | 409 | Livreur indisponible |
@@ -346,5 +361,6 @@ Les appels répétés avec la même opération doivent être sans effet supplém
 - Format, validité et nombre de tentatives des codes de vérification.
 - Valeur initiale du prix minimum.
 - Durée d'emprunt éventuelle.
+- Règles du mot de passe et du téléphone (section 2.2).
 
 Les routes et DTO constituent le contrat commun de développement. Ils pourront être ajustés lors de l'implémentation, à condition de mettre à jour ce document et la documentation Swagger/OpenAPI.

@@ -2,6 +2,14 @@ package com.bookgo;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Arrays;
+import java.util.List;
+
+import javax.crypto.spec.SecretKeySpec;
+
 import org.junit.jupiter.api.Test;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
@@ -15,12 +23,18 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.oauth2.jwt.JwtClaimsSet;
+import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
+import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.web.client.RestClient;
 
 /** Starts the whole service on a real PostgreSQL, without a config server or Eureka. */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 @Import(DeliveryServiceApplicationTests.Database.class)
 class DeliveryServiceApplicationTests {
+
+	/** The same as in src/test/resources/application.yml. */
+	private static final String SECRET = "test-secret-with-more-than-32-characters";
 
 	@LocalServerPort
 	private int port;
@@ -45,13 +59,40 @@ class DeliveryServiceApplicationTests {
 
 	@Test
 	void unknownRouteUsesTheCommonErrorFormat() {
-		ResponseEntity<String> response = get("/unknown");
+		ResponseEntity<String> response = get("/unknown", token(SECRET, Instant.now().plus(Duration.ofHours(3))));
 
 		assertThat(response.getStatusCode().value()).isEqualTo(404);
 		assertThat(response.getBody()).contains("\"code\":\"NOT_FOUND\"", "\"fieldErrors\":[]", "\"traceId\":\"");
 	}
 
+	@Test
+	void missingForgedOrExpiredTokenIsRefused() {
+		Instant later = Instant.now().plus(Duration.ofHours(3));
+		for (String refused : Arrays.asList(null, "abc", token("another-secret-with-more-than-32-chars", later),
+				token(SECRET, Instant.now().minus(Duration.ofMinutes(5))))) {
+			ResponseEntity<String> response = get("/api/v1/unknown", refused);
+
+			assertThat(response.getStatusCode().value()).isEqualTo(401);
+			assertThat(response.getBody()).contains("\"code\":\"UNAUTHENTICATED\"", "\"traceId\":\"");
+		}
+	}
+
+	@Test
+	void memberReachesNeitherTheAdministrationNorTheInternalRoutes() {
+		String member = token(SECRET, Instant.now().plus(Duration.ofHours(3)));
+		for (String path : List.of("/api/v1/admin/unknown", "/internal/unknown")) {
+			ResponseEntity<String> response = get(path, member);
+
+			assertThat(response.getStatusCode().value()).isEqualTo(403);
+			assertThat(response.getBody()).contains("\"code\":\"ACCESS_DENIED\"");
+		}
+	}
+
 	private ResponseEntity<String> get(String path) {
+		return get(path, null);
+	}
+
+	private ResponseEntity<String> get(String path, String token) {
 		return RestClient.builder()
 			.baseUrl("http://localhost:" + this.port)
 			.defaultStatusHandler((status) -> true, (request, response) -> {
@@ -59,8 +100,28 @@ class DeliveryServiceApplicationTests {
 			.build()
 			.get()
 			.uri(path)
+			.headers((headers) -> {
+				if (token != null) {
+					headers.setBearerAuth(token);
+				}
+			})
 			.retrieve()
 			.toEntity(String.class);
+	}
+
+	/** Signed like the tokens of user-service. */
+	private static String token(String secret, Instant expiresAt) {
+		JwtClaimsSet claims = JwtClaimsSet.builder()
+			.subject("10000000-0000-4000-8000-000000000001")
+			.claim("roles", List.of("MEMBER"))
+			.issuedAt(expiresAt.minus(Duration.ofHours(3)))
+			.expiresAt(expiresAt)
+			.build();
+		return NimbusJwtEncoder
+			.withSecretKey(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256"))
+			.build()
+			.encode(JwtEncoderParameters.from(claims))
+			.getTokenValue();
 	}
 
 	@TestConfiguration(proxyBeanMethods = false)

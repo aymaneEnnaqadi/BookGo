@@ -6,3 +6,17 @@ spring:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/users_db
     username: ${USERS_DB_USER}
     password: ${USERS_DB_PASSWORD}
+
+bookgo:
+  jwt:
+    validity: 3h
+  # Used by the other services to call /internal/**.
+  internal-api:
+    user: ${INTERNAL_API_USER}
+    password: ${INTERNAL_API_PASSWORD}
+  # First administrator, created at startup when there is none. Nothing is created without an email.
+  first-admin:
+    full-name: ${ADMIN_FULL_NAME:Administrateur BookGo}
+    email: ${ADMIN_EMAIL:}
+    phone: ${ADMIN_PHONE:}
+    password: ${ADMIN_PASSWORD:}

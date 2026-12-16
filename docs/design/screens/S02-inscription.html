@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>S02 — Inscription</title>
+<link rel="stylesheet" href="_kit/bookgo.css">
+</head>
+<body>
+
+<section class="screen" data-state="normal">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Créer un compte</h1>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="normal-nom">Nom complet</label>
+        <div class="input"><input id="normal-nom" type="text"></div>
+      </div>
+      <div class="field">
+        <label for="normal-email">Adresse email</label>
+        <div class="input"><input id="normal-email" type="email"></div>
+      </div>
+      <div class="field">
+        <label for="normal-tel">Téléphone</label>
+        <div class="input"><input id="normal-tel" type="tel" placeholder="06 12 34 56 78"></div>
+      </div>
+      <div class="field">
+        <label for="normal-mdp">Mot de passe</label>
+        <div class="input"><input id="normal-mdp" type="password"><button class="iconbtn" style="margin:-12px -12px -12px 0" aria-label="Afficher le mot de passe"><i class="icon i-visibility_outlined" aria-hidden="true"></i></button></div>
+        <p class="supporting">8 caractères minimum</p>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Créer mon compte</button>
+  </div>
+</section>
+
+<section class="screen" data-state="envoi">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Créer un compte</h1>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="envoi-nom">Nom complet</label>
+        <div class="input"><input id="envoi-nom" type="text" value="Salma Bennani"></div>
+      </div>
+      <div class="field">
+        <label for="envoi-email">Adresse email</label>
+        <div class="input"><input id="envoi-email" type="email" value="salma.bennani@example.com"></div>
+      </div>
+      <div class="field">
+        <label for="envoi-tel">Téléphone</label>
+        <div class="input"><input id="envoi-tel" type="tel" value="06 61 23 45 67" placeholder="06 12 34 56 78"></div>
+      </div>
+      <div class="field">
+        <label for="envoi-mdp">Mot de passe</label>
+        <div class="input"><input id="envoi-mdp" type="password" value="motdepasse"><button class="iconbtn" style="margin:-12px -12px -12px 0" aria-label="Afficher le mot de passe"><i class="icon i-visibility_outlined" aria-hidden="true"></i></button></div>
+        <p class="supporting">8 caractères minimum</p>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary" disabled><i class="spinner" aria-hidden="true"></i>Création du compte</button>
+  </div>
+</section>
+
+<section class="screen" data-state="champs-invalides">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Créer un compte</h1>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="champs-invalides-nom">Nom complet</label>
+        <div class="input invalid"><input id="champs-invalides-nom" type="text"></div>
+        <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Le nom est obligatoire.</span></p>
+      </div>
+      <div class="field">
+        <label for="champs-invalides-email">Adresse email</label>
+        <div class="input invalid"><input id="champs-invalides-email" type="email" value="salma.bennani@"></div>
+        <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>L'adresse email est invalide.</span></p>
+      </div>
+      <div class="field">
+        <label for="champs-invalides-tel">Téléphone</label>
+        <div class="input invalid"><input id="champs-invalides-tel" type="tel" value="0661" placeholder="06 12 34 56 78"></div>
+        <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Le numéro de téléphone est invalide.</span></p>
+      </div>
+      <div class="field">
+        <label for="champs-invalides-mdp">Mot de passe</label>
+        <div class="input invalid"><input id="champs-invalides-mdp" type="password" value="court"><button class="iconbtn" style="margin:-12px -12px -12px 0" aria-label="Afficher le mot de passe"><i class="icon i-visibility_outlined" aria-hidden="true"></i></button></div>
+        <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Le mot de passe doit contenir entre 8 et 72 caractères.</span></p>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Créer mon compte</button>
+  </div>
+</section>
+
+<section class="screen" data-state="email-deja-utilise">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Créer un compte</h1>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="email-deja-utilise-nom">Nom complet</label>
+        <div class="input"><input id="email-deja-utilise-nom" type="text" value="Salma Bennani"></div>
+      </div>
+      <div class="field">
+        <label for="email-deja-utilise-email">Adresse email</label>
+        <div class="input invalid"><input id="email-deja-utilise-email" type="email" value="salma.bennani@example.com"></div>
+        <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Cette adresse email est déjà utilisée. <a href="#" style="display:inline-block;padding:14px 0;margin:-14px 0;text-decoration:underline;font-weight:500;color:var(--color-text-primary)">Se connecter</a></span></p>
+      </div>
+      <div class="field">
+        <label for="email-deja-utilise-tel">Téléphone</label>
+        <div class="input"><input id="email-deja-utilise-tel" type="tel" value="06 61 23 45 67" placeholder="06 12 34 56 78"></div>
+      </div>
+      <div class="field">
+        <label for="email-deja-utilise-mdp">Mot de passe</label>
+        <div class="input"><input id="email-deja-utilise-mdp" type="password" value="motdepasse"><button class="iconbtn" style="margin:-12px -12px -12px 0" aria-label="Afficher le mot de passe"><i class="icon i-visibility_outlined" aria-hidden="true"></i></button></div>
+        <p class="supporting">8 caractères minimum</p>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Créer mon compte</button>
+  </div>
+</section>
+
+<section class="screen" data-state="hors-connexion">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Créer un compte</h1>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="hors-connexion-nom">Nom complet</label>
+        <div class="input"><input id="hors-connexion-nom" type="text" value="Salma Bennani"></div>
+      </div>
+      <div class="field">
+        <label for="hors-connexion-email">Adresse email</label>
+        <div class="input"><input id="hors-connexion-email" type="email" value="salma.bennani@example.com"></div>
+      </div>
+      <div class="field">
+        <label for="hors-connexion-tel">Téléphone</label>
+        <div class="input"><input id="hors-connexion-tel" type="tel" value="06 61 23 45 67" placeholder="06 12 34 56 78"></div>
+      </div>
+      <div class="field">
+        <label for="hors-connexion-mdp">Mot de passe</label>
+        <div class="input"><input id="hors-connexion-mdp" type="password" value="motdepasse"><button class="iconbtn" style="margin:-12px -12px -12px 0" aria-label="Afficher le mot de passe"><i class="icon i-visibility_outlined" aria-hidden="true"></i></button></div>
+        <p class="supporting">8 caractères minimum</p>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Connexion au serveur impossible. Vérifiez votre réseau, puis réessayez.</span></p>
+    <button class="btn btn-primary">Créer mon compte</button>
+  </div>
+</section>
+
+</body>
+</html>

@@ -14,3 +14,6 @@ spring:
 eureka:
   client:
     enabled: false
+
+# Value that the environment gives to the real service.
+JWT_SECRET: test-secret-with-more-than-32-characters

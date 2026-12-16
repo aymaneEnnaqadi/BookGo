@@ -1,0 +1,49 @@
+import 'package:bookgo/data/repositories/session_repository.dart';
+import 'package:bookgo/data/services/account_api.dart';
+import 'package:bookgo/data/services/token_storage.dart';
+import 'package:bookgo/main.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'fakes.dart';
+
+/// Starts the whole application like `main`, with a fake server and storage.
+Future<ProviderContainer> pumpApp(
+  WidgetTester tester, {
+  FakeAccountApi? api,
+  FakeTokenStorage? storage,
+  Size size = const Size(360, 780),
+  double textScale = 1,
+}) async {
+  tester.view.devicePixelRatio = 2;
+  tester.view.physicalSize = size * 2;
+  tester.platformDispatcher.textScaleFactorTestValue = textScale;
+  addTearDown(tester.view.reset);
+  addTearDown(tester.platformDispatcher.clearAllTestValues);
+
+  final container = ProviderContainer(
+    overrides: [
+      accountApiProvider.overrideWithValue(api ?? FakeAccountApi()),
+      tokenStorageProvider.overrideWithValue(storage ?? FakeTokenStorage()),
+    ],
+  );
+  addTearDown(container.dispose);
+  await container.read(sessionRepositoryProvider.notifier).restore();
+  await tester.pumpWidget(
+    UncontrolledProviderScope(container: container, child: const BookGoApp()),
+  );
+  await tester.pump();
+  return container;
+}
+
+/// The text field under [label].
+Finder field(String label) => find.byWidgetPredicate(
+  (w) => w is Semantics && w.properties.label == label,
+);
+
+Future<void> fill(WidgetTester tester, Map<String, String> values) async {
+  for (final MapEntry(:key, :value) in values.entries) {
+    await tester.enterText(field(key), value);
+  }
+}

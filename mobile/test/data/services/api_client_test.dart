@@ -2,19 +2,11 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:bookgo/data/services/api_client.dart';
-import 'package:bookgo/data/services/token_storage.dart';
 import 'package:bookgo/domain/models/app_exception.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class _FakeTokenStorage implements TokenStorage {
-  @override
-  Future<String?> read() async => 'jwt';
-  @override
-  Future<void> save(String token) async {}
-  @override
-  Future<void> clear() async {}
-}
+import '../../support/fakes.dart';
 
 class _FakeAdapter implements HttpClientAdapter {
   _FakeAdapter(this._respond);
@@ -44,10 +36,15 @@ ResponseBody _json(int status, Object body) => ResponseBody.fromString(
   },
 );
 
-Dio _dio(_FakeAdapter adapter) =>
+Dio _dio(_FakeAdapter adapter, {List<String>? refusedTokens}) =>
     Dio(BaseOptions(baseUrl: 'http://test/api/v1'))
       ..httpClientAdapter = adapter
-      ..interceptors.add(AuthInterceptor(_FakeTokenStorage()));
+      ..interceptors.add(
+        AuthInterceptor(
+          FakeTokenStorage(token: 'jwt'),
+          onTokenRefused: (token) async => refusedTokens?.add(token),
+        ),
+      );
 
 void main() {
   group('AuthInterceptor', () {
@@ -62,6 +59,27 @@ void main() {
       final adapter = _FakeAdapter(() => _json(200, {}));
       await _dio(adapter).post<Object?>('/auth/login');
       expect(adapter.lastRequest!.headers, isNot(contains('Authorization')));
+    });
+  });
+
+  group('refused token', () {
+    Future<List<String>> tokensRefusedBy(int status, String path) async {
+      final refused = <String>[];
+      final dio = _dio(
+        _FakeAdapter(() => _json(status, {})),
+        refusedTokens: refused,
+      );
+      await expectLater(dio.get<Object?>(path), throwsA(isA<DioException>()));
+      return refused;
+    }
+
+    test('is reported on 401', () async {
+      expect(await tokensRefusedBy(401, '/users/me'), ['jwt']);
+    });
+
+    test('is not reported for a wrong password or a missing right', () async {
+      expect(await tokensRefusedBy(401, '/auth/login'), isEmpty);
+      expect(await tokensRefusedBy(403, '/users/me'), isEmpty);
     });
   });
 

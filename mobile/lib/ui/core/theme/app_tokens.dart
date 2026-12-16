@@ -46,6 +46,9 @@ abstract final class AppElevation {
 
 abstract final class AppSize {
   static const touch = 48.0;
+
+  /// Not a token: widest content, in a browser or on a tablet.
+  static const maxContent = 480.0;
 }
 
 abstract final class AppTextStyles {

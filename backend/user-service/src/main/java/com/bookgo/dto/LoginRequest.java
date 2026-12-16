@@ -1,0 +1,18 @@
+package com.bookgo.dto;
+
+import jakarta.validation.constraints.NotBlank;
+
+public record LoginRequest(@NotBlank(message = "L'adresse email est obligatoire.") String email,
+		@NotBlank(message = "Le mot de passe est obligatoire.") String password) {
+
+	public LoginRequest {
+		email = Inputs.email(email);
+	}
+
+	/** Keeps the password out of the logs. */
+	@Override
+	public String toString() {
+		return "LoginRequest[email=" + this.email + "]";
+	}
+
+}

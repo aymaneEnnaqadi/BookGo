@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/models/app_exception.dart';
 import '../models/api_error_model.dart';
+import '../repositories/session_repository.dart';
 import 'token_storage.dart';
 
 const _configuredBaseUrl = String.fromEnvironment('API_BASE_URL');
@@ -27,16 +28,25 @@ final dioProvider = Provider<Dio>((ref) {
       receiveTimeout: const Duration(seconds: 20),
     ),
   );
-  dio.interceptors.add(AuthInterceptor(ref.watch(tokenStorageProvider)));
+  dio.interceptors.add(
+    AuthInterceptor(
+      ref.watch(tokenStorageProvider),
+      onTokenRefused: ref.read(sessionRepositoryProvider.notifier).expire,
+    ),
+  );
   ref.onDispose(dio.close);
   return dio;
 });
 
-/// Adds the JWT to every request except the public `/auth/` routes.
+/// Adds the JWT to every request except the public `/auth/` routes, and
+/// reports the token when the server refuses it.
 class AuthInterceptor extends Interceptor {
-  AuthInterceptor(this._tokenStorage);
+  AuthInterceptor(this._tokenStorage, {required this.onTokenRefused});
+
+  static const _prefix = 'Bearer ';
 
   final TokenStorage _tokenStorage;
+  final Future<void> Function(String token) onTokenRefused;
 
   @override
   Future<void> onRequest(
@@ -45,9 +55,21 @@ class AuthInterceptor extends Interceptor {
   ) async {
     if (!options.path.startsWith('/auth/')) {
       final token = await _tokenStorage.read();
-      if (token != null) options.headers['Authorization'] = 'Bearer $token';
+      if (token != null) options.headers['Authorization'] = '$_prefix$token';
     }
     handler.next(options);
+  }
+
+  @override
+  Future<void> onError(
+    DioException err,
+    ErrorInterceptorHandler handler,
+  ) async {
+    final sent = err.requestOptions.headers['Authorization'];
+    if (err.response?.statusCode == 401 && sent is String) {
+      await onTokenRefused(sent.substring(_prefix.length));
+    }
+    handler.next(err);
   }
 }
 
@@ -65,7 +87,7 @@ AppException _toAppException(DioException e) {
   if (e.response == null) {
     return const AppException(
       code: AppException.networkCode,
-      message: 'Connexion au serveur impossible. Vérifiez votre réseau.',
+      message: 'Connexion au serveur impossible. Vérifiez votre réseau, puis réessayez.',
     );
   }
   final error = ApiErrorModel.tryParse(e.response!.data);

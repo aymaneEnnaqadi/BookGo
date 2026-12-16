@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>S03 — Profil</title>
+<link rel="stylesheet" href="_kit/bookgo.css">
+</head>
+<body>
+
+<section class="screen" data-state="normal">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Fatima-Zahra El Idrissi Benjelloun</h1>
+    <dl class="stack">
+      <div><dt class="supporting">Adresse email</dt><dd class="body" style="margin:0;overflow-wrap:anywhere">fatimazahra.elidrissi@example.com</dd></div>
+      <div><dt class="supporting">Téléphone</dt><dd class="body" style="margin:0">+212661234567</dd></div>
+    </dl>
+    <nav aria-label="Compte">
+      <a class="action" href="#"><i class="icon i-edit_outlined" aria-hidden="true"></i><span class="grow">Modifier le profil</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a>
+      <a class="action" href="#"><i class="icon i-two_wheeler_outlined" aria-hidden="true"></i><span class="grow">Devenir livreur</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a>
+      <a class="action danger" href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a>
+    </nav>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" aria-current="page" href="#"><i class="icon i-person_rounded" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="chargement">
+  <div class="statusbar"></div>
+  <main class="content" aria-busy="true" aria-label="Chargement du profil">
+    <span class="skel" style="width:85%;height:72px"></span>
+    <div class="stack"><span class="skel" style="width:75%;height:44px"></span><span class="skel" style="width:55%;height:44px"></span></div>
+    <div class="stack"><span class="skel" style="width:100%;height:44px"></span><span class="skel" style="width:100%;height:44px"></span><span class="skel" style="width:100%;height:44px"></span></div>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" aria-current="page" href="#"><i class="icon i-person_rounded" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="erreur">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Profil</h1>
+    <div class="center">
+      <div class="tight"><h2 class="title">Connexion impossible</h2><p class="supporting">Vérifiez votre réseau, puis réessayez.</p></div>
+      <button class="btn btn-secondary">Réessayer</button>
+    </div>
+    <nav aria-label="Compte">
+      <a class="action danger" href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a>
+    </nav>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" aria-current="page" href="#"><i class="icon i-person_rounded" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="deconnexion">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Fatima-Zahra El Idrissi Benjelloun</h1>
+    <dl class="stack">
+      <div><dt class="supporting">Adresse email</dt><dd class="body" style="margin:0;overflow-wrap:anywhere">fatimazahra.elidrissi@example.com</dd></div>
+      <div><dt class="supporting">Téléphone</dt><dd class="body" style="margin:0">+212661234567</dd></div>
+    </dl>
+    <nav aria-label="Compte">
+      <a class="action" href="#"><i class="icon i-edit_outlined" aria-hidden="true"></i><span class="grow">Modifier le profil</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a>
+      <a class="action" href="#"><i class="icon i-two_wheeler_outlined" aria-hidden="true"></i><span class="grow">Devenir livreur</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a>
+      <a class="action danger" href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a>
+    </nav>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" href="#"><i class="icon i-menu_book_outlined" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" aria-current="page" href="#"><i class="icon i-person_rounded" aria-hidden="true"></i>Profil</a></nav>
+  <div class="scrim centered"><div class="dialog" role="dialog" aria-label="Se déconnecter">
+    <h2 class="title">Se déconnecter&nbsp;?</h2>
+    <p class="body">Vous devrez saisir votre email et votre mot de passe pour revenir.</p>
+    <div class="stack"><button class="btn btn-danger">Se déconnecter</button><button class="btn btn-secondary">Annuler</button></div>
+  </div></div>
+</section>
+
+<section class="screen" data-state="modification">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Modifier le profil</h1>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="modification-nom">Nom complet</label>
+        <div class="input"><input id="modification-nom" type="text" value="Fatima-Zahra El Idrissi Benjelloun"></div>
+      </div>
+      <div class="field">
+        <label for="modification-email">Adresse email</label>
+        <div class="input"><input id="modification-email" type="email" value="fatimazahra.elidrissi@example.com"></div>
+      </div>
+      <div class="field">
+        <label for="modification-tel">Téléphone</label>
+        <div class="input"><input id="modification-tel" type="tel" value="+212661234567"></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Enregistrer</button>
+  </div>
+</section>
+
+<section class="screen" data-state="modification-envoi">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Modifier le profil</h1>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="modification-envoi-nom">Nom complet</label>
+        <div class="input"><input id="modification-envoi-nom" type="text" value="Fatima-Zahra El Idrissi Benjelloun"></div>
+      </div>
+      <div class="field">
+        <label for="modification-envoi-email">Adresse email</label>
+        <div class="input"><input id="modification-envoi-email" type="email" value="fatimazahra.elidrissi@example.com"></div>
+      </div>
+      <div class="field">
+        <label for="modification-envoi-tel">Téléphone</label>
+        <div class="input"><input id="modification-envoi-tel" type="tel" value="+212661234567"></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary" disabled><i class="spinner" aria-hidden="true"></i>Enregistrement</button>
+  </div>
+</section>
+
+<section class="screen" data-state="modification-erreur">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Modifier le profil</h1>
+    <form class="stack" style="gap:16px">
+      <div class="field">
+        <label for="modification-erreur-nom">Nom complet</label>
+        <div class="input"><input id="modification-erreur-nom" type="text" value="Fatima-Zahra El Idrissi Benjelloun"></div>
+      </div>
+      <div class="field">
+        <label for="modification-erreur-email">Adresse email</label>
+        <div class="input invalid"><input id="modification-erreur-email" type="email" value="fatimazahra.elidrissi@example.com"></div>
+        <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Cette adresse email est déjà utilisée.</span></p>
+      </div>
+      <div class="field">
+        <label for="modification-erreur-tel">Téléphone</label>
+        <div class="input"><input id="modification-erreur-tel" type="tel" value="+212661234567"></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Enregistrer</button>
+  </div>
+</section>
+
+</body>
+</html>
