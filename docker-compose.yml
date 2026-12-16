@@ -124,6 +124,11 @@ services:
       BOOKS_DB_USER: ${BOOKS_DB_USER}
       BOOKS_DB_PASSWORD: ${BOOKS_DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
+      INTERNAL_API_USER: ${INTERNAL_API_USER}
+      INTERNAL_API_PASSWORD: ${INTERNAL_API_PASSWORD}
+      COVERS_FOLDER: /data/covers
+    volumes:
+      - book-covers:/data/covers
     ports:
       - "127.0.0.1:8082:8082"
     depends_on:
@@ -179,3 +184,4 @@ services:
 
 volumes:
   postgres-data:
+  book-covers:

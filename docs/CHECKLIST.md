@@ -9,7 +9,7 @@ Chaque jalon livre une fonctionnalité complète, du backend à l'écran. On ter
 - [x] Jalon 0 — Préparation
 - [x] Jalon 1 — Socle backend
 - [x] Jalon 2 — Comptes et connexion
-- [ ] Jalon 3 — Livres
+- [x] Jalon 3 — Livres
 - [ ] Jalon 4 — Emprunts
 - [ ] Jalon 5 — Livreurs
 - [ ] Jalon 6 — Demande de livraison et affectation
@@ -63,8 +63,6 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 
 | Sujet | Proposition | Avant le |
 |---|---|---|
-| Catégories et états des livres | Liste courte fixe ; états NEW, GOOD, USED, WORN | Jalon 3 |
-| Couverture | PNG, JPEG ou WebP, 5 Mo maximum | Jalon 3 |
 | Données manquantes dans l'API (`DESIGN.md`, section 11) | Ajouter le livre et le nom de l'emprunteur à `BorrowingDto`, le livre et le nom du livreur à `DeliveryDto` | Jalon 4 |
 | Durée d'emprunt | Aucune date limite dans le MVP | Jalon 4 |
 | Prix minimum initial | 10,00 MAD | Jalon 6 |
@@ -108,23 +106,23 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 
 ## Jalon 3 — Livres
 
-- [ ] Décision prise : catégories, états du livre et limites de la couverture
+- [x] Décision prise : dix catégories, états Neuf, Bon état, Usagé et Abîmé, couverture JPEG ou PNG de 5 Mo maximum
 
 **Backend (book-service)**
-- [ ] Migration `V1__create_books.sql`
-- [ ] Publication, modification et retrait logique, réservés au propriétaire
-- [ ] Catalogue paginé, recherche par titre ou auteur, filtre par catégorie, `owner=me`
-- [ ] Couverture : contrôle du format et de la taille, nom généré par le serveur, volume persistant
+- [x] Migration `V1__create_books.sql`
+- [x] Publication, modification et retrait logique, réservés au propriétaire
+- [x] Catalogue paginé, recherche par titre ou auteur, filtre par catégorie, `owner=me`
+- [x] Couverture : contrôle du format et de la taille, nom généré par le serveur, volume persistant
 
 **Mobile**
-- [ ] Barre d'onglets de l'espace membre
-- [ ] M01 — Accueil (maquette dessinée, à valider)
-- [ ] M02 — Détail du livre
-- [ ] M03 — Ma bibliothèque
-- [ ] M04 — Ajouter ou modifier un livre, avec reprise si l'envoi de la photo échoue
+- [x] Barre d'onglets de l'espace membre
+- [x] M01 — Accueil
+- [x] M02 — Détail du livre (« Demander l'emprunt » arrive au jalon 4)
+- [x] M03 — Ma bibliothèque
+- [x] M04 — Ajouter ou modifier un livre, avec reprise si l'envoi de la photo échoue
 
 **Vérification**
-- [ ] TEST-02 : un membre publie un livre avec sa photo, un autre le trouve par recherche
+- [x] TEST-02 : un membre publie un livre avec sa photo, un autre le trouve par recherche
 
 ## Jalon 4 — Emprunts
 
@@ -138,8 +136,8 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 - [ ] Test de concurrence : deux acceptations simultanées, une seule réussit
 
 **Mobile**
-- [ ] Demande d'emprunt depuis M02
-- [ ] M05 — Mes emprunts
+- [ ] Demande d'emprunt depuis M02 : le bouton de la maquette n'est pas encore dans l'application
+- [ ] M05 — Mes emprunts : remplace la page vide de l'onglet « Activité »
 - [ ] M06 — Détail de l'emprunt : vues propriétaire et emprunteur
 
 **Vérification**
@@ -253,6 +251,7 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 - [ ] Parcours complet aller et retour sur un téléphone, avec deux membres et deux livreurs
 - [ ] Données conservées après le redémarrage de Docker
 - [ ] Aucun secret, mot de passe ou code dans Git ou dans les journaux
+- [ ] Photo de couverture prise avec l'appareil photo et choisie dans la galerie, sur un téléphone
 - [ ] Application lancée sur iOS, ou choix de présenter uniquement Android
 - [ ] Données de démonstration prêtes pour la soutenance
 - [ ] `README.md` : installation testée en suivant uniquement ses instructions

@@ -1,0 +1,37 @@
+import 'package:flutter/material.dart';
+
+import '../../../domain/models/book.dart';
+import '../theme/app_tokens.dart';
+
+/// Dot and text of a status. The color never says anything alone.
+class StatusBadge extends StatelessWidget {
+  const StatusBadge({super.key, required this.label, required this.color});
+
+  StatusBadge.book(BookStatus status, {super.key})
+    : label = status.label,
+      color = switch (status) {
+        BookStatus.available => AppColors.statusSuccess,
+        BookStatus.reserved => AppColors.statusPending,
+        BookStatus.borrowed => AppColors.statusProgress,
+        BookStatus.unavailable => AppColors.textSecondary,
+      };
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: AppSpacing.icon,
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        Flexible(child: Text(label, style: AppTextStyles.label)),
+      ],
+    );
+  }
+}

@@ -58,6 +58,10 @@ body { display: flex; align-items: flex-start; gap: 40px; padding: 64px 40px 40p
 .tab[aria-current] { color: var(--color-text-primary); }
 .tab[aria-current] .icon { background: var(--color-bg-selected); }
 
+/* A screen with a button above its tabs (M03) */
+.bottom:has(+ .tabs) { padding-bottom: var(--spacing-list); }
+.bottom + .tabs { margin-top: 0; }
+
 /* Actions */
 .btn { display: flex; align-items: center; justify-content: center; gap: var(--spacing-icon); width: 100%; min-height: var(--size-touch); padding: var(--spacing-icon) var(--spacing-section); border-radius: 999px; font: var(--font-role-label); text-align: center; }
 .btn-primary { background: var(--color-action-primary-bg); color: var(--color-action-primary-fg); }
@@ -68,12 +72,20 @@ body { display: flex; align-items: flex-start; gap: 40px; padding: 64px 40px 40p
 .chip[aria-pressed='true'] { background: var(--color-bg-selected); }
 .chip .icon { font-size: 18px; width: 18px; height: 18px; }
 
+/* A few choices, two per line: nothing moves when one is selected */
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-icon); }
+.choices .chip { justify-content: center; }
+
 /* Forms */
 .field { display: flex; flex-direction: column; gap: var(--spacing-tight); }
 .field > label { font: var(--font-role-label); }
 .input { display: flex; align-items: center; gap: var(--spacing-icon); width: 100%; min-height: var(--size-touch); padding: var(--spacing-list); border: 1px solid var(--color-text-secondary); border-radius: var(--radius-field); font: var(--font-role-body); }
 .input input { flex: 1; min-width: 0; outline: 0; }
 .input ::placeholder, input::placeholder, textarea::placeholder { color: var(--color-text-secondary); opacity: 1; }
+.input textarea { flex: 1; min-width: 0; outline: 0; resize: none; display: block; }
+/* A choice in a list: <button class="input select"><span class="grow">Roman</span><i class="icon i-expand_more_rounded"></i></button> */
+.input.select .grow { flex: 1; min-width: 0; }
+.input.select .hint { color: var(--color-text-secondary); }
 .input.active { border: 2px solid var(--color-text-primary); padding: 11px; }
 .input.invalid { border-color: var(--color-status-error); }
 .error { display: flex; gap: var(--spacing-tight); font: var(--font-role-supporting); color: var(--color-status-error); }
@@ -108,6 +120,14 @@ body { display: flex; align-items: flex-start; gap: 40px; padding: 64px 40px 40p
 .cover[data-tone='4'] { --c: #2B3A67; --t: #F2E9D8; }
 .cover[data-tone='5'] { --c: #8FB8C9; --t: #14303C; }
 .cover[data-tone='6'] { --c: #5B2A3C; --t: #F7DFD3; }
+
+/* Book in a list (M03): small cover with the first letter of the title, texts, menu button */
+.book-row { display: flex; align-items: flex-start; gap: var(--spacing-list); }
+.book-row > .grow { flex: 1; min-width: 0; }
+.book-row .cover { width: 64px; flex: none; align-items: center; justify-content: center; font: var(--font-role-title); }
+.book-row .iconbtn { margin-right: calc(-1 * var(--spacing-list)); }
+/* Place of a cover that was not chosen yet (M04) */
+.cover-empty { display: flex; align-items: center; justify-content: center; aspect-ratio: 2 / 3; border-radius: var(--radius-cover); background: var(--color-bg-surface); color: var(--color-text-secondary); }
 
 /* Loading */
 .skel { display: block; background: var(--color-bg-surface); border-radius: var(--radius-cover); min-height: 16px; }

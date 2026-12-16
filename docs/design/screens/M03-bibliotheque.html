@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>M03 — Ma bibliothèque</title>
+<link rel="stylesheet" href="_kit/bookgo.css">
+</head>
+<body>
+
+<section class="screen" data-state="normal">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Ma bibliothèque</h1>
+    <ul class="stack" style="gap:24px">
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover"><span>V</span></div><div class="tight grow"><h2 class="body clamp-2">Vingt mille lieues sous les mers, édition intégrale illustrée</h2><p class="supporting clamp-1">Jules Verne</p><span class="status s-success">Disponible</span></div></a><button class="iconbtn" aria-label="Actions pour Vingt mille lieues sous les mers, édition intégrale illustrée"><i class="icon i-more_vert_rounded" aria-hidden="true"></i></button></li>
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover" data-tone="2"><span>A</span></div><div class="tight grow"><h2 class="body clamp-2">Atomic Habits</h2><p class="supporting clamp-1">James Clear</p><span class="status s-pending">Réservé</span></div></a><button class="iconbtn" aria-label="Actions pour Atomic Habits"><i class="icon i-more_vert_rounded" aria-hidden="true"></i></button></li>
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover" data-tone="4" dir="rtl" lang="ar"><span>ا</span></div><div class="tight grow"><h2 class="body clamp-2" dir="rtl" lang="ar">الخبز الحافي</h2><p class="supporting clamp-1" dir="rtl" lang="ar">محمد شكري</p><span class="status s-progress">Emprunté</span></div></a><button class="iconbtn" aria-label="Actions pour الخبز الحافي"><i class="icon i-more_vert_rounded" aria-hidden="true"></i></button></li>
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover" data-tone="3"><span>L</span></div><div class="tight grow"><h2 class="body clamp-2">Le Passé simple</h2><p class="supporting clamp-1">Driss Chraïbi</p><span class="status s-neutral">Retiré du catalogue</span></div></a></li>
+    </ul>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Ajouter un livre</button></div>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" aria-current="page" href="#"><i class="icon i-menu_book_rounded" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="menu">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Ma bibliothèque</h1>
+    <ul class="stack" style="gap:24px">
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover"><span>V</span></div><div class="tight grow"><h2 class="body clamp-2">Vingt mille lieues sous les mers, édition intégrale illustrée</h2><p class="supporting clamp-1">Jules Verne</p><span class="status s-success">Disponible</span></div></a><button class="iconbtn" aria-label="Actions pour Vingt mille lieues sous les mers, édition intégrale illustrée"><i class="icon i-more_vert_rounded" aria-hidden="true"></i></button></li>
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover" data-tone="2"><span>A</span></div><div class="tight grow"><h2 class="body clamp-2">Atomic Habits</h2><p class="supporting clamp-1">James Clear</p><span class="status s-pending">Réservé</span></div></a><button class="iconbtn" aria-label="Actions pour Atomic Habits"><i class="icon i-more_vert_rounded" aria-hidden="true"></i></button></li>
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover" data-tone="4" dir="rtl" lang="ar"><span>ا</span></div><div class="tight grow"><h2 class="body clamp-2" dir="rtl" lang="ar">الخبز الحافي</h2><p class="supporting clamp-1" dir="rtl" lang="ar">محمد شكري</p><span class="status s-progress">Emprunté</span></div></a><button class="iconbtn" aria-label="Actions pour الخبز الحافي"><i class="icon i-more_vert_rounded" aria-hidden="true"></i></button></li>
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover" data-tone="3"><span>L</span></div><div class="tight grow"><h2 class="body clamp-2">Le Passé simple</h2><p class="supporting clamp-1">Driss Chraïbi</p><span class="status s-neutral">Retiré du catalogue</span></div></a></li>
+    </ul>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Ajouter un livre</button></div>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" aria-current="page" href="#"><i class="icon i-menu_book_rounded" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+  <div class="scrim"><div class="sheet" role="dialog" aria-label="Vingt mille lieues sous les mers, édition intégrale illustrée">
+    <h2 class="title">Vingt mille lieues sous les mers, édition intégrale illustrée</h2>
+    <nav aria-label="Actions">
+      <a class="action" href="#"><i class="icon i-edit_outlined" aria-hidden="true"></i><span class="grow">Modifier</span></a>
+      <a class="action danger" href="#"><i class="icon i-remove_circle_outline_rounded" aria-hidden="true"></i><span class="grow">Retirer du catalogue</span></a>
+    </nav>
+  </div></div>
+</section>
+
+<section class="screen" data-state="menu-reserve">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Ma bibliothèque</h1>
+    <ul class="stack" style="gap:24px">
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover"><span>V</span></div><div class="tight grow"><h2 class="body clamp-2">Vingt mille lieues sous les mers, édition intégrale illustrée</h2><p class="supporting clamp-1">Jules Verne</p><span class="status s-success">Disponible</span></div></a><button class="iconbtn" aria-label="Actions pour Vingt mille lieues sous les mers, édition intégrale illustrée"><i class="icon i-more_vert_rounded" aria-hidden="true"></i></button></li>
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover" data-tone="2"><span>A</span></div><div class="tight grow"><h2 class="body clamp-2">Atomic Habits</h2><p class="supporting clamp-1">James Clear</p><span class="status s-pending">Réservé</span></div></a><button class="iconbtn" aria-label="Actions pour Atomic Habits"><i class="icon i-more_vert_rounded" aria-hidden="true"></i></button></li>
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover" data-tone="4" dir="rtl" lang="ar"><span>ا</span></div><div class="tight grow"><h2 class="body clamp-2" dir="rtl" lang="ar">الخبز الحافي</h2><p class="supporting clamp-1" dir="rtl" lang="ar">محمد شكري</p><span class="status s-progress">Emprunté</span></div></a><button class="iconbtn" aria-label="Actions pour الخبز الحافي"><i class="icon i-more_vert_rounded" aria-hidden="true"></i></button></li>
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover" data-tone="3"><span>L</span></div><div class="tight grow"><h2 class="body clamp-2">Le Passé simple</h2><p class="supporting clamp-1">Driss Chraïbi</p><span class="status s-neutral">Retiré du catalogue</span></div></a></li>
+    </ul>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Ajouter un livre</button></div>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" aria-current="page" href="#"><i class="icon i-menu_book_rounded" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+  <div class="scrim"><div class="sheet" role="dialog" aria-label="Atomic Habits">
+    <h2 class="title">Atomic Habits</h2>
+    <nav aria-label="Actions">
+      <a class="action" href="#"><i class="icon i-edit_outlined" aria-hidden="true"></i><span class="grow">Modifier</span></a>
+    </nav>
+    <p class="supporting">Un livre réservé ou emprunté ne peut pas être retiré du catalogue.</p>
+  </div></div>
+</section>
+
+<section class="screen" data-state="retrait">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Ma bibliothèque</h1>
+    <ul class="stack" style="gap:24px">
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover"><span>V</span></div><div class="tight grow"><h2 class="body clamp-2">Vingt mille lieues sous les mers, édition intégrale illustrée</h2><p class="supporting clamp-1">Jules Verne</p><span class="status s-success">Disponible</span></div></a><button class="iconbtn" aria-label="Actions pour Vingt mille lieues sous les mers, édition intégrale illustrée"><i class="icon i-more_vert_rounded" aria-hidden="true"></i></button></li>
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover" data-tone="2"><span>A</span></div><div class="tight grow"><h2 class="body clamp-2">Atomic Habits</h2><p class="supporting clamp-1">James Clear</p><span class="status s-pending">Réservé</span></div></a><button class="iconbtn" aria-label="Actions pour Atomic Habits"><i class="icon i-more_vert_rounded" aria-hidden="true"></i></button></li>
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover" data-tone="4" dir="rtl" lang="ar"><span>ا</span></div><div class="tight grow"><h2 class="body clamp-2" dir="rtl" lang="ar">الخبز الحافي</h2><p class="supporting clamp-1" dir="rtl" lang="ar">محمد شكري</p><span class="status s-progress">Emprunté</span></div></a><button class="iconbtn" aria-label="Actions pour الخبز الحافي"><i class="icon i-more_vert_rounded" aria-hidden="true"></i></button></li>
+      <li class="book-row"><a class="book-row grow" href="#"><div class="cover" data-tone="3"><span>L</span></div><div class="tight grow"><h2 class="body clamp-2">Le Passé simple</h2><p class="supporting clamp-1">Driss Chraïbi</p><span class="status s-neutral">Retiré du catalogue</span></div></a></li>
+    </ul>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Ajouter un livre</button></div>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" aria-current="page" href="#"><i class="icon i-menu_book_rounded" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+  <div class="scrim centered"><div class="dialog" role="dialog" aria-label="Retirer ce livre">
+    <h2 class="title">Retirer ce livre&nbsp;?</h2>
+    <p class="body">Les autres membres ne le verront plus. Pour le prêter de nouveau, vous devrez le publier une nouvelle fois.</p>
+    <div class="stack"><button class="btn btn-danger">Retirer du catalogue</button><button class="btn btn-secondary">Annuler</button></div>
+  </div></div>
+</section>
+
+<section class="screen" data-state="chargement">
+  <div class="statusbar"></div>
+  <main class="content" aria-busy="true">
+    <h1 class="headline">Ma bibliothèque</h1>
+    <ul class="stack" style="gap:24px">
+      <li class="book-row"><span class="skel" style="width:64px;aspect-ratio:2/3"></span><div class="stack grow"><span class="skel" style="width:90%;height:24px"></span><span class="skel" style="width:50%;height:20px"></span><span class="skel" style="width:40%;height:20px"></span></div></li>
+      <li class="book-row"><span class="skel" style="width:64px;aspect-ratio:2/3"></span><div class="stack grow"><span class="skel" style="width:70%;height:24px"></span><span class="skel" style="width:50%;height:20px"></span><span class="skel" style="width:40%;height:20px"></span></div></li>
+      <li class="book-row"><span class="skel" style="width:64px;aspect-ratio:2/3"></span><div class="stack grow"><span class="skel" style="width:80%;height:24px"></span><span class="skel" style="width:50%;height:20px"></span><span class="skel" style="width:40%;height:20px"></span></div></li>
+    </ul>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Ajouter un livre</button></div>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" aria-current="page" href="#"><i class="icon i-menu_book_rounded" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="vide">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Ma bibliothèque</h1>
+    <div class="center"><div class="tight"><h2 class="title">Aucun livre pour le moment</h2><p class="supporting">Publiez un livre que vous aimeriez prêter.</p></div></div>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Ajouter un livre</button></div>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" aria-current="page" href="#"><i class="icon i-menu_book_rounded" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="erreur">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Ma bibliothèque</h1>
+    <div class="center">
+      <div class="tight"><h2 class="title">Connexion impossible</h2><p class="supporting">Vérifiez votre réseau, puis réessayez.</p></div>
+      <button class="btn btn-secondary">Réessayer</button>
+    </div>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Ajouter un livre</button></div>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-home_outlined" aria-hidden="true"></i>Accueil</a><a class="tab" aria-current="page" href="#"><i class="icon i-menu_book_rounded" aria-hidden="true"></i>Bibliothèque</a><a class="tab" href="#"><i class="icon i-swap_horiz_outlined" aria-hidden="true"></i>Activité</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+</body>
+</html>

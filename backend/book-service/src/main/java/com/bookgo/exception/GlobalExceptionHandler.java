@@ -18,6 +18,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 /** Turns every error into an {@link ErrorDto}. The traceId is logged, to find the cause of a reported error. */
@@ -57,6 +58,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 			.map((error) -> new FieldErrorDto(error.getField(), error.getDefaultMessage()))
 			.toList();
 		return respond(ex, status, headers, "VALIDATION_ERROR", "Certains champs sont invalides.", fieldErrors);
+	}
+
+	/** Only the covers are files. Spring refuses the biggest ones before they reach the controller. */
+	@Override
+	protected ResponseEntity<Object> handleMaxUploadSizeExceededException(MaxUploadSizeExceededException ex,
+			HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+		return handleBusiness(new InvalidCoverException());
 	}
 
 	/** Every other error raised by Spring MVC ends here. */

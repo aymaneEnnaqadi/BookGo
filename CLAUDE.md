@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 BookGo is a book-lending app for Morocco (a PFA, final-year student project): members lend physical books for free, and drivers deliver and return them for a fee proposed by the borrower.
 
-**The repo contains specifications, the accounts feature (mobile and backend) and the base of the rest.** `mobile/` has login, registration and the profile (S01 to S03); the profile is the home screen until M01 exists. In `backend/`, the config server, the discovery server and the gateway work, and the gateway and the three services check the JWT. `user-service` has registration, login, the profile, the first ADMIN and `/internal/users/{id}`; driver and administration routes are missing. `book-service` and `delivery-service` start, connect to their database, register in Eureka, and have the common error format and OpenAPI docs, but no business route, entity or migration yet. `admin/` and `README.md` are empty. When you scaffold a component, replace the matching line under "Commands" with what actually works.
+**The repo contains specifications, the accounts and books features (mobile and backend) and the base of the rest.** `mobile/` has login, registration and the profile (S01 to S03), the member tab bar, and the books (M01 to M04); the « Activité » tab is an empty page and M02 has no borrowing button until milestone 4. In `backend/`, the config server, the discovery server and the gateway work, and the gateway and the three services check the JWT. `user-service` has registration, login, the profile, the first ADMIN and `/internal/users/{id}`; driver and administration routes are missing. `book-service` has the `/books` routes and the covers; borrowings are missing. `delivery-service` starts, connects to its database, registers in Eureka, and has the common error format and OpenAPI docs, but no business route, entity or migration yet. `admin/` and `README.md` are empty. When you scaffold a component, replace the matching line under "Commands" with what actually works.
 
 The docs are in French. User-facing text and API error `message` values are French; identifiers, enum values and JSON fields are English.
 
@@ -38,7 +38,7 @@ The docs are in French. User-facing text and API error `message` values are Fren
 
 `API-CONTRACTS.md` and `DATABASE.md` are more detailed than `TECHNICAL-SPEC.md` on endpoints and schema. If an implementation changes a route or DTO, update `API-CONTRACTS.md` and the OpenAPI docs with it.
 
-Both end with a "Points à valider" section: verification code format and attempts, cover limits, initial minimum price, and loan duration are proposals, not decisions.
+Both end with a "Points à valider" section: verification code format and attempts, initial minimum price, and loan duration are proposals, not decisions.
 
 ## Commands
 
@@ -47,7 +47,7 @@ These commands work today:
 - Backend service (Maven Wrapper, from the service's directory). The build refuses any Java other than 21; on macOS run `export JAVA_HOME=$(/usr/libexec/java_home -v 21)` first: `./mvnw spring-boot:run`, `./mvnw verify`; single test: `./mvnw test -Dtest=ClassName#methodName`
 - Mobile, from `mobile/`: `flutter run` (in a browser: `flutter run -d chrome --web-port 5050`, the only web address the gateway allows by default), `flutter analyze`, `flutter test`; single test: `flutter test path/to/file_test.dart --plain-name "test name"`. After a wanted visual change, redraw the pictures of the real screens with `flutter test --update-goldens test/ui/goldens`, then look at them (they run on macOS only). The API defaults to port 8080 on the host machine; for a physical device add `--dart-define=API_BASE_URL=http://<computer-ip>:8080/api/v1` to `flutter run`
 - Full backend stack, from the repo root: copy `.env.example` to `.env` and fill it in, then `docker compose up --build`. All services share `backend/Dockerfile`, which skips the tests because they need Docker. Stop the same services in the IDE first, since they use the same ports
-- Backend from an IDE: `docker compose up -d postgres`, then start config-server, discovery-server and the services you need. The gateway and the business services need `JWT_SECRET`; a business service also needs its own `<NAME>_DB_USER` and `<NAME>_DB_PASSWORD`, and `user-service` needs `INTERNAL_API_USER` and `INTERNAL_API_PASSWORD`. Use the values of `.env`
+- Backend from an IDE: `docker compose up -d postgres`, then start config-server, discovery-server and the services you need. The gateway and the business services need `JWT_SECRET`; a business service also needs its own `<NAME>_DB_USER` and `<NAME>_DB_PASSWORD`, and `user-service` and `book-service` need `INTERNAL_API_USER` and `INTERNAL_API_PASSWORD`. Use the values of `.env`
 - The service tests start a real PostgreSQL with Testcontainers, so Docker must be running
 
 The admin scripts depend on the React tooling, which has not been chosen.
@@ -73,7 +73,11 @@ Tokens are signed with HS256 and the shared `JWT_SECRET`; the claims are `sub` (
 
 Business services are layered: `controller` → `service` interface (`IBookService`) → `service/impl` (`BookServiceImpl`) → `repository`, with DTOs and mappers at the boundary. Flyway owns the schema; Hibernate only validates it. Flutter is layered MVVM: `lib/data/{models,repositories,services}`, `lib/domain/{models,use_cases}` (use cases optional) and `lib/ui/{core,features/<feature>/{view_models,views}}`, with Riverpod, dio and go_router. It follows `.agents/skills/flutter-apply-architecture-best-practices/SKILL.md`, except that ViewModels are Riverpod `Notifier`/`AsyncNotifier` classes, not `ChangeNotifier`, and providers do the dependency injection.
 
-In Flutter, `SessionRepository` is the only source of the login state: the router redirects when it changes, and `AuthInterceptor` ends the session when the server answers 401. A form extends `FormViewModel` and uses `FormPage`, `AppTextField` and `PrimaryButton` from `lib/ui/core/`. Tests start the app with `pumpApp` and the fakes of `test/support/`.
+In Flutter, `SessionRepository` is the only source of the login state: the router redirects when it changes, and `AuthInterceptor` ends the session when the server answers 401. A form extends `FormViewModel` and uses `FormPage`, `AppTextField` and `PrimaryButton` from `lib/ui/core/`. Tests start the app with `pumpApp` and the fakes of `test/support/`; `golden` of the same folder draws a screen in its three formats.
+
+A screen that shows books listens to `bookChangesProvider`, which changes after each successful publication, edit or withdrawal. Covers need the token, so `BookCover` loads them through dio, never with `Image.network`. `Session.userId` comes from the token and only decides what a screen shows; the server checks the rights.
+
+In `book-service`, `UserClient` reads the account in User Service before any change of a book, and `books.owner_name` is a copy refreshed at each publish or edit. `CoverStorageImpl` redraws every photo, which removes its hidden data (GPS): never store the received file.
 
 Kafka, Redis, Kubernetes, Elasticsearch, CQRS, event sourcing and distributed transactions are explicitly excluded. Do not add technology without a justification.
 

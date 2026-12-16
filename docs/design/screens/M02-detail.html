@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>M02 — Détail du livre</title>
+<link rel="stylesheet" href="_kit/bookgo.css">
+</head>
+<body>
+
+<section class="screen" data-state="normal">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div style="width:200px;max-width:100%;margin:0 auto"><div class="cover" data-tone="1"><span>La Boîte à merveilles</span><small>Ahmed Sefrioui</small></div></div>
+    <div class="stack">
+      <div class="tight"><h1 class="headline">La Boîte à merveilles</h1><p class="body" style="color:var(--color-text-secondary)">Ahmed Sefrioui</p></div>
+      <span class="status s-success">Disponible</span>
+    </div>
+    <p class="body">L’enfance d’un petit garçon dans la médina de Fès. Édition de poche, quelques pages cornées.</p>
+    <dl class="stack">
+      <div><dt class="supporting">Propriétaire</dt><dd class="body" style="margin:0">Youssef Amrani</dd></div>
+      <div><dt class="supporting">État du livre</dt><dd class="body" style="margin:0">Bon état</dd></div>
+      <div><dt class="supporting">Catégorie</dt><dd class="body" style="margin:0">Roman</dd></div>
+    </dl>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Demander l’emprunt</button>
+    <p class="supporting" style="text-align:center">Emprunt gratuit, transport payant</p>
+  </div>
+</section>
+
+<section class="screen" data-state="mon-livre">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div style="width:200px;max-width:100%;margin:0 auto"><div class="cover"><span>Vingt mille lieues sous les mers, édition intégrale illustrée</span></div></div>
+    <div class="stack">
+      <div class="tight"><h1 class="headline">Vingt mille lieues sous les mers, édition intégrale illustrée</h1><p class="body" style="color:var(--color-text-secondary)">Jules Verne</p></div>
+      <span class="status s-success">Disponible</span>
+    </div>
+    <p class="body">Grand format avec les gravures d’origine. La reliure est fragile.</p>
+    <dl class="stack">
+      <div><dt class="supporting">Propriétaire</dt><dd class="body" style="margin:0">Vous</dd></div>
+      <div><dt class="supporting">État du livre</dt><dd class="body" style="margin:0">Usagé</dd></div>
+      <div><dt class="supporting">Catégorie</dt><dd class="body" style="margin:0">Jeunesse</dd></div>
+    </dl>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Modifier</button>
+  </div>
+</section>
+
+<section class="screen" data-state="non-disponible">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div style="width:200px;max-width:100%;margin:0 auto"><div class="cover" data-tone="2"><span>Atomic Habits</span><small>James Clear</small></div></div>
+    <div class="stack">
+      <div class="tight"><h1 class="headline">Atomic Habits</h1><p class="body" style="color:var(--color-text-secondary)">James Clear</p></div>
+      <span class="status s-pending">Réservé</span>
+    </div>
+    <p class="body">Lu une fois, sans annotation. Version anglaise.</p>
+    <dl class="stack">
+      <div><dt class="supporting">Propriétaire</dt><dd class="body" style="margin:0">Salma Bennani</dd></div>
+      <div><dt class="supporting">État du livre</dt><dd class="body" style="margin:0">Neuf</dd></div>
+      <div><dt class="supporting">Catégorie</dt><dd class="body" style="margin:0">Développement personnel</dd></div>
+    </dl>
+  </main>
+  <div class="bottom">
+    <p class="body" style="text-align:center">Ce livre est réservé pour un autre membre. Revenez plus tard.</p>
+  </div>
+</section>
+
+<section class="screen" data-state="chargement">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0" aria-busy="true">
+    <span class="skel" style="width:200px;aspect-ratio:2/3;margin:0 auto"></span>
+    <div class="stack"><span class="skel" style="width:85%;height:36px"></span><span class="skel" style="width:50%;height:24px"></span><span class="skel" style="width:30%;height:20px"></span></div>
+    <div class="stack"><span class="skel" style="height:24px"></span><span class="skel" style="width:70%;height:24px"></span></div>
+  </main>
+</section>
+
+<section class="screen" data-state="erreur">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content">
+    <div class="center">
+      <div class="tight"><h2 class="title">Connexion impossible</h2><p class="supporting">Vérifiez votre réseau, puis réessayez.</p></div>
+      <button class="btn btn-secondary">Réessayer</button>
+    </div>
+  </main>
+</section>
+
+<section class="screen" data-state="introuvable">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content">
+    <div class="center">
+      <div class="tight"><h2 class="title">Livre introuvable</h2><p class="supporting">Son propriétaire l’a peut-être retiré du catalogue.</p></div>
+      <button class="btn btn-secondary">Voir les autres livres</button>
+    </div>
+  </main>
+</section>
+
+</body>
+</html>

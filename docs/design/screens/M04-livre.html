@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>M04 — Ajouter ou modifier un livre</title>
+<link rel="stylesheet" href="_kit/bookgo.css">
+</head>
+<body>
+
+<section class="screen" data-state="normal">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Ajouter un livre</h1>
+    <form class="stack" style="gap:16px">
+      <div class="row" style="align-items:center;gap:16px">
+        <div style="width:96px;flex:none"><div class="cover-empty"><i class="icon i-add_a_photo_outlined" aria-hidden="true"></i></div></div>
+        <div class="grow stack"><div class="tight"><p class="label">Photo de couverture</p><p class="supporting">Facultative. JPEG ou PNG, 5&nbsp;Mo maximum.</p></div><button type="button" class="btn btn-secondary">Ajouter une photo</button></div>
+      </div>
+      <div class="field">
+        <label for="normal-titre">Titre</label>
+        <div class="input"><input id="normal-titre" type="text" value=""></div>
+      </div>
+      <div class="field">
+        <label for="normal-auteur">Auteur</label>
+        <div class="input"><input id="normal-auteur" type="text" value=""></div>
+      </div>
+      <div class="field">
+        <label>Catégorie</label>
+        <button type="button" class="input select" aria-label="Catégorie"><span class="grow hint">Choisir une catégorie</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button>
+      </div>
+      <div class="field">
+        <label>État du livre</label>
+        <div class="choices"><button type="button" class="chip" aria-pressed="false">Neuf</button><button type="button" class="chip" aria-pressed="false">Bon état</button><button type="button" class="chip" aria-pressed="false">Usagé</button><button type="button" class="chip" aria-pressed="false">Abîmé</button></div>
+      </div>
+      <div class="field">
+        <label for="normal-description">Description</label>
+        <div class="input"><textarea id="normal-description" rows="4" placeholder="Le sujet, l’édition, les défauts du livre"></textarea></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Publier le livre</button>
+  </div>
+</section>
+
+<section class="screen" data-state="rempli">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Ajouter un livre</h1>
+    <form class="stack" style="gap:16px">
+      <div class="row" style="align-items:center;gap:16px">
+        <div style="width:96px;flex:none"><div class="cover" data-tone="1" style="font:600 14px/18px 'Figtree';padding:8px"><span>La Boîte à merveilles</span></div></div>
+        <div class="grow stack"><div class="tight"><p class="label">Photo de couverture</p><p class="supporting">Facultative. JPEG ou PNG, 5&nbsp;Mo maximum.</p></div><button type="button" class="btn btn-secondary">Changer la photo</button></div>
+      </div>
+      <div class="field">
+        <label for="rempli-titre">Titre</label>
+        <div class="input"><input id="rempli-titre" type="text" value="La Boîte à merveilles"></div>
+      </div>
+      <div class="field">
+        <label for="rempli-auteur">Auteur</label>
+        <div class="input"><input id="rempli-auteur" type="text" value="Ahmed Sefrioui"></div>
+      </div>
+      <div class="field">
+        <label>Catégorie</label>
+        <button type="button" class="input select" aria-label="Catégorie"><span class="grow">Roman</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button>
+      </div>
+      <div class="field">
+        <label>État du livre</label>
+        <div class="choices"><button type="button" class="chip" aria-pressed="false">Neuf</button><button type="button" class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Bon état</button><button type="button" class="chip" aria-pressed="false">Usagé</button><button type="button" class="chip" aria-pressed="false">Abîmé</button></div>
+      </div>
+      <div class="field">
+        <label for="rempli-description">Description</label>
+        <div class="input"><textarea id="rempli-description" rows="4" placeholder="Le sujet, l’édition, les défauts du livre">L’enfance d’un petit garçon dans la médina de Fès. Édition de poche, quelques pages cornées.</textarea></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Publier le livre</button>
+  </div>
+</section>
+
+<section class="screen" data-state="source-photo">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Ajouter un livre</h1>
+    <form class="stack" style="gap:16px">
+      <div class="row" style="align-items:center;gap:16px">
+        <div style="width:96px;flex:none"><div class="cover-empty"><i class="icon i-add_a_photo_outlined" aria-hidden="true"></i></div></div>
+        <div class="grow stack"><div class="tight"><p class="label">Photo de couverture</p><p class="supporting">Facultative. JPEG ou PNG, 5&nbsp;Mo maximum.</p></div><button type="button" class="btn btn-secondary">Ajouter une photo</button></div>
+      </div>
+      <div class="field">
+        <label for="source-titre">Titre</label>
+        <div class="input"><input id="source-titre" type="text" value=""></div>
+      </div>
+      <div class="field">
+        <label for="source-auteur">Auteur</label>
+        <div class="input"><input id="source-auteur" type="text" value=""></div>
+      </div>
+      <div class="field">
+        <label>Catégorie</label>
+        <button type="button" class="input select" aria-label="Catégorie"><span class="grow hint">Choisir une catégorie</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button>
+      </div>
+      <div class="field">
+        <label>État du livre</label>
+        <div class="choices"><button type="button" class="chip" aria-pressed="false">Neuf</button><button type="button" class="chip" aria-pressed="false">Bon état</button><button type="button" class="chip" aria-pressed="false">Usagé</button><button type="button" class="chip" aria-pressed="false">Abîmé</button></div>
+      </div>
+      <div class="field">
+        <label for="source-description">Description</label>
+        <div class="input"><textarea id="source-description" rows="4" placeholder="Le sujet, l’édition, les défauts du livre"></textarea></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Publier le livre</button>
+  </div>
+  <div class="scrim"><div class="sheet" role="dialog" aria-label="Photo de couverture">
+    <h2 class="title">Photo de couverture</h2>
+    <nav aria-label="Photo de couverture">
+      <a class="action" href="#"><i class="icon i-photo_camera_outlined" aria-hidden="true"></i><span class="grow">Prendre une photo</span></a>
+      <a class="action" href="#"><i class="icon i-photo_library_outlined" aria-hidden="true"></i><span class="grow">Choisir dans la galerie</span></a>
+    </nav>
+  </div></div>
+</section>
+
+<section class="screen" data-state="champs-invalides">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Ajouter un livre</h1>
+    <form class="stack" style="gap:16px">
+      <div class="row" style="align-items:center;gap:16px">
+        <div style="width:96px;flex:none"><div class="cover-empty"><i class="icon i-add_a_photo_outlined" aria-hidden="true"></i></div></div>
+        <div class="grow stack"><div class="tight"><p class="label">Photo de couverture</p><p class="supporting">Facultative. JPEG ou PNG, 5&nbsp;Mo maximum.</p></div><button type="button" class="btn btn-secondary">Ajouter une photo</button></div>
+      </div>
+      <div class="field">
+        <label for="invalides-titre">Titre</label>
+        <div class="input invalid"><input id="invalides-titre" type="text" value=""></div>
+        <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Le titre est obligatoire.</span></p>
+      </div>
+      <div class="field">
+        <label for="invalides-auteur">Auteur</label>
+        <div class="input"><input id="invalides-auteur" type="text" value="Ahmed Sefrioui"></div>
+      </div>
+      <div class="field">
+        <label>Catégorie</label>
+        <button type="button" class="input select invalid" aria-label="Catégorie"><span class="grow hint">Choisir une catégorie</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button>
+        <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Choisissez une catégorie.</span></p>
+      </div>
+      <div class="field">
+        <label>État du livre</label>
+        <div class="choices"><button type="button" class="chip" aria-pressed="false">Neuf</button><button type="button" class="chip" aria-pressed="false">Bon état</button><button type="button" class="chip" aria-pressed="false">Usagé</button><button type="button" class="chip" aria-pressed="false">Abîmé</button></div>
+        <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Choisissez l’état du livre.</span></p>
+      </div>
+      <div class="field">
+        <label for="invalides-description">Description</label>
+        <div class="input invalid"><textarea id="invalides-description" rows="4" placeholder="Le sujet, l’édition, les défauts du livre"></textarea></div>
+        <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>La description est obligatoire.</span></p>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Publier le livre</button>
+  </div>
+</section>
+
+<section class="screen" data-state="photo-refusee">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Ajouter un livre</h1>
+    <form class="stack" style="gap:16px">
+      <div class="row" style="align-items:center;gap:16px">
+        <div style="width:96px;flex:none"><div class="cover-empty"><i class="icon i-add_a_photo_outlined" aria-hidden="true"></i></div></div>
+        <div class="grow stack"><div class="tight"><p class="label">Photo de couverture</p><p class="supporting">Facultative. JPEG ou PNG, 5&nbsp;Mo maximum.</p></div><button type="button" class="btn btn-secondary">Ajouter une photo</button></div>
+      </div>
+        <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Cette photo ne peut pas être utilisée. Choisissez une image JPEG ou PNG de 5&nbsp;Mo maximum.</span></p>
+      <div class="field">
+        <label for="refusee-titre">Titre</label>
+        <div class="input"><input id="refusee-titre" type="text" value="La Boîte à merveilles"></div>
+      </div>
+      <div class="field">
+        <label for="refusee-auteur">Auteur</label>
+        <div class="input"><input id="refusee-auteur" type="text" value="Ahmed Sefrioui"></div>
+      </div>
+      <div class="field">
+        <label>Catégorie</label>
+        <button type="button" class="input select" aria-label="Catégorie"><span class="grow">Roman</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button>
+      </div>
+      <div class="field">
+        <label>État du livre</label>
+        <div class="choices"><button type="button" class="chip" aria-pressed="false">Neuf</button><button type="button" class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Bon état</button><button type="button" class="chip" aria-pressed="false">Usagé</button><button type="button" class="chip" aria-pressed="false">Abîmé</button></div>
+      </div>
+      <div class="field">
+        <label for="refusee-description">Description</label>
+        <div class="input"><textarea id="refusee-description" rows="4" placeholder="Le sujet, l’édition, les défauts du livre">L’enfance d’un petit garçon dans la médina de Fès. Édition de poche, quelques pages cornées.</textarea></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Publier le livre</button>
+  </div>
+</section>
+
+<section class="screen" data-state="envoi">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Ajouter un livre</h1>
+    <form class="stack" style="gap:16px">
+      <div class="row" style="align-items:center;gap:16px">
+        <div style="width:96px;flex:none"><div class="cover" data-tone="1" style="font:600 14px/18px 'Figtree';padding:8px"><span>La Boîte à merveilles</span></div></div>
+        <div class="grow stack"><div class="tight"><p class="label">Photo de couverture</p><p class="supporting">Facultative. JPEG ou PNG, 5&nbsp;Mo maximum.</p></div><button type="button" class="btn btn-secondary" disabled>Changer la photo</button></div>
+      </div>
+      <div class="field">
+        <label for="envoi-titre">Titre</label>
+        <div class="input"><input id="envoi-titre" type="text" value="La Boîte à merveilles"></div>
+      </div>
+      <div class="field">
+        <label for="envoi-auteur">Auteur</label>
+        <div class="input"><input id="envoi-auteur" type="text" value="Ahmed Sefrioui"></div>
+      </div>
+      <div class="field">
+        <label>Catégorie</label>
+        <button type="button" class="input select" aria-label="Catégorie"><span class="grow">Roman</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button>
+      </div>
+      <div class="field">
+        <label>État du livre</label>
+        <div class="choices"><button type="button" class="chip" aria-pressed="false">Neuf</button><button type="button" class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Bon état</button><button type="button" class="chip" aria-pressed="false">Usagé</button><button type="button" class="chip" aria-pressed="false">Abîmé</button></div>
+      </div>
+      <div class="field">
+        <label for="envoi-description">Description</label>
+        <div class="input"><textarea id="envoi-description" rows="4" placeholder="Le sujet, l’édition, les défauts du livre">L’enfance d’un petit garçon dans la médina de Fès. Édition de poche, quelques pages cornées.</textarea></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary" disabled><i class="spinner" aria-hidden="true"></i>Publication</button>
+  </div>
+</section>
+
+<section class="screen" data-state="photo-non-envoyee">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Votre livre est publié</h1>
+    <p class="body">Les autres membres peuvent déjà le trouver, mais la photo n’a pas été envoyée.</p>
+    <div style="width:160px;margin:0 auto"><div class="cover" data-tone="1"><span>La Boîte à merveilles</span><small>Ahmed Sefrioui</small></div></div>
+  </main>
+  <div class="bottom">
+    <p class="error"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Connexion au serveur impossible. Vérifiez votre réseau, puis réessayez.</span></p>
+    <button class="btn btn-primary">Renvoyer la photo</button>
+    <button class="btn btn-secondary">Continuer sans photo</button>
+  </div>
+</section>
+
+<section class="screen" data-state="modification">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:8px">
+    <h1 class="headline">Modifier le livre</h1>
+    <form class="stack" style="gap:16px">
+      <div class="row" style="align-items:center;gap:16px">
+        <div style="width:96px;flex:none"><div class="cover" data-tone="1" style="font:600 14px/18px 'Figtree';padding:8px"><span>La Boîte à merveilles</span></div></div>
+        <div class="grow stack"><div class="tight"><p class="label">Photo de couverture</p><p class="supporting">Facultative. JPEG ou PNG, 5&nbsp;Mo maximum.</p></div><button type="button" class="btn btn-secondary">Changer la photo</button></div>
+      </div>
+      <div class="field">
+        <label for="modification-titre">Titre</label>
+        <div class="input"><input id="modification-titre" type="text" value="La Boîte à merveilles"></div>
+      </div>
+      <div class="field">
+        <label for="modification-auteur">Auteur</label>
+        <div class="input"><input id="modification-auteur" type="text" value="Ahmed Sefrioui"></div>
+      </div>
+      <div class="field">
+        <label>Catégorie</label>
+        <button type="button" class="input select" aria-label="Catégorie"><span class="grow">Roman</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button>
+      </div>
+      <div class="field">
+        <label>État du livre</label>
+        <div class="choices"><button type="button" class="chip" aria-pressed="false">Neuf</button><button type="button" class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Bon état</button><button type="button" class="chip" aria-pressed="false">Usagé</button><button type="button" class="chip" aria-pressed="false">Abîmé</button></div>
+      </div>
+      <div class="field">
+        <label for="modification-description">Description</label>
+        <div class="input"><textarea id="modification-description" rows="4" placeholder="Le sujet, l’édition, les défauts du livre">L’enfance d’un petit garçon dans la médina de Fès. Édition de poche, quelques pages cornées.</textarea></div>
+      </div>
+    </form>
+  </main>
+  <div class="bottom">
+    <button class="btn btn-primary">Enregistrer</button>
+  </div>
+</section>
+
+</body>
+</html>

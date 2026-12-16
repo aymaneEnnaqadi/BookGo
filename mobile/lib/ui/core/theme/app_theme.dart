@@ -97,5 +97,43 @@ ThemeData buildAppTheme() {
         borderRadius: BorderRadius.circular(AppRadius.dialog),
       ),
     ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: AppColors.bgApp,
+      modalBarrierColor: AppColors.textPrimary.withValues(alpha: 0.48),
+      modalElevation: AppElevation.modal,
+      constraints: const BoxConstraints(maxWidth: AppSize.maxContent),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.sheet),
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      height: 72,
+      elevation: AppElevation.bar,
+      backgroundColor: AppColors.bgApp,
+      surfaceTintColor: Colors.transparent,
+      shadowColor: AppColors.textPrimary,
+      indicatorColor: AppColors.bgSelected,
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(color: _tabColor(states)),
+      ),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => AppTextStyles.label.copyWith(color: _tabColor(states)),
+      ),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: AppColors.textPrimary,
+      contentTextStyle: AppTextStyles.supporting.copyWith(
+        color: AppColors.bgApp,
+      ),
+      behavior: SnackBarBehavior.floating,
+    ),
   );
 }
+
+Color _tabColor(Set<WidgetState> states) =>
+    states.contains(WidgetState.selected)
+    ? AppColors.textPrimary
+    : AppColors.textSecondary;

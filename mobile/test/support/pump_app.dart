@@ -1,17 +1,22 @@
 import 'package:bookgo/data/repositories/session_repository.dart';
 import 'package:bookgo/data/services/account_api.dart';
+import 'package:bookgo/data/services/book_api.dart';
+import 'package:bookgo/data/services/photo_picker.dart';
 import 'package:bookgo/data/services/token_storage.dart';
 import 'package:bookgo/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'fake_books.dart';
 import 'fakes.dart';
 
 /// Starts the whole application like `main`, with a fake server and storage.
 Future<ProviderContainer> pumpApp(
   WidgetTester tester, {
   FakeAccountApi? api,
+  FakeBookApi? books,
+  FakePhotoPicker? photos,
   FakeTokenStorage? storage,
   Size size = const Size(360, 780),
   double textScale = 1,
@@ -25,6 +30,8 @@ Future<ProviderContainer> pumpApp(
   final container = ProviderContainer(
     overrides: [
       accountApiProvider.overrideWithValue(api ?? FakeAccountApi()),
+      bookApiProvider.overrideWithValue(books ?? FakeBookApi()),
+      photoPickerProvider.overrideWithValue(photos ?? FakePhotoPicker()),
       tokenStorageProvider.overrideWithValue(storage ?? FakeTokenStorage()),
     ],
   );
@@ -39,11 +46,18 @@ Future<ProviderContainer> pumpApp(
 
 /// The text field under [label].
 Finder field(String label) => find.byWidgetPredicate(
-  (w) => w is Semantics && w.properties.label == label,
+  (w) => w is Semantics && w.properties.label == label && w.child is TextField,
 );
 
 Future<void> fill(WidgetTester tester, Map<String, String> values) async {
   for (final MapEntry(:key, :value) in values.entries) {
     await tester.enterText(field(key), value);
   }
+}
+
+Future<void> openTab(WidgetTester tester, String label) async {
+  await tester.tap(
+    find.descendant(of: find.byType(NavigationBar), matching: find.text(label)),
+  );
+  await tester.pumpAndSettle();
 }

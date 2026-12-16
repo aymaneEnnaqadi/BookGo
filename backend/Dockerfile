@@ -11,7 +11,8 @@ RUN --mount=type=cache,target=/root/.m2,sharing=locked \
 	./mvnw -B -ntp package -DskipTests && mv target/*-SNAPSHOT.jar app.jar
 
 FROM eclipse-temurin:${JAVA_VERSION}-jre-alpine-3.24
-RUN adduser -S -D -H bookgo
+# /data/covers: the volume of book-service takes its owner from this folder.
+RUN adduser -S -D -H bookgo && install -d -o bookgo /data/covers
 USER bookgo
 WORKDIR /app
 COPY --from=build /build/app.jar ./

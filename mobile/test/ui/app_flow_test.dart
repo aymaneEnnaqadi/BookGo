@@ -4,6 +4,7 @@ import 'package:bookgo/ui/core/router/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/fake_books.dart';
 import '../support/fakes.dart';
 import '../support/pump_app.dart';
 
@@ -19,7 +20,7 @@ void main() {
   FakeTokenStorage signedIn() =>
       FakeTokenStorage(token: 'jwt', email: salma.email);
 
-  testWidgets('registers, logs in and opens the profile', (tester) async {
+  testWidgets('registers, logs in and opens the catalogue', (tester) async {
     await pumpApp(tester, api: api, storage: storage);
     await tester.tap(find.text('Créer un compte'));
     await tester.pumpAndSettle();
@@ -33,9 +34,11 @@ void main() {
     await tester.tap(find.text('Créer mon compte'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Modifier le profil'), findsOneWidget);
-    expect(find.text('Salma Bennani'), findsOneWidget);
+    expect(find.text('Trouver un livre'), findsOneWidget);
     expect(storage.token, 'jwt');
+
+    await openTab(tester, 'Profil');
+    expect(find.text('Salma Bennani'), findsOneWidget);
   });
 
   testWidgets('logs in from the keyboard', (tester) async {
@@ -47,7 +50,7 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
 
-    expect(find.text('Modifier le profil'), findsOneWidget);
+    expect(find.text('Trouver un livre'), findsOneWidget);
   });
 
   testWidgets('goes to the login when only the registration succeeded', (
@@ -112,7 +115,14 @@ void main() {
 
   testWidgets('protected pages need a session', (tester) async {
     final container = await pumpApp(tester, api: api, storage: storage);
-    for (final route in [AppRoutes.profile, AppRoutes.editProfile, '/autre']) {
+    for (final route in [
+      AppRoutes.home,
+      AppRoutes.catalogueBook('1'),
+      AppRoutes.addBook,
+      AppRoutes.activity,
+      AppRoutes.editProfile,
+      '/autre',
+    ]) {
       container.read(appRouterProvider).go(route);
       await tester.pumpAndSettle();
       expect(find.text('Se connecter'), findsOneWidget, reason: route);
@@ -123,11 +133,11 @@ void main() {
   testWidgets('a logged in user does not see the login', (tester) async {
     final container = await pumpApp(tester, api: api, storage: signedIn());
     await tester.pumpAndSettle();
-    expect(find.text('Salma Bennani'), findsOneWidget);
+    expect(find.text('Trouver un livre'), findsOneWidget);
 
     container.read(appRouterProvider).go(AppRoutes.login);
     await tester.pumpAndSettle();
-    expect(find.text('Salma Bennani'), findsOneWidget);
+    expect(find.text('Trouver un livre'), findsOneWidget);
   });
 
   testWidgets('an expired token leads to the login, with the email', (
@@ -145,13 +155,14 @@ void main() {
     await fill(tester, {'Mot de passe': 'motdepasse'});
     await tester.tap(find.text('Se connecter'));
     await tester.pumpAndSettle();
-    expect(find.text('Modifier le profil'), findsOneWidget);
+    expect(find.text('Trouver un livre'), findsOneWidget);
   });
 
   testWidgets('logs out after a confirmation', (tester) async {
     final storage = signedIn();
     await pumpApp(tester, api: api, storage: storage);
     await tester.pumpAndSettle();
+    await openTab(tester, 'Profil');
 
     await tester.tap(find.text('Se déconnecter'));
     await tester.pumpAndSettle();
@@ -173,6 +184,7 @@ void main() {
   ) async {
     final container = await pumpApp(tester, api: api, storage: signedIn());
     await tester.pumpAndSettle();
+    await openTab(tester, 'Profil');
     await container.read(sessionRepositoryProvider.notifier).end();
     await tester.pumpAndSettle();
 
@@ -180,12 +192,14 @@ void main() {
     await fill(tester, {'Adresse email': 'a@b.ma', 'Mot de passe': 'x'});
     await tester.tap(find.text('Se connecter'));
     await tester.pumpAndSettle();
+    await openTab(tester, 'Profil');
     expect(api.calls.where((c) => c == 'getProfile'), hasLength(2));
   });
 
   testWidgets('edits the profile', (tester) async {
     await pumpApp(tester, api: api, storage: signedIn());
     await tester.pumpAndSettle();
+    await openTab(tester, 'Profil');
     await tester.tap(find.text('Modifier le profil'));
     await tester.pumpAndSettle();
 
@@ -206,6 +220,7 @@ void main() {
     api.onGetProfile = () async => throw networkError;
     await pumpApp(tester, api: api, storage: signedIn());
     await tester.pumpAndSettle();
+    await openTab(tester, 'Profil');
     expect(find.text('Connexion impossible'), findsOneWidget);
     expect(find.text('Se déconnecter'), findsOneWidget);
 
@@ -217,7 +232,15 @@ void main() {
 
   testWidgets('screens follow the accessibility guidelines', (tester) async {
     final semantics = tester.ensureSemantics();
-    final container = await pumpApp(tester, api: api, storage: storage);
+    final container = await pumpApp(
+      tester,
+      api: api,
+      storage: storage,
+      books: FakeBookApi([
+        bookModel(),
+        bookModel(id: 'mine', ownerId: salma.id),
+      ]),
+    );
     Future<void> check() async {
       await tester.pumpAndSettle();
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
@@ -231,10 +254,21 @@ void main() {
     await check();
     await container
         .read(sessionRepositoryProvider.notifier)
-        .start(token: 'jwt', email: salma.email);
-    await check();
-    container.read(appRouterProvider).go(AppRoutes.editProfile);
-    await check();
+        .start(token: salmaToken, email: salma.email);
+    for (final route in [
+      AppRoutes.home,
+      AppRoutes.catalogueBook(bookModel().id),
+      AppRoutes.library,
+      AppRoutes.libraryBook('mine'),
+      AppRoutes.editLibraryBook('mine'),
+      AppRoutes.addBook,
+      AppRoutes.activity,
+      AppRoutes.profile,
+      AppRoutes.editProfile,
+    ]) {
+      container.read(appRouterProvider).go(route);
+      await check();
+    }
     semantics.dispose();
   });
 }

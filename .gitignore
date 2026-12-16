@@ -12,6 +12,8 @@ key.properties
 
 # Java / Maven (backend)
 target/
+# Covers, when book-service runs from an IDE
+/backend/book-service/data/
 *.class
 *.log
 hs_err_pid*

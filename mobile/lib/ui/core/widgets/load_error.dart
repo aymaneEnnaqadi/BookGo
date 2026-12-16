@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../domain/models/app_exception.dart';
-import '../theme/app_tokens.dart';
+import 'message_block.dart';
 
 /// Replaces the content of a screen that could not be loaded.
 class LoadError extends StatelessWidget {
@@ -23,22 +23,11 @@ class LoadError extends StatelessWidget {
         'Une erreur est survenue. Réessayez plus tard.',
       ),
     };
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(title, style: AppTextStyles.title, textAlign: TextAlign.center),
-        const SizedBox(height: AppSpacing.tight),
-        Text(
-          message,
-          style: AppTextStyles.supporting.copyWith(
-            color: AppColors.textSecondary,
-          ),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: AppSpacing.inset),
-        OutlinedButton(onPressed: onRetry, child: const Text('Réessayer')),
-      ],
+    return MessageBlock(
+      title: title,
+      message: message,
+      action: 'Réessayer',
+      onAction: onRetry,
     );
   }
 }

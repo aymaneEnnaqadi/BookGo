@@ -12,6 +12,9 @@ class AppException implements Exception {
   /// The server answered without the agreed error body.
   static const unknownCode = 'UNKNOWN_ERROR';
 
+  /// The resource does not exist, or the user cannot see it.
+  static const notFoundCode = 'NOT_FOUND';
+
   final String code;
   final String message;
 

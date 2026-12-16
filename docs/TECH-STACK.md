@@ -32,6 +32,7 @@ Les versions de Spring Security, Spring Data JPA, Hibernate, Flyway, du pilote P
 | dio | 5.11.1 | Client HTTP |
 | go_router | 18.2.1 | Navigation |
 | flutter_secure_storage | 11.2.0 | Stockage sécurisé des jetons |
+| image_picker | 1.2.4 | Photo de couverture : appareil photo ou galerie |
 
 Les versions des packages Flutter doivent être compatibles avec le SDK retenu et verrouillées dans pubspec.lock.
 

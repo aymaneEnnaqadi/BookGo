@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_tokens.dart';
-import 'error_line.dart';
+import 'field_frame.dart';
 
 /// Text field with its label above, and its help or its error under it.
 class AppTextField extends StatefulWidget {
@@ -20,6 +20,7 @@ class AppTextField extends StatefulWidget {
     this.autofillHints,
     this.isPassword = false,
     this.readOnly = false,
+    this.lines = 1,
   });
 
   final String label;
@@ -38,6 +39,9 @@ class AppTextField extends StatefulWidget {
   final bool isPassword;
   final bool readOnly;
 
+  /// Lines shown. With more than one, the text can have paragraphs.
+  final int lines;
+
   @override
   State<AppTextField> createState() => _AppTextFieldState();
 }
@@ -48,50 +52,43 @@ class _AppTextFieldState extends State<AppTextField> {
   @override
   Widget build(BuildContext context) {
     final error = widget.error;
-    final help = widget.help;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // The field itself carries the label for screen readers.
-        ExcludeSemantics(child: Text(widget.label, style: AppTextStyles.label)),
-        const SizedBox(height: AppSpacing.tight),
-        Semantics(
-          label: widget.label,
-          child: TextField(
-            controller: widget.controller,
-            onChanged: widget.onChanged,
-            onSubmitted: (_) => widget.onSubmitted?.call(),
-            textInputAction: widget.onSubmitted == null
-                ? TextInputAction.next
-                : TextInputAction.done,
-            keyboardType: widget.keyboardType,
-            textCapitalization: widget.textCapitalization,
-            autofillHints: widget.autofillHints,
-            autocorrect: false,
-            obscureText: widget.isPassword && _isHidden,
-            readOnly: widget.readOnly,
-            style: AppTextStyles.body,
-            decoration: InputDecoration(
-              hintText: widget.hint,
-              enabledBorder: error == null ? null : _errorBorder(1),
-              focusedBorder: error == null ? null : _errorBorder(2),
-              suffixIcon: widget.isPassword ? _visibilityButton() : null,
-            ),
+    final isMultiline = widget.lines > 1;
+    return FieldFrame(
+      label: widget.label,
+      help: widget.help,
+      error: error,
+      errorAction: widget.errorAction,
+      child: Semantics(
+        label: widget.label,
+        child: TextField(
+          controller: widget.controller,
+          onChanged: widget.onChanged,
+          onSubmitted: (_) => widget.onSubmitted?.call(),
+          textInputAction: isMultiline
+              ? TextInputAction.newline
+              : widget.onSubmitted == null
+              ? TextInputAction.next
+              : TextInputAction.done,
+          keyboardType: isMultiline
+              ? TextInputType.multiline
+              : widget.keyboardType,
+          minLines: widget.lines,
+          maxLines: isMultiline ? widget.lines * 2 : 1,
+          textCapitalization: widget.textCapitalization,
+          autofillHints: widget.autofillHints,
+          autocorrect: false,
+          obscureText: widget.isPassword && _isHidden,
+          readOnly: widget.readOnly,
+          style: AppTextStyles.body,
+          decoration: InputDecoration(
+            hintText: widget.hint,
+            hintMaxLines: isMultiline ? widget.lines : 1,
+            enabledBorder: error == null ? null : _errorBorder(1),
+            focusedBorder: error == null ? null : _errorBorder(2),
+            suffixIcon: widget.isPassword ? _visibilityButton() : null,
           ),
         ),
-        if (error != null) ...[
-          const SizedBox(height: AppSpacing.tight),
-          ErrorLine(error, action: widget.errorAction),
-        ] else if (help != null) ...[
-          const SizedBox(height: AppSpacing.tight),
-          Text(
-            help,
-            style: AppTextStyles.supporting.copyWith(
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
-      ],
+      ),
     );
   }
 

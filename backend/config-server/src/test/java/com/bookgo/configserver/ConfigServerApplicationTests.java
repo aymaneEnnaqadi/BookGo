@@ -33,12 +33,13 @@ class ConfigServerApplicationTests {
 		assertThat(settings).containsKey("eureka.client.service-url.defaultZone");
 	}
 
+	/** An optional secret has an empty default value, as in ${ADMIN_PASSWORD:}. Any other default is refused. */
 	@ParameterizedTest
 	@ValueSource(strings = { "discovery-server", "api-gateway", "user-service", "book-service", "delivery-service" })
 	void secretsAreOnlyReferencesToEnvironmentVariables(String service) {
 		settingsOf(service).forEach((key, value) -> {
 			if (key.matches("(?i).*(password|secret|private-key|credentials).*")) {
-				assertThat(value.toString()).as(key).matches("\\$\\{[A-Z0-9_]+}");
+				assertThat(value.toString()).as(key).matches("\\$\\{[A-Z0-9_]+:?}");
 			}
 		});
 	}

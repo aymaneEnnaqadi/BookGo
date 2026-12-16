@@ -122,7 +122,21 @@ Réponse 200 (valeurs fictives) :
 | BorrowingDto | id, bookId, ownerId, borrowerId, status, acceptedAt?, borrowedAt?, returnedAt?, outboundDeliveryId?, returnDeliveryId? |
 | AdminBorrowingDto | BorrowingDto + données de supervision nécessaires |
 
-ownerName est un nom d'affichage ; aucun contact ou adresse n'est exposé dans le catalogue. L'adresse du propriétaire confirmée à l'acceptation reste privée et est transmise à Delivery Service uniquement par l'API interne.
+ownerName est un nom d'affichage ; aucun contact ou adresse n'est exposé dans le catalogue. Book Service en garde une copie, mise à jour sur tous les livres du membre quand il publie ou modifie un livre : après un changement de nom, l'ancien nom peut rester visible jusque-là. L'adresse du propriétaire confirmée à l'acceptation reste privée et est transmise à Delivery Service uniquement par l'API interne.
+
+coverUrl est relatif à /api/v1, par exemple /books/{id}/cover?v=<version>. Il change avec la photo, qui peut donc être gardée en cache ; sa lecture exige le jeton.
+
+Règles de saisie d'un livre, à la publication et à la modification :
+
+| Champ | Règle |
+|---|---|
+| title | Obligatoire, 200 caractères maximum |
+| author | Obligatoire, 150 caractères maximum |
+| category | Obligatoire : NOVEL, POETRY_THEATRE, YOUTH, COMICS, HISTORY, RELIGION, SELF_HELP, SCIENCE, EDUCATION ou OTHER |
+| description | Obligatoire, 1 000 caractères maximum |
+| condition | Obligatoire : NEW, GOOD, USED ou WORN |
+
+Les textes affichés pour ces valeurs sont dans DESIGN.md, section 7.
 
 ### 3.2 Endpoints
 
@@ -143,7 +157,13 @@ ownerName est un nom d'affichage ; aucun contact ou adresse n'est exposé dans l
 | PATCH /borrowings/{id}/cancel | Emprunteur | — | 200 BorrowingDto après annulation valide |
 | GET /admin/borrowings | ADMIN | status?, page, size | 200 page de AdminBorrowingDto |
 
-Les images utilisent PNG/JPEG/WebP (valeurs proposées) avec une taille maximale proposée de 5 Mo ; le client envoie d'abord le livre, puis la couverture. Le catalogue ne montre que les annonces disponibles par défaut ; owner=me permet au titulaire de gérer tous ses propres livres.
+La couverture est une image JPEG ou PNG de 5 Mo et 25 millions de pixels maximum ; sinon, 400 INVALID_COVER. Le contenu du fichier est vérifié, pas seulement son type annoncé. Le serveur redessine l'image en JPEG, 1 200 px au plus sur le grand côté, ce qui supprime les données cachées de la photo, dont la position GPS. Le client envoie d'abord le livre, puis la couverture.
+
+Le catalogue ne montre que les livres AVAILABLE, du plus récent au plus ancien. q cherche dans le titre et l'auteur, sans tenir compte des majuscules. owner=me renvoie tous les livres du titulaire, quel que soit leur statut.
+
+Publier, modifier, retirer un livre et envoyer une couverture vérifient l'état du compte auprès de User Service : 403 ACCOUNT_INACTIVE si le compte est suspendu, 503 SERVICE_UNAVAILABLE si le service ne répond pas. Un autre membre que le propriétaire reçoit 403 ACCESS_DENIED.
+
+Le retrait est définitif : le livre passe UNAVAILABLE, reste visible pour son propriétaire et donne 404 aux autres. Répéter le retrait renvoie 204. Retirer un livre RESERVED ou BORROWED, ou modifier un livre retiré, renvoie 409 BOOK_UNAVAILABLE.
 
 Le zéro doublon actif est garanti par les contraintes du modèle. Une demande déjà PENDING pour le même emprunteur et le même livre est réutilisée au lieu d'être recréée, sous verrou local du livre. L'acceptation est atomique. Une annulation après collecte est interdite ; une mission liée doit être annulée ou son absence confirmée avant libération de la réservation.
 
@@ -152,7 +172,7 @@ Le zéro doublon actif est garanti par les contraintes du modèle. Une demande d
 POST /books :
 
 ```json
-{"title":"Atomic Habits","author":"James Clear","category":"Développement personnel","description":"Livre en bon état","condition":"GOOD"}
+{"title":"Atomic Habits","author":"James Clear","category":"SELF_HELP","description":"Lu une fois, sans annotation.","condition":"GOOD"}
 ```
 
 POST /borrowings :
@@ -330,7 +350,8 @@ Les appels répétés avec la même opération doivent être sans effet supplém
 | ACCOUNT_INACTIVE | 403 | Compte suspendu |
 | DRIVER_NOT_APPROVED | 403 | Candidature non approuvée |
 | DRIVER_UNAVAILABLE | 409 | Livreur indisponible |
-| BOOK_UNAVAILABLE | 409 | Livre déjà réservé ou emprunté |
+| BOOK_UNAVAILABLE | 409 | Livre déjà réservé, emprunté ou retiré du catalogue |
+| INVALID_COVER | 400 | Photo absente, trop lourde, trop grande ou d'un format refusé |
 | OWN_BOOK_BORROWING | 400 | Demande sur son propre livre |
 | INVALID_BORROWING_STATE | 409 | Transition de prêt impossible |
 | PRICE_BELOW_MINIMUM | 400 | Prix inférieur au minimum |
@@ -357,7 +378,6 @@ Les appels répétés avec la même opération doivent être sans effet supplém
 
 ## 8. Points à valider
 
-- Formats de couverture et limite de taille.
 - Format, validité et nombre de tentatives des codes de vérification.
 - Valeur initiale du prix minimum.
 - Durée d'emprunt éventuelle.

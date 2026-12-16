@@ -101,6 +101,7 @@ erDiagram
     BOOKS {
         uuid id PK
         uuid owner_id
+        varchar owner_name
         varchar title
         varchar author
         varchar category
@@ -129,12 +130,13 @@ erDiagram
 |---|---|---|
 | id | UUID | PK |
 | owner_id | UUID | REF users.id, propriétaire |
+| owner_name | VARCHAR(120) | Copie du nom affiché, pour lire le catalogue sans appeler User Service |
 | title | VARCHAR(200) | Non vide |
 | author | VARCHAR(150) | Non vide |
-| category | VARCHAR(80) | Catégorie contrôlée par application |
-| description | TEXT | Description courte |
-| condition | VARCHAR(30) | NEW, GOOD, USED, WORN (valeurs proposées) |
-| cover_path | VARCHAR(255) | Référence du fichier, NULL avant ajout |
+| category | VARCHAR(80) | Code contrôlé par l'application : NOVEL, POETRY_THEATRE, YOUTH, COMICS, HISTORY, RELIGION, SELF_HELP, SCIENCE, EDUCATION, OTHER |
+| description | TEXT | Description courte, 1 000 caractères maximum |
+| condition | VARCHAR(30) | NEW, GOOD, USED, WORN |
+| cover_path | VARCHAR(255) | Nom du fichier, généré par le serveur ; NULL avant ajout |
 | status | VARCHAR(20) | AVAILABLE, RESERVED, BORROWED, UNAVAILABLE |
 
 Une ligne représente un exemplaire physique. La couverture est stockée dans un volume persistant ; la base conserve uniquement sa référence. Un livre réservé ou emprunté n'est pas retirable. Les catégories et états du livre restent des listes simples pour éviter des tables de référence inutiles.
@@ -387,7 +389,6 @@ Le script d'initialisation PostgreSQL crée les trois bases, leurs propriétaire
 ## 9. Points à valider avant implémentation
 
 - Prix minimum initial de démonstration en MAD.
-- Liste simple des catégories et états des livres.
 - Politique des codes : nombre maximal de tentatives, durée de validité et traitement des blocages.
 - Absence de durée d'emprunt obligatoire dans le MVP ou adoption d'une durée convenue.
 - Validation des flux de récupération après échec de communication, annulation et double demande.

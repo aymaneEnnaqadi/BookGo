@@ -156,6 +156,28 @@ L'interface n'affiche jamais la valeur technique d'un statut.
 | Signalement | OPEN | Signalement ouvert | Pending |
 | | RESOLVED | Signalement traité | Success |
 
+Les catégories et les états d'un livre ont aussi leurs textes :
+
+| Catégorie | Texte affiché |
+|---|---|
+| NOVEL | Roman |
+| POETRY_THEATRE | Poésie et théâtre |
+| YOUTH | Jeunesse |
+| COMICS | Bande dessinée |
+| HISTORY | Histoire |
+| RELIGION | Religion et spiritualité |
+| SELF_HELP | Développement personnel |
+| SCIENCE | Sciences et techniques |
+| EDUCATION | Scolaire et universitaire |
+| OTHER | Autre |
+
+| État du livre | Texte affiché |
+|---|---|
+| NEW | Neuf |
+| GOOD | Bon état |
+| USED | Usagé |
+| WORN | Abîmé |
+
 - **Ton :** vouvoiement, phrases courtes, verbes d'action.
 - **Prix :** « 15,00 MAD ». Préciser « Emprunt gratuit » près de la demande d'emprunt, car seul le transport est payant.
 - **Erreurs :** dire ce qui s'est passé, puis quoi faire. Exemple : « Cette mission est déjà attribuée. Choisissez-en une autre. »

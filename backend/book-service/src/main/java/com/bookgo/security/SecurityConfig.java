@@ -25,6 +25,8 @@ public class SecurityConfig {
 				.denyAll()
 				.requestMatchers("/api/v1/admin/**")
 				.hasRole("ADMIN")
+				.requestMatchers("/api/v1/books/**")
+				.hasRole("MEMBER")
 				.anyRequest()
 				.authenticated())
 			.oauth2ResourceServer((server) -> server.jwt(Customizer.withDefaults())

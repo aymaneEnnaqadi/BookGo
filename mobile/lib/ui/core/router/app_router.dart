@@ -1,28 +1,78 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../data/repositories/session_repository.dart';
 import '../../features/auth/views/login_view.dart';
 import '../../features/auth/views/register_view.dart';
+import '../../features/books/views/book_detail_view.dart';
+import '../../features/books/views/book_form_view.dart';
+import '../../features/books/views/catalogue_view.dart';
+import '../../features/books/views/library_view.dart';
+import '../../features/borrowings/views/activity_view.dart';
 import '../../features/profile/views/edit_profile_view.dart';
 import '../../features/profile/views/profile_view.dart';
+import '../widgets/member_tabs.dart';
 
 abstract final class AppRoutes {
   static const login = '/login';
   static const register = '/login/register';
+
+  /// M01, first screen after the login.
+  static const home = '/home';
+  static const library = '/library';
+  static const addBook = '/library/add';
+  static const activity = '/activity';
   static const profile = '/profile';
   static const editProfile = '/profile/edit';
 
-  /// First screen after the login. It becomes M01 with milestone 3.
-  static const home = profile;
+  // The detail opens above the tab it comes from, to go back to it.
+  static String catalogueBook(String id) => '$home/books/$id';
+  static String libraryBook(String id) => '$library/books/$id';
+  static String editLibraryBook(String id) => '${libraryBook(id)}/edit';
 }
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final sessionChanges = ValueNotifier(0);
   ref.listen(sessionRepositoryProvider, (_, _) => sessionChanges.value++);
 
+  // Pages that open above the tab bar.
+  final rootKey = GlobalKey<NavigatorState>();
+
+  GoRoute page(
+    String path,
+    Widget Function(GoRouterState state) builder, {
+    List<RouteBase> routes = const [],
+  }) => GoRoute(
+    path: path,
+    parentNavigatorKey: rootKey,
+    builder: (context, state) => builder(state),
+    routes: routes,
+  );
+
+  GoRoute bookPages(String tab) => page(
+    'books/:id',
+    (state) => BookDetailView(
+      id: state.pathParameters['id']!,
+      editRoute: '$tab/books/${state.pathParameters['id']}/edit',
+    ),
+    routes: [
+      page('edit', (state) => EditBookView(id: state.pathParameters['id']!)),
+    ],
+  );
+
+  StatefulShellBranch tab(
+    String path,
+    Widget view, [
+    List<RouteBase> routes = const [],
+  ]) => StatefulShellBranch(
+    routes: [
+      GoRoute(path: path, builder: (context, state) => view, routes: routes),
+    ],
+  );
+
   final router = GoRouter(
+    navigatorKey: rootKey,
     initialLocation: AppRoutes.home,
     refreshListenable: sessionChanges,
     redirect: (context, state) {
@@ -45,14 +95,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
-      GoRoute(
-        path: AppRoutes.profile,
-        builder: (context, state) => const ProfileView(),
-        routes: [
-          GoRoute(
-            path: 'edit',
-            builder: (context, state) => const EditProfileView(),
-          ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => MemberTabs(shell: shell),
+        branches: [
+          tab(AppRoutes.home, const CatalogueView(), [
+            bookPages(AppRoutes.home),
+          ]),
+          tab(AppRoutes.library, const LibraryView(), [
+            page('add', (_) => const AddBookView()),
+            bookPages(AppRoutes.library),
+          ]),
+          tab(AppRoutes.activity, const ActivityView()),
+          tab(AppRoutes.profile, const ProfileView(), [
+            page('edit', (_) => const EditProfileView()),
+          ]),
         ],
       ),
     ],

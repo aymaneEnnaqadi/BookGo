@@ -7,16 +7,13 @@ import 'package:bookgo/data/models/user_model.dart';
 import 'package:bookgo/data/repositories/session_repository.dart';
 import 'package:bookgo/domain/models/app_exception.dart';
 import 'package:bookgo/ui/core/router/app_router.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/fake_books.dart';
 import '../../support/fakes.dart';
+import '../../support/golden.dart';
 import '../../support/pump_app.dart';
-
-// Pictures of S01 to S03, to compare with docs/design/screens/. They are drawn
-// on macOS: another system draws the text slightly differently.
-// After a wanted change: flutter test --update-goldens test/ui/goldens
 
 const _fatima = UserModel(
   id: '10000000-0000-4000-8000-000000000002',
@@ -26,57 +23,28 @@ const _fatima = UserModel(
   roles: ['MEMBER'],
 );
 
-const _formats = {
-  '360': (Size(360, 780), 1.0),
-  '412': (Size(412, 915), 1.0),
-  '360-texte-200': (Size(360, 780), 2.0),
-};
-
-typedef _Steps = Future<void> Function(
-  WidgetTester tester,
-  ProviderContainer container,
-);
-
 void _golden(
   String name, {
   bool signedIn = false,
   void Function(FakeAccountApi api)? server,
-  _Steps? steps,
+  GoldenSteps? steps,
   bool isAnimated = false,
-}) {
-  for (final MapEntry(key: format, value: (size, scale)) in _formats.entries) {
-    testWidgets('$name at $format', (tester) async {
-      final api = FakeAccountApi()..onGetProfile = () async => _fatima;
-      server?.call(api);
-      final container = await pumpApp(
-        tester,
-        api: api,
-        storage: FakeTokenStorage(
-          token: signedIn ? 'jwt' : null,
-          email: signedIn ? salma.email : null,
-        ),
-        size: size,
-        textScale: scale,
-      );
-      await tester.pump(const Duration(seconds: 1));
-      await steps?.call(tester, container);
-      if (isAnimated) {
-        await tester.pump(const Duration(milliseconds: 600));
-      } else {
-        await tester.pumpAndSettle();
-      }
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile('images/$name-$format.png'),
-      );
-    });
-  }
-}
+}) => golden(
+  name,
+  signedIn: signedIn,
+  accounts: () {
+    final api = FakeAccountApi()..onGetProfile = () async => _fatima;
+    server?.call(api);
+    return api;
+  },
+  steps: steps,
+  isAnimated: isAnimated,
+);
 
-Future<void> _tap(WidgetTester tester, String text) async {
-  await tester.ensureVisible(find.text(text).last);
-  await tester.tap(find.text(text).last);
-  await tester.pump();
+/// S03 is a tab: the application opens on M01.
+Future<void> _profile(WidgetTester tester, ProviderContainer container) async {
+  container.read(appRouterProvider).go(AppRoutes.profile);
+  await tester.pumpAndSettle();
 }
 
 Future<void> _login(WidgetTester tester, ProviderContainer _) async {
@@ -84,24 +52,25 @@ Future<void> _login(WidgetTester tester, ProviderContainer _) async {
     'Adresse email': salma.email,
     'Mot de passe': 'motdepasse',
   });
-  await _tap(tester, 'Se connecter');
+  await tapText(tester, 'Se connecter');
 }
 
-_Steps _register([Map<String, String>? values]) => (tester, container) async {
-  container.read(appRouterProvider).go(AppRoutes.register);
-  await tester.pumpAndSettle();
-  await fill(
-    tester,
-    values ??
-        {
-          'Nom complet': 'Salma Bennani',
-          'Adresse email': salma.email,
-          'Téléphone': '06 61 23 45 67',
-          'Mot de passe': 'motdepasse',
-        },
-  );
-  await _tap(tester, 'Créer mon compte');
-};
+GoldenSteps _register([Map<String, String>? values]) =>
+    (tester, container) async {
+      container.read(appRouterProvider).go(AppRoutes.register);
+      await tester.pumpAndSettle();
+      await fill(
+        tester,
+        values ??
+            {
+              'Nom complet': 'Salma Bennani',
+              'Adresse email': salma.email,
+              'Téléphone': '06 61 23 45 67',
+              'Mot de passe': 'motdepasse',
+            },
+      );
+      await tapText(tester, 'Créer mon compte');
+    };
 
 Future<void> _edit(WidgetTester tester, ProviderContainer container) async {
   container.read(appRouterProvider).go(AppRoutes.editProfile);
@@ -110,7 +79,7 @@ Future<void> _edit(WidgetTester tester, ProviderContainer container) async {
 
 Future<void> _save(WidgetTester tester, ProviderContainer container) async {
   await _edit(tester, container);
-  await _tap(tester, 'Enregistrer');
+  await tapText(tester, 'Enregistrer');
 }
 
 void main() {
@@ -119,7 +88,7 @@ void main() {
   _golden('S01-normal');
   _golden(
     'S01-champs-vides',
-    steps: (tester, _) => _tap(tester, 'Se connecter'),
+    steps: (tester, _) => tapText(tester, 'Se connecter'),
   );
   _golden(
     'S01-envoi',
@@ -152,7 +121,7 @@ void main() {
     'S01-session-expiree',
     signedIn: true,
     steps: (tester, container) =>
-        container.read(sessionRepositoryProvider.notifier).expire('jwt'),
+        container.read(sessionRepositoryProvider.notifier).expire(salmaToken),
   );
 
   _golden(
@@ -185,21 +154,26 @@ void main() {
     steps: _register(),
   );
 
-  _golden('S03-normal', signedIn: true);
+  _golden('S03-normal', signedIn: true, steps: _profile);
   _golden(
     'S03-chargement',
     signedIn: true,
     server: (api) => api.onGetProfile = () => never,
+    steps: _profile,
   );
   _golden(
     'S03-erreur',
     signedIn: true,
     server: (api) => api.onGetProfile = () async => throw networkError,
+    steps: _profile,
   );
   _golden(
     'S03-deconnexion',
     signedIn: true,
-    steps: (tester, _) => _tap(tester, 'Se déconnecter'),
+    steps: (tester, container) async {
+      await _profile(tester, container);
+      await tapText(tester, 'Se déconnecter');
+    },
   );
   _golden('S03-modification', signedIn: true, steps: _edit);
   _golden(
