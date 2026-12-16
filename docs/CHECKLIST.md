@@ -50,11 +50,11 @@ Chaque jalon livre une fonctionnalité complète, du backend à l'écran. On ter
 
 - [x] Projet Flutter créé, avec thème, client API, stockage du jeton et routeur ; analyse, tests et build Android réussis
 - [x] Guide de design et skill de maquettes
-- [ ] Police Figtree intégrée à l'application à la place de Roboto
-- [ ] Application lancée sur un téléphone ou un émulateur
-- [ ] Docker démarré, dans une version compatible avec `TECH-STACK.md`
+- [x] Police Figtree intégrée à l'application à la place de Roboto
+- [x] Application lancée sur un téléphone ou un émulateur (simulateur iOS)
+- [x] Docker démarré, dans une version compatible avec `TECH-STACK.md`
 - [ ] Java 21 utilisé pour le backend
-- [ ] Version de Flutter décidée : 3.50.3 comme prévu, ou 3.47.7 comme installé
+- [x] Version de Flutter décidée : 3.47.7, la version installée
 - [x] Premier commit Git
 
 ### Décisions à prendre

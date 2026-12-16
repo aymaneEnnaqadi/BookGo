@@ -26,8 +26,8 @@ Les versions de Spring Security, Spring Data JPA, Hibernate, Flyway, du pilote P
 
 | Technologie | Version de référence | Utilisation |
 |---|---|---|
-| Flutter | 3.50.3 Stable | Application Android / iOS |
-| Dart | 3.14.3 (fourni avec Flutter) | Langage |
+| Flutter | 3.47.7 Stable | Application Android / iOS |
+| Dart | 3.13.5 (fourni avec Flutter) | Langage |
 | flutter_riverpod | 3.5.0 | Gestion des états |
 | dio | 5.11.1 | Client HTTP |
 | go_router | 18.2.1 | Navigation |
@@ -50,10 +50,10 @@ Les dépendances JavaScript sont verrouillées dans package-lock.json.
 | Technologie | Version de référence | Utilisation |
 |---|---|---|
 | PostgreSQL | 18.7 | Trois bases indépendantes |
-| Docker Engine | 29.x | Conteneurisation |
-| Docker Compose | 5.x | Orchestration locale |
+| Docker Engine | 23.0.5 minimum | Conteneurisation |
+| Docker Compose | 2.17.3 minimum | Orchestration locale |
 
-Les versions exactes de Docker installées sur les postes sont à vérifier. Les images de conteneurs doivent utiliser des tags explicites et non latest.
+Ces versions de Docker sont celles du poste de développement. Les images de conteneurs doivent utiliser des tags explicites et non latest.
 
 ## 5. Règles de versionnement
 

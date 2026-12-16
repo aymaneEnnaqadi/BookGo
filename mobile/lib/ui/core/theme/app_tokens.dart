@@ -49,34 +49,42 @@ abstract final class AppSize {
 }
 
 abstract final class AppTextStyles {
+  static const fontFamily = 'Figtree';
+
+  // Letter spacing is set to 0 because Material adds its own otherwise.
   static const headline = TextStyle(
-    fontFamily: 'Roboto',
+    fontFamily: fontFamily,
     fontSize: 28,
     height: 36 / 28,
+    letterSpacing: 0,
     fontWeight: FontWeight.w600,
   );
   static const title = TextStyle(
-    fontFamily: 'Roboto',
+    fontFamily: fontFamily,
     fontSize: 20,
     height: 28 / 20,
+    letterSpacing: 0,
     fontWeight: FontWeight.w600,
   );
   static const body = TextStyle(
-    fontFamily: 'Roboto',
+    fontFamily: fontFamily,
     fontSize: 16,
     height: 24 / 16,
+    letterSpacing: 0,
     fontWeight: FontWeight.w400,
   );
   static const supporting = TextStyle(
-    fontFamily: 'Roboto',
+    fontFamily: fontFamily,
     fontSize: 14,
     height: 20 / 14,
+    letterSpacing: 0,
     fontWeight: FontWeight.w400,
   );
   static const label = TextStyle(
-    fontFamily: 'Roboto',
+    fontFamily: fontFamily,
     fontSize: 14,
     height: 20 / 14,
+    letterSpacing: 0,
     fontWeight: FontWeight.w500,
   );
 }

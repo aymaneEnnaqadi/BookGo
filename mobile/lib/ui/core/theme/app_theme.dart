@@ -21,6 +21,7 @@ ThemeData buildAppTheme() {
 
   return ThemeData(
     colorScheme: colorScheme,
+    fontFamily: AppTextStyles.fontFamily,
     scaffoldBackgroundColor: AppColors.bgApp,
     textTheme:
         const TextTheme(
