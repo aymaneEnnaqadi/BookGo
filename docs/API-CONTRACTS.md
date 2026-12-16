@@ -306,6 +306,10 @@ Les appels répétés avec la même opération doivent être sans effet supplém
 
 | Code | HTTP | Condition |
 |---|---|---|
+| VALIDATION_ERROR | 400 | Champs invalides, détaillés dans fieldErrors |
+| INVALID_REQUEST | 4xx | Requête illisible ou non prise en charge |
+| NOT_FOUND | 404 | Ressource inexistante ou masquée |
+| INTERNAL_ERROR | 500 | Erreur interne, retrouvée dans les journaux grâce à traceId |
 | EMAIL_ALREADY_EXISTS | 409 | Adresse email déjà utilisée |
 | INVALID_CREDENTIALS | 401 | Identifiants incorrects |
 | ACCOUNT_INACTIVE | 403 | Compte suspendu |

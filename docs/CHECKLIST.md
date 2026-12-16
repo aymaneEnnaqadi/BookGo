@@ -7,7 +7,7 @@ Chaque jalon livre une fonctionnalité complète, du backend à l'écran. On ter
 ## Avancement
 
 - [ ] Jalon 0 — Préparation
-- [ ] Jalon 1 — Socle backend
+- [x] Jalon 1 — Socle backend
 - [ ] Jalon 2 — Comptes et connexion
 - [ ] Jalon 3 — Livres
 - [ ] Jalon 4 — Emprunts
@@ -75,16 +75,16 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 ## Jalon 1 — Socle backend
 
 - [x] `config-server` : lit `backend/config-repo/` et distribue la configuration (8888)
-- [ ] `backend/config-repo/` : un fichier commun et un fichier par service, sans aucun secret
+- [x] `backend/config-repo/` : un fichier commun et un fichier par service, sans aucun secret
 - [x] `discovery-server` : registre Eureka (8761)
-- [ ] `api-gateway` : routes publiques déclarées une par une, CORS, `/internal/**` inaccessible (8080)
-- [ ] `user-service`, `book-service` et `delivery-service` : squelettes en couches, configurés par le Config Server et enregistrés dans Eureka
-- [ ] PostgreSQL : trois bases, avec un utilisateur limité par base
-- [ ] `docker-compose.yml` avec tags d'images explicites, volumes et ordre de démarrage (Config Server, Eureka, puis le reste), et `.env.example`
-- [ ] Format d'erreur commun et documentation OpenAPI dans chaque service
-- [ ] Tests d'intégration sur un vrai PostgreSQL, car les index uniques partiels en dépendent
-- [ ] Les tests de chaque service passent sans Config Server démarré
-- [ ] **Vérification :** `docker compose up --build` démarre tout, chaque service reçoit sa configuration du Config Server, les trois services apparaissent dans Eureka et une route `/internal` appelée par la Gateway est refusée
+- [x] `api-gateway` : routes publiques déclarées une par une, CORS, `/internal/**` inaccessible (8080)
+- [x] `user-service`, `book-service` et `delivery-service` : squelettes en couches, configurés par le Config Server et enregistrés dans Eureka
+- [x] PostgreSQL : trois bases, avec un utilisateur limité par base
+- [x] `docker-compose.yml` avec tags d'images explicites, volumes et ordre de démarrage (Config Server, Eureka, puis le reste), et `.env.example`
+- [x] Format d'erreur commun et documentation OpenAPI dans chaque service
+- [x] Tests d'intégration sur un vrai PostgreSQL, car les index uniques partiels en dépendent
+- [x] Les tests de chaque service passent sans Config Server démarré
+- [x] **Vérification :** `docker compose up --build` démarre tout, chaque service reçoit sa configuration du Config Server, les trois services apparaissent dans Eureka et une route `/internal` appelée par la Gateway est refusée
 
 ## Jalon 2 — Comptes et connexion
 

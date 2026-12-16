@@ -50,6 +50,7 @@ Les dépendances JavaScript sont verrouillées dans package-lock.json.
 | Technologie | Version de référence | Utilisation |
 |---|---|---|
 | PostgreSQL | 18.7 | Trois bases indépendantes |
+| Eclipse Temurin (image Docker) | 21.0.13.1_2, Alpine 3.24 | Construction et exécution des services |
 | Docker Engine | 23.0.5 minimum | Conteneurisation |
 | Docker Compose | 2.17.3 minimum | Orchestration locale |
 

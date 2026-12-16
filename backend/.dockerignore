@@ -1,0 +1,7 @@
+# Only the code and build files of the services go into the images.
+**/target
+**/.idea
+**/*.iml
+**/*.log
+config-repo
+postgres

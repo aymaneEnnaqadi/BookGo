@@ -1,0 +1,170 @@
+# The whole backend. First copy .env.example to .env and fill it in, then: docker compose up --build
+# To run the services from an IDE instead, start only the database: docker compose up -d postgres
+name: bookgo
+
+x-service: &service
+  restart: on-failure
+  mem_limit: 512m
+
+x-healthcheck: &healthcheck
+  interval: 5s
+  timeout: 5s
+  retries: 12
+  # Failures do not count while the service is starting.
+  start_period: 120s
+
+x-service-env: &service-env
+  CONFIG_SERVER_URL: http://config-server:8888
+  EUREKA_URL: http://discovery-server:8761/eureka/
+
+x-after-config-and-registry: &after-config-and-registry
+  config-server:
+    condition: service_healthy
+  discovery-server:
+    condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set it in .env}
+      USERS_DB_USER: ${USERS_DB_USER:?Set it in .env}
+      USERS_DB_PASSWORD: ${USERS_DB_PASSWORD:?Set it in .env}
+      BOOKS_DB_USER: ${BOOKS_DB_USER:?Set it in .env}
+      BOOKS_DB_PASSWORD: ${BOOKS_DB_PASSWORD:?Set it in .env}
+      DELIVERIES_DB_USER: ${DELIVERIES_DB_USER:?Set it in .env}
+      DELIVERIES_DB_PASSWORD: ${DELIVERIES_DB_PASSWORD:?Set it in .env}
+    ports:
+      # 127.0.0.1: reachable from this computer only.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./backend/postgres/init-databases.sh:/docker-entrypoint-initdb.d/init-databases.sh:ro
+    healthcheck:
+      # Through TCP: the temporary server used during the first start only listens on a socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  config-server:
+    <<: *service
+    build:
+      context: backend
+      args:
+        SERVICE: config-server
+    image: bookgo/config-server:0.0.1
+    environment:
+      CONFIG_REPO_PATH: /config-repo
+    volumes:
+      - ./backend/config-repo:/config-repo:ro
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8888/actuator/health"]
+
+  discovery-server:
+    <<: *service
+    build:
+      context: backend
+      args:
+        SERVICE: discovery-server
+    image: bookgo/discovery-server:0.0.1
+    environment:
+      <<: *service-env
+    ports:
+      - "127.0.0.1:8761:8761"
+    depends_on:
+      config-server:
+        condition: service_healthy
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8761/actuator/health"]
+
+  user-service:
+    <<: *service
+    build:
+      context: backend
+      args:
+        SERVICE: user-service
+    image: bookgo/user-service:0.0.1
+    environment:
+      <<: *service-env
+      DB_HOST: postgres
+      USERS_DB_USER: ${USERS_DB_USER}
+      USERS_DB_PASSWORD: ${USERS_DB_PASSWORD}
+    ports:
+      # For Swagger UI; the applications go through the gateway.
+      - "127.0.0.1:8081:8081"
+    depends_on:
+      <<: *after-config-and-registry
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8081/actuator/health"]
+
+  book-service:
+    <<: *service
+    build:
+      context: backend
+      args:
+        SERVICE: book-service
+    image: bookgo/book-service:0.0.1
+    environment:
+      <<: *service-env
+      DB_HOST: postgres
+      BOOKS_DB_USER: ${BOOKS_DB_USER}
+      BOOKS_DB_PASSWORD: ${BOOKS_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:8082:8082"
+    depends_on:
+      <<: *after-config-and-registry
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8082/actuator/health"]
+
+  delivery-service:
+    <<: *service
+    build:
+      context: backend
+      args:
+        SERVICE: delivery-service
+    image: bookgo/delivery-service:0.0.1
+    environment:
+      <<: *service-env
+      DB_HOST: postgres
+      DELIVERIES_DB_USER: ${DELIVERIES_DB_USER}
+      DELIVERIES_DB_PASSWORD: ${DELIVERIES_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:8083:8083"
+    depends_on:
+      <<: *after-config-and-registry
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8083/actuator/health"]
+
+  api-gateway:
+    <<: *service
+    build:
+      context: backend
+      args:
+        SERVICE: api-gateway
+    image: bookgo/api-gateway:0.0.1
+    environment:
+      <<: *service-env
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5050}
+    ports:
+      # Open to the local network, for a physical phone.
+      - "8080:8080"
+    depends_on:
+      <<: *after-config-and-registry
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/actuator/health"]
+
+volumes:
+  postgres-data:

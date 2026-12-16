@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 BookGo is a book-lending app for Morocco (a PFA, final-year student project): members lend physical books for free, and drivers deliver and return them for a fee proposed by the borrower.
 
-**The repo contains specifications, the base of the mobile app, the config server and the discovery server.** `mobile/` has the theme, API client, token storage and router; its login screen is a placeholder and no feature is built yet. `backend/config-server/` works and serves `backend/config-repo/`, whose service files hold only ports and database settings so far. `backend/discovery-server/` works and takes its settings from the config server. `admin/` and the other `backend/*` service directories are empty, and `README.md` and `docker-compose.yml` are empty files. Only `mobile/`, `backend/config-server/` and `backend/discovery-server/` can be built and tested. When you scaffold a component, replace the matching line under "Commands" with what actually works.
+**The repo contains specifications, the base of the mobile app and the base of the whole backend.** `mobile/` has the theme, API client, token storage and router; its login screen is a placeholder and no feature is built yet. In `backend/`, the config server, the discovery server and the gateway work. `user-service`, `book-service` and `delivery-service` start, connect to their database, register in Eureka, and have the common error format and OpenAPI docs, but no business route, entity, migration or JWT check yet. `admin/` and `README.md` are empty. When you scaffold a component, replace the matching line under "Commands" with what actually works.
 
 The docs are in French. User-facing text and API error `message` values are French; identifiers, enum values and JSON fields are English.
 
@@ -42,17 +42,19 @@ Both end with a "Points à valider" section: token lifetime, verification code f
 
 ## Commands
 
-The mobile commands work today, and the backend ones work in `backend/config-server/` and `backend/discovery-server/`. The others follow from the chosen stack and apply once each component is scaffolded:
+These commands work today:
 
 - Backend service (Maven Wrapper, from the service's directory). The build refuses any Java other than 21; on macOS run `export JAVA_HOME=$(/usr/libexec/java_home -v 21)` first: `./mvnw spring-boot:run`, `./mvnw verify`; single test: `./mvnw test -Dtest=ClassName#methodName`
 - Mobile, from `mobile/`: `flutter run`, `flutter analyze`, `flutter test`; single test: `flutter test path/to/file_test.dart --plain-name "test name"`. The API defaults to port 8080 on the host machine; for a physical device add `--dart-define=API_BASE_URL=http://<computer-ip>:8080/api/v1` to `flutter run`
-- Full backend stack: `docker compose up --build`
+- Full backend stack, from the repo root: copy `.env.example` to `.env` and fill it in, then `docker compose up --build`. All services share `backend/Dockerfile`, which skips the tests because they need Docker. Stop the same services in the IDE first, since they use the same ports
+- Backend from an IDE: `docker compose up -d postgres`, then start config-server, discovery-server and the services you need. A business service needs its own `<NAME>_DB_USER` and `<NAME>_DB_PASSWORD` variables, with the values of `.env`
+- The service tests start a real PostgreSQL with Testcontainers, so Docker must be running
 
 The admin scripts depend on the React tooling, which has not been chosen.
 
 ## Architecture
 
-Flutter (members and drivers) and React (admins) call only the API Gateway, at `/api/v1`. The gateway routes to three Spring Boot services through Eureka. Public routes are declared explicitly, so `/internal/**` endpoints are never reachable through it.
+Flutter (members and drivers) and React (admins) call only the API Gateway, at `/api/v1`. The gateway routes to three Spring Boot services through Eureka. Public routes are declared one by one in `backend/config-repo/api-gateway.yml`, so `/internal/**` endpoints are never reachable through it. Never use `**` in a route: `/api/v1/books/../../internal/...` would match it. The gateway tests read `docs/API-CONTRACTS.md` and fail if a public route is missing. Services receive the full path, with `/api/v1`.
 
 | Component | Port | Database | Source of truth for |
 |---|---|---|---|

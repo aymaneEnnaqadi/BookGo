@@ -6,6 +6,18 @@ eureka:
   instance:
     prefer-ip-address: true
 
+# Used only by the services that have a database.
+spring:
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway owns the schema; Hibernate only checks it.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
 management:
   endpoints:
     web:

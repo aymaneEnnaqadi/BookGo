@@ -1,2 +1,77 @@
 server:
   port: 8080
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            connect-timeout: 3000
+            response-timeout: 30s
+          globalcors:
+            cors-configurations:
+              "[/**]":
+                # Web pages allowed to call the API, separated by commas. Mobile apps are not concerned.
+                allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5050}
+                allowed-methods: [GET, POST, PUT, PATCH, DELETE]
+                allowed-headers: [Authorization, Content-Type, Idempotency-Key]
+                max-age: 3600
+          # One line per public path of docs/API-CONTRACTS.md. Anything else is refused, including /internal/**.
+          # Never use ** here: /api/v1/books/../../internal/... would match it.
+          routes:
+            - id: user-service
+              uri: lb://user-service
+              predicates:
+                - name: Path
+                  args:
+                    patterns:
+                      - /api/v1/auth/register
+                      - /api/v1/auth/login
+                      - /api/v1/users/me
+                      - /api/v1/drivers/apply
+                      - /api/v1/drivers/me
+                      - /api/v1/drivers/availability
+                      - /api/v1/admin/users
+                      - /api/v1/admin/users/{id}/status
+                      - /api/v1/admin/drivers
+                      - /api/v1/admin/drivers/{id}/status
+            - id: book-service
+              uri: lb://book-service
+              predicates:
+                - name: Path
+                  args:
+                    patterns:
+                      - /api/v1/books
+                      - /api/v1/books/{id}
+                      - /api/v1/books/{id}/cover
+                      - /api/v1/borrowings
+                      - /api/v1/borrowings/{id}
+                      - /api/v1/borrowings/{id}/accept
+                      - /api/v1/borrowings/{id}/reject
+                      - /api/v1/borrowings/{id}/cancel
+                      - /api/v1/admin/borrowings
+            - id: delivery-service
+              uri: lb://delivery-service
+              predicates:
+                - name: Path
+                  args:
+                    patterns:
+                      - /api/v1/pricing
+                      - /api/v1/admin/pricing
+                      - /api/v1/deliveries
+                      - /api/v1/deliveries/available
+                      - /api/v1/deliveries/{id}
+                      - /api/v1/deliveries/{id}/accept
+                      - /api/v1/deliveries/{id}/refuse
+                      - /api/v1/deliveries/{id}/code
+                      - /api/v1/deliveries/{id}/verify-pickup
+                      - /api/v1/deliveries/{id}/start
+                      - /api/v1/deliveries/{id}/verify-delivery
+                      - /api/v1/deliveries/{id}/payment
+                      - /api/v1/deliveries/{id}/cancel
+                      - /api/v1/deliveries/{id}/failure
+                      - /api/v1/admin/deliveries
+                      - /api/v1/incidents
+                      - /api/v1/admin/incidents
+                      - /api/v1/admin/incidents/{id}/resolve
