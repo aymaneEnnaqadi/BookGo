@@ -247,9 +247,11 @@ Pour chaque écran, « action » désigne l'unique bouton jaune.
 |---|---|---|
 | PENDING | Action « Accepter », puis saisie de l'adresse de collecte dans un panneau ; « Refuser » en secondaire | Attente ; « Annuler la demande » |
 | ACCEPTED | Attente de la livraison ; « Annuler l'emprunt » tant qu'elle n'existe pas, puis « Suivre la livraison » pour lire le code de collecte | Action « Organiser la livraison », ou « Suivre la livraison » si elle existe ; « Annuler l'emprunt » tant qu'elle n'existe pas |
-| BORROWED | Livre chez l'emprunteur | Action « Organiser le retour » |
+| BORROWED | Livre chez l'emprunteur | Action « Organiser le retour » ; « Voir la livraison » en secondaire |
 | RETURNING | Action « Suivre le retour » | Action « Suivre le retour » |
-| COMPLETED | Dates de l'emprunt | Dates de l'emprunt |
+| COMPLETED | Dates de l'emprunt ; « Voir le retour » en secondaire | Dates de l'emprunt ; « Voir le retour » en secondaire |
+
+- De BORROWED à COMPLETED, une ligne « Signaler un problème » (icône drapeau) ouvre M10 pour l'emprunt.
 
 - PENDING alors que le livre est réservé ou emprunté : le propriétaire ne peut pas accepter. Expliquer pourquoi et garder « Refuser ».
 - Dans le panneau d'acceptation, dire qui verra l'adresse : le livreur affecté et l'emprunteur, une fois la livraison organisée.
@@ -260,20 +262,25 @@ Pour chaque écran, « action » désigne l'unique bouton jaune.
 - Prix minimum relevé entre-temps : garder le total s'il suffit encore, sinon le remplacer par le nouveau minimum, et demander une nouvelle confirmation.
 - Les boutons − et + changent le supplément de 1 MAD. Il ne descend pas sous zéro. Rappeler que le prix ne changera plus après confirmation et que le paiement se fait en espèces au livreur (simulé).
 - Réponse perdue : « Réessayer » renvoie la même demande et ne crée pas de seconde mission.
+- Retour (« Organiser le retour ») : l'adresse saisie est celle de la collecte, en premier sur le trajet, et le texte dit que l'emprunteur paie le livreur quand il prend le livre.
 
 **M08 — Suivi de livraison.** Statut, code si disponible, progression avec les heures, adresses et prix.
 - Le code est l'élément le plus visible : `headline`, chiffres groupés par trois, bloc `Surface`. La personne qui remet le livre voit le code de collecte ; celle qui le reçoit voit le code de livraison. Aucune ne voit l'autre code.
 - Sous le code : « Donnez ce code au livreur uniquement au moment de la remise du livre. »
 - Échec : afficher le motif du livreur à la place du code. Code bloqué après cinq essais : l'expliquer à la place du code.
 - Demande coupée avant la création de la mission : « Livraison à confirmer », avec « Organiser la livraison » pour l'emprunteur.
-- Avant l'affectation : pas de code ; l'emprunteur peut annuler la mission. Après l'affectation : « Signaler un problème ».
+- Avant l'affectation : pas de code ; l'emprunteur peut annuler la mission avec « Annuler la livraison » ou « Annuler le retour » (bouton texte rouge), après confirmation. Un livreur qui a accepté entre-temps est affiché avec le refus du serveur.
+- Dès l'affectation, et jusqu'à la fin ou l'échec : « Signaler un problème » en bouton secondaire, qui ouvre M10 pour la mission.
+- Retour : l'emprunteur voit son code de collecte et une carte « Préparez 15,00 MAD », car il paie à la collecte. Le propriétaire lit à la fin « Votre livre est de retour ».
 
 **M09 — Candidature livreur.** Type de véhicule et rappel des informations du profil.
 - Action : « Envoyer ma candidature ».
 - Ensuite, l'écran montre le statut. En cas de refus, afficher le motif. Après approbation, demander de se reconnecter pour activer l'espace livreur.
 
-**M10 — Signalement.** Emprunt ou mission déjà renseigné, motif, description.
-- Action : « Envoyer le signalement ».
+**M10 — Signalement.** Emprunt ou mission déjà renseigné sous le titre, motif choisi dans un panneau (livre abîmé, livre perdu, personne absente, retard, problème de paiement, autre), description de 1 000 caractères au plus.
+- Action : « Envoyer le signalement ». Ensuite, la carte « Signalement envoyé » et un formulaire vide.
+- Dire que seule l'équipe BookGo lit le message.
+- En dessous, « Vos signalements pour cet emprunt » : statut, motif, date, description et réponse de BookGo, du plus récent au plus ancien.
 
 ### 8.3 Espace livreur
 
@@ -291,15 +298,15 @@ Ces écrans sont utilisés debout, parfois en plein soleil et d'une seule main. 
 
 | Statut | Contenu | Action |
 |---|---|---|
-| ASSIGNED | Adresse de collecte, saisie du code de collecte | « Valider la collecte » |
+| ASSIGNED | Adresse de collecte, saisie du code de collecte ; pour un retour, rappel de prendre aussi le prix en espèces | « Valider la collecte » |
 | PICKED_UP | Adresse de destination | « Démarrer le transport » |
 | IN_TRANSIT | Adresse de destination, saisie du code de livraison | « Valider la remise » |
-| DELIVERED | Montant à encaisser, non modifiable | « Enregistrer le paiement » |
+| DELIVERED | Montant à encaisser, non modifiable ; pour un retour, montant déjà reçu à la collecte | « Enregistrer le paiement » |
 | COMPLETED, FAILED | Récapitulatif, avec le motif après un échec | « Voir les missions » |
 
 - Code incorrect : garder la saisie, afficher l'erreur sous le champ et ne pas changer d'étape. L'API donne le nombre d'essais restants dans son message. Tentatives épuisées : remplacer la saisie par l'explication et proposer « Déclarer un échec », car un code bloqué le reste.
 - Ne jamais afficher le code attendu au livreur.
-- « Signaler un problème » reste accessible (jalon 8). « Déclarer un échec » demande un motif et une confirmation, de ASSIGNED à IN_TRANSIT. Dire que les deux membres liront ce motif.
+- Une ligne « Signaler un problème » (drapeau) ouvre M10 pour la mission, à chaque étape et dans le récapitulatif. « Déclarer un échec » demande un motif et une confirmation, de ASSIGNED à IN_TRANSIT. Dire que les deux membres liront ce motif.
 
 **L04 — Historique.** Missions terminées ou échouées : villes si elles sont connues, type, prix, statut. Toucher une mission ouvre son récapitulatif (L03). Pas de total des gains.
 

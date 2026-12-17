@@ -86,6 +86,9 @@ class DeliveryApi {
 
   Future<DeliveryModel> pay(String id) => _change('POST', '$id/payment');
 
+  /// Only the borrower, before a driver accepts.
+  Future<DeliveryModel> cancel(String id) => _change('PATCH', '$id/cancel');
+
   Future<DeliveryModel> fail(String id, String reason) =>
       _change('POST', '$id/failure', {'reason': reason});
 

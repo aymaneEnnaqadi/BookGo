@@ -125,6 +125,9 @@ class Delivery extends Mission {
 
   String get payerName => payerId == senderId ? senderName : recipientName;
 
+  /// The borrower gives the book back, and pays at the pickup.
+  bool get isReturn => type == DeliveryType.returning;
+
   bool hasParticipant(String? userId) =>
       userId == senderId || userId == recipientId;
 

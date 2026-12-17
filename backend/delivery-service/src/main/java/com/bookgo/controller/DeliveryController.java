@@ -97,6 +97,11 @@ public class DeliveryController {
 		this.deliveryService.refuse(userId(token), id);
 	}
 
+	@PatchMapping("/{id}/cancel")
+	DeliveryDto cancel(@AuthenticationPrincipal Jwt token, @PathVariable UUID id) {
+		return this.deliveryService.cancel(userId(token), id);
+	}
+
 	@GetMapping("/{id}/code")
 	CodeDto getCode(@AuthenticationPrincipal Jwt token, @PathVariable UUID id,
 			@RequestParam CodeOperation operation) {

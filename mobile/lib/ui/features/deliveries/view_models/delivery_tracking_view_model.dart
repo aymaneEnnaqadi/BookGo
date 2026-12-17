@@ -11,9 +11,10 @@ import 'delivery_code_view_model.dart';
 /// The request was cut in the middle: the borrowing waits for a delivery that
 /// does not exist. The borrower must confirm it again.
 class UnconfirmedDelivery implements Exception {
-  const UnconfirmedDelivery({required this.isBorrower});
+  const UnconfirmedDelivery({required this.isBorrower, required this.type});
 
   final bool isBorrower;
+  final DeliveryType type;
 }
 
 typedef DeliveryKey = ({String borrowingId, String id});
@@ -52,9 +53,17 @@ class DeliveryTrackingViewModel extends AsyncNotifier<Delivery> {
       final borrowing = await ref
           .read(borrowingRepositoryProvider)
           .getBorrowing(key.borrowingId);
-      if (borrowing.status == BorrowingStatus.accepted &&
-          borrowing.outboundDeliveryId == key.id) {
-        throw UnconfirmedDelivery(isBorrower: borrowing.ownerId != userId);
+      // The moment when the borrowing reserves each delivery.
+      final type = switch (borrowing.status) {
+        BorrowingStatus.accepted => DeliveryType.outbound,
+        BorrowingStatus.borrowed => DeliveryType.returning,
+        _ => null,
+      };
+      if (type != null && borrowing.deliveryIdOf(type) == key.id) {
+        throw UnconfirmedDelivery(
+          isBorrower: borrowing.ownerId != userId,
+          type: type,
+        );
       }
     }
     throw _notFound;

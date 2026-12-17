@@ -208,6 +208,31 @@ public class DeliveryServiceImpl implements IDeliveryService {
 		find(deliveryId);
 	}
 
+	@Override
+	public DeliveryDto cancel(UUID userId, UUID deliveryId) {
+		this.users.getActiveUser(userId);
+		DeliveryDto cancelled = this.transaction.execute((status) -> {
+			// A driver who accepts at the same time waits for this lock, or has already changed the status.
+			Delivery delivery = this.deliveries.findForUpdate(deliveryId)
+				.filter((found) -> found.hasParticipant(userId))
+				.orElseThrow(DeliveryServiceImpl::notFound);
+			if (!delivery.getPayerId().equals(userId)) {
+				throw new AccessDeniedException("Only the borrower cancels a delivery");
+			}
+			if (delivery.getStatus() != DeliveryStatus.CANCELLED) {
+				if (delivery.getStatus() != DeliveryStatus.PENDING) {
+					throw conflict("INVALID_DELIVERY_STATE",
+							"Un livreur a déjà accepté cette mission. Elle ne peut plus être annulée.");
+				}
+				delivery.cancel();
+				this.sync.record(delivery, SyncEvent.DELIVERY_CANCELLED);
+			}
+			return toDto(delivery);
+		});
+		this.sync.sendNow(deliveryId);
+		return cancelled;
+	}
+
 	private DriverEligibilityDto requireAvailableDriver(UUID userId) {
 		DriverEligibilityDto driver = this.users.findDriver(userId)
 			.filter(DriverEligibilityDto::approved)

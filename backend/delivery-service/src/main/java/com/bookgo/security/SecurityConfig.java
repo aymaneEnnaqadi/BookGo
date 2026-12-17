@@ -21,7 +21,8 @@ public class SecurityConfig {
 				.permitAll()
 				.requestMatchers("/actuator/health", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html")
 				.permitAll()
-				// The first internal endpoint will need its own filter chain, as in user-service.
+				// No other service calls this one. A first internal endpoint would need its own filter chain, as in
+				// user-service.
 				.requestMatchers("/internal/**")
 				.denyAll()
 				.requestMatchers("/api/v1/admin/**")
@@ -34,7 +35,7 @@ public class SecurityConfig {
 				// An administrator reads one delivery. A driver is also a member.
 				.requestMatchers(HttpMethod.GET, "/api/v1/pricing", "/api/v1/deliveries/*")
 				.hasAnyRole("MEMBER", "ADMIN")
-				.requestMatchers("/api/v1/deliveries/**")
+				.requestMatchers("/api/v1/deliveries/**", "/api/v1/incidents")
 				.hasRole("MEMBER")
 				.anyRequest()
 				.authenticated())

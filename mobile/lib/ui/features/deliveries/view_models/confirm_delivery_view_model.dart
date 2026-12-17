@@ -9,13 +9,13 @@ import '../../borrowings/view_models/borrowing_detail_view_model.dart';
 import 'delivery_request_view_model.dart';
 
 final confirmDeliveryViewModelProvider = NotifierProvider.autoDispose
-    .family<ConfirmDeliveryViewModel, FormStatus, String>(
+    .family<ConfirmDeliveryViewModel, FormStatus, DeliveryRequestKey>(
       ConfirmDeliveryViewModel.new,
     );
 
 /// M07, sending of the request.
 class ConfirmDeliveryViewModel extends FormViewModel {
-  ConfirmDeliveryViewModel(this.borrowingId);
+  ConfirmDeliveryViewModel(this.request);
 
   /// Name of the field in the API.
   static const address = 'borrowerAddress';
@@ -29,7 +29,9 @@ class ConfirmDeliveryViewModel extends FormViewModel {
     AppException.notFoundCode,
   };
 
-  final String borrowingId;
+  final DeliveryRequestKey request;
+
+  String get borrowingId => request.borrowingId;
 
   /// Null when the delivery is not organized.
   Future<Delivery?> confirm(String borrowerAddress) async {
@@ -49,7 +51,7 @@ class ConfirmDeliveryViewModel extends FormViewModel {
   }
 
   Future<Delivery> _organize(String borrowerAddress) async {
-    final provider = deliveryRequestViewModelProvider(borrowingId);
+    final provider = deliveryRequestViewModelProvider(this.request);
     final request = ref.read(provider.notifier);
     try {
       return await ref
@@ -57,6 +59,7 @@ class ConfirmDeliveryViewModel extends FormViewModel {
           .organize(
             key: request.key,
             borrowingId: borrowingId,
+            type: this.request.type,
             address: borrowerAddress,
             price: ref.read(provider).requireValue.total,
           );

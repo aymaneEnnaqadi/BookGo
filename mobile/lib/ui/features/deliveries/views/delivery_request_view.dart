@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../domain/models/app_exception.dart';
+import '../../../../domain/models/delivery.dart';
 import '../../../../domain/models/money.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_tokens.dart';
@@ -18,20 +19,33 @@ import '../../../core/widgets/skeleton_block.dart';
 import '../view_models/confirm_delivery_view_model.dart';
 import '../view_models/delivery_request_view_model.dart';
 
-const _title = Text('Organiser la livraison', style: AppTextStyles.headline);
+Widget _title(DeliveryType type) => Text(
+  type == DeliveryType.returning
+      ? 'Organiser le retour'
+      : 'Organiser la livraison',
+  style: AppTextStyles.headline,
+);
 
-/// M07 - Demande de livraison. The return uses it too, in milestone 8.
+/// M07 - Demande de livraison, to the borrower or back to the owner.
 class DeliveryRequestView extends ConsumerWidget {
-  const DeliveryRequestView({super.key, required this.borrowingId});
+  const DeliveryRequestView({
+    super.key,
+    required this.borrowingId,
+    this.type = DeliveryType.outbound,
+  });
 
   final String borrowingId;
+  final DeliveryType type;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final provider = deliveryRequestViewModelProvider(borrowingId);
+    final provider = deliveryRequestViewModelProvider((
+      borrowingId: borrowingId,
+      type: type,
+    ));
     return AsyncContent(
       value: ref.watch(provider),
-      loading: Scaffold(appBar: AppBar(), body: const _Skeleton()),
+      loading: Scaffold(appBar: AppBar(), body: _Skeleton(type)),
       error: (error) => Scaffold(
         appBar: AppBar(),
         body: Padding(
@@ -42,15 +56,18 @@ class DeliveryRequestView extends ConsumerWidget {
           ),
         ),
       ),
-      data: (request) => _Form(borrowingId: borrowingId, request: request),
+      data: (request) => _Form(
+        target: (borrowingId: borrowingId, type: type),
+        request: request,
+      ),
     );
   }
 }
 
 class _Form extends ConsumerStatefulWidget {
-  const _Form({required this.borrowingId, required this.request});
+  const _Form({required this.target, required this.request});
 
-  final String borrowingId;
+  final DeliveryRequestKey target;
   final DeliveryRequest request;
 
   @override
@@ -60,7 +77,9 @@ class _Form extends ConsumerStatefulWidget {
 class _FormState extends ConsumerState<_Form> {
   final _address = TextEditingController();
 
-  late final _provider = confirmDeliveryViewModelProvider(widget.borrowingId);
+  late final _provider = confirmDeliveryViewModelProvider(widget.target);
+
+  bool get _isReturn => widget.target.type == DeliveryType.returning;
 
   @override
   void dispose() {
@@ -70,7 +89,7 @@ class _FormState extends ConsumerState<_Form> {
 
   Future<void> _confirm() async {
     FocusScope.of(context).unfocus();
-    final id = widget.borrowingId;
+    final id = widget.target.borrowingId;
     final delivery = await ref.read(_provider.notifier).confirm(_address.text);
     if (!mounted) return;
     if (delivery != null) {
@@ -79,7 +98,9 @@ class _FormState extends ConsumerState<_Form> {
       await showNotice(
         context,
         title: 'Cet emprunt a changé',
-        message: "Une livraison est déjà organisée, ou l'emprunt a été annulé.",
+        message: _isReturn
+            ? "Un retour est déjà organisé, ou l'emprunt a changé."
+            : "Une livraison est déjà organisée, ou l'emprunt a été annulé.",
         action: "Voir l'emprunt",
       );
       if (mounted) context.go(AppRoutes.borrowing(id));
@@ -114,7 +135,11 @@ class _FormState extends ConsumerState<_Form> {
         ),
       ],
       children: [
-        Semantics(container: true, header: true, child: _title),
+        Semantics(
+          container: true,
+          header: true,
+          child: _title(widget.target.type),
+        ),
         const SizedBox(height: AppSpacing.tight),
         AutoDirectionText(
           request.borrowing.bookTitle,
@@ -123,14 +148,15 @@ class _FormState extends ConsumerState<_Form> {
           ),
         ),
         const SizedBox(height: AppSpacing.section),
-        RouteStops(
-          from: RouteStop(
+        _Way(
+          isReturn: _isReturn,
+          owner: RouteStop(
             label: 'Chez $owner',
             address:
                 "Adresse déjà confirmée. Elle s'affichera après votre "
                 'confirmation.',
           ),
-          to: AppTextField(
+          borrower: AppTextField(
             label: 'Votre adresse',
             controller: _address,
             hint: 'Numéro, rue, quartier, ville',
@@ -150,9 +176,10 @@ class _FormState extends ConsumerState<_Form> {
         const SizedBox(height: AppSpacing.section),
         _Price(
           request: request,
+          isReturn: _isReturn,
           isLocked: status.isSending,
           viewModel: ref.read(
-            deliveryRequestViewModelProvider(widget.borrowingId).notifier,
+            deliveryRequestViewModelProvider(widget.target).notifier,
           ),
         ),
       ],
@@ -160,14 +187,34 @@ class _FormState extends ConsumerState<_Form> {
   }
 }
 
+/// The book goes from the owner to the borrower, or back.
+class _Way extends StatelessWidget {
+  const _Way({
+    required this.isReturn,
+    required this.owner,
+    required this.borrower,
+  });
+
+  final bool isReturn;
+  final Widget owner;
+  final Widget borrower;
+
+  @override
+  Widget build(BuildContext context) => isReturn
+      ? RouteStops(from: borrower, to: owner)
+      : RouteStops(from: owner, to: borrower);
+}
+
 class _Price extends StatelessWidget {
   const _Price({
     required this.request,
+    required this.isReturn,
     required this.isLocked,
     required this.viewModel,
   });
 
   final DeliveryRequest request;
+  final bool isReturn;
 
   /// While the request is sent.
   final bool isLocked;
@@ -209,7 +256,8 @@ class _Price extends StatelessWidget {
         ),
         Text(
           'Le supplément est facultatif et revient au livreur. Vous payez le '
-          'total en espèces à la remise.',
+          'total en espèces '
+          '${isReturn ? 'au livreur quand il prend le livre' : 'à la remise'}.',
           style: AppTextStyles.supporting.copyWith(
             color: AppColors.textSecondary,
           ),
@@ -301,12 +349,16 @@ class _Stepper extends StatelessWidget {
 }
 
 class _Skeleton extends StatelessWidget {
-  const _Skeleton();
+  const _Skeleton(this.type);
+
+  final DeliveryType type;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Chargement de la demande de livraison',
+      label: type == DeliveryType.returning
+          ? 'Chargement de la demande de retour'
+          : 'Chargement de la demande de livraison',
       child: ListView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.inset,
@@ -314,22 +366,22 @@ class _Skeleton extends StatelessWidget {
           AppSpacing.inset,
           AppSpacing.inset,
         ),
-        children: const [
-          _title,
-          SizedBox(height: AppSpacing.tight),
-          SkeletonBlock(width: 0.5, height: 20),
-          SizedBox(height: AppSpacing.section),
-          SkeletonBlock(width: 0.8, height: 44),
-          SizedBox(height: AppSpacing.section),
-          SkeletonBlock(height: 72),
-          SizedBox(height: AppSpacing.section),
-          SkeletonBlock(width: 0.6, height: 28),
-          SizedBox(height: AppSpacing.list),
-          SkeletonBlock(height: 24),
-          SizedBox(height: AppSpacing.list),
-          SkeletonBlock(height: 48),
-          SizedBox(height: AppSpacing.list),
-          SkeletonBlock(height: 36),
+        children: [
+          _title(type),
+          const SizedBox(height: AppSpacing.tight),
+          const SkeletonBlock(width: 0.5, height: 20),
+          const SizedBox(height: AppSpacing.section),
+          const SkeletonBlock(width: 0.8, height: 44),
+          const SizedBox(height: AppSpacing.section),
+          const SkeletonBlock(height: 72),
+          const SizedBox(height: AppSpacing.section),
+          const SkeletonBlock(width: 0.6, height: 28),
+          const SizedBox(height: AppSpacing.list),
+          const SkeletonBlock(height: 24),
+          const SizedBox(height: AppSpacing.list),
+          const SkeletonBlock(height: 48),
+          const SizedBox(height: AppSpacing.list),
+          const SkeletonBlock(height: 36),
         ],
       ),
     );

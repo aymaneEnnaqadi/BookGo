@@ -26,7 +26,8 @@ class MissionProgress extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final Delivery(:id, :bookTitle, :recipientName, :payerName) = delivery;
+    final Delivery(:id, :bookTitle, :recipientName, :payerName, :isReturn) =
+        delivery;
     final viewModel = ref.read(missionStepViewModelProvider(id).notifier);
     return switch (delivery.status) {
       DeliveryStatus.assigned => _Handover(
@@ -41,27 +42,33 @@ class MissionProgress extends ConsumerWidget {
         message: 'Touchez le bouton au moment de partir.',
         action: 'Démarrer le transport',
         onAction: viewModel.start,
-        children: [_Place.destination(delivery), _FailureRow(id)],
+        children: [_Place.destination(delivery), _Rows(id)],
       ),
       DeliveryStatus.inTransit => _Handover(
         delivery,
         key: const ValueKey(CodeOperation.delivery),
         operation: CodeOperation.delivery,
       ),
+      // On a return, the borrower paid at the pickup.
       DeliveryStatus.delivered => _Step(
         id: id,
         number: 4,
-        title: 'Encaissez ${delivery.price.label}',
-        message: 'En espèces, auprès de $payerName.',
+        title: isReturn
+            ? 'Enregistrez ${delivery.price.label}'
+            : 'Encaissez ${delivery.price.label}',
+        message: isReturn
+            ? 'Reçus de $payerName à la collecte.'
+            : 'En espèces, auprès de $payerName.',
         action: 'Enregistrer le paiement',
         onAction: viewModel.pay,
         children: [
           InfoCard(
             title: 'Livre remis',
             message:
-                '$bookTitle est chez $recipientName. Il reste le paiement à '
-                'enregistrer.',
+                '$bookTitle est ${isReturn ? 'de retour ' : ''}chez '
+                '$recipientName. Il reste le paiement à enregistrer.',
           ),
+          const _ReportRow(),
         ],
       ),
       // The two others never have a driver.
@@ -184,6 +191,11 @@ class _HandoverState extends ConsumerState<_Handover> {
       id: delivery.id,
       number: isPickup ? 1 : 3,
       title: isPickup ? 'Récupérez le livre' : 'Remettez le livre',
+      // On a return, the borrower pays when the book leaves.
+      message: isPickup && delivery.isReturn
+          ? 'Prenez aussi ${delivery.price.label} en espèces\u00a0: '
+                '${delivery.payerName} paie ce retour.'
+          : null,
       action: isPickup ? 'Valider la collecte' : 'Valider la remise',
       onAction: _verify,
       children: [
@@ -217,7 +229,7 @@ class _HandoverState extends ConsumerState<_Handover> {
             readOnly: status.isSending,
             style: AppTextStyles.headline.copyWith(letterSpacing: 2.24),
           ),
-          _FailureRow(delivery.id),
+          _Rows(delivery.id),
         ],
       ],
     );
@@ -243,6 +255,36 @@ class _Place extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       InfoCard(title: address, message: 'Chez $name\nLivre : $bookTitle');
+}
+
+/// What the driver can do besides the step.
+class _Rows extends StatelessWidget {
+  const _Rows(this.id);
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [const _ReportRow(), _FailureRow(id)],
+  );
+}
+
+/// Opens M10 for this mission.
+class _ReportRow extends StatelessWidget {
+  const _ReportRow();
+
+  @override
+  Widget build(BuildContext context) {
+    return ActionRow(
+      icon: Icons.flag_outlined,
+      label: 'Signaler un problème',
+      trailing: Icons.chevron_right_rounded,
+      onTap: () => context.go(
+        AppRoutes.report(GoRouterState.of(context).matchedLocation),
+      ),
+    );
+  }
 }
 
 class _FailureRow extends ConsumerWidget {
@@ -327,6 +369,7 @@ class _Summary extends StatelessWidget {
               ),
           ],
         ),
+        const _ReportRow(),
       ],
     );
   }

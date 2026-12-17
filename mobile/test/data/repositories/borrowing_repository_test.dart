@@ -7,6 +7,7 @@ import 'package:bookgo/data/services/token_storage.dart';
 import 'package:bookgo/domain/models/app_exception.dart';
 import 'package:bookgo/domain/models/book.dart';
 import 'package:bookgo/domain/models/borrowing.dart';
+import 'package:bookgo/domain/models/delivery.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -82,6 +83,22 @@ void main() {
 
     server.answer = {..._borrowing, 'outboundDeliveryId': 'x'};
     expect((await borrowings().getBorrowing('abc')).canBeReleased, isFalse);
+  });
+
+  test('reads the return of a borrowed book', () async {
+    server.answer = {..._borrowing, 'status': 'BORROWED'};
+    expect((await borrowings().getBorrowing('abc')).canBeReturned, isTrue);
+
+    server.answer = {
+      ..._borrowing,
+      'status': 'BORROWED',
+      'outboundDeliveryId': 'x',
+      'returnDeliveryId': 'y',
+    };
+    final borrowing = await borrowings().getBorrowing('abc');
+    expect(borrowing.canBeReturned, isFalse);
+    expect(borrowing.deliveryIdOf(DeliveryType.outbound), 'x');
+    expect(borrowing.deliveryIdOf(DeliveryType.returning), 'y');
   });
 
   test('lists with a repeated status', () async {

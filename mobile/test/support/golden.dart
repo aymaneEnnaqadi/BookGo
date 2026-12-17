@@ -9,6 +9,7 @@ import 'fake_books.dart';
 import 'fake_borrowings.dart';
 import 'fake_deliveries.dart';
 import 'fake_drivers.dart';
+import 'fake_incidents.dart';
 import 'fakes.dart';
 import 'pump_app.dart';
 
@@ -42,6 +43,7 @@ void golden(
   FakeBorrowingApi Function()? borrowings,
   FakeDriverApi Function()? drivers,
   FakeDeliveryApi Function()? deliveries,
+  FakeIncidentApi Function()? incidents,
   FakePhotoPicker Function()? photos,
   GoldenSteps? steps,
   bool isAnimated = false,
@@ -55,6 +57,7 @@ void golden(
         borrowings: borrowings?.call(),
         drivers: drivers?.call(),
         deliveries: deliveries?.call(),
+        incidents: incidents?.call(),
         photos: photos?.call(),
         storage: FakeTokenStorage(
           token: isDriver

@@ -235,6 +235,8 @@ Réponse 201 :
 | CodeDto | operation, code |
 | IncidentDto | id, borrowingId, deliveryId?, category, description, status, resolution?, createdAt |
 
+category : BOOK_DAMAGED, BOOK_LOST, PERSON_ABSENT, DELAY, PAYMENT ou OTHER. resolution est la réponse d'un administrateur.
+
 DeliverySummaryDto est utilisé avant affectation : aucun code, contact ou adresse précise. Les quartiers sont facultatifs dans le résumé : ils proviennent uniquement d'une zone générale identifiable sans divulguer l'adresse précise ; sinon ils sont null. Le serveur ne renvoie qu'une ville marocaine de sa liste, reconnue à la fin de l'adresse (« Agdal, Rabat » donne « Rabat »). DeliveryDto complet est réservé aux participants autorisés et à l'administration. failureReason est le motif écrit par le livreur après un échec ; les deux membres peuvent le lire. L'administration ne reçoit pas les codes secrets.
 
 ### 4.2 Endpoints tarifaires et missions
@@ -349,6 +351,8 @@ Transitions autorisées :
 | Annuler | PENDING | CANCELLED |
 | Enregistrer échec | ASSIGNED, PICKED_UP ou IN_TRANSIT | FAILED |
 
+L'emprunteur, et lui seul, annule une mission tant qu'aucun livreur ne l'a acceptée : le propriétaire reçoit 403 ACCESS_DENIED, toute autre personne 404. Après l'acceptation, la réponse est 409 INVALID_DELIVERY_STATE ; une annulation et une acceptation simultanées ne réussissent pas toutes les deux. Annuler de nouveau renvoie la mission annulée. L'annulation vérifie l'état du compte (403 ACCOUNT_INACTIVE) et envoie DELIVERY_CANCELLED à Book Service, qui libère alors le lien de l'emprunt : une autre mission peut être demandée, ou l'emprunt annulé. Sur un retour, le livreur prend le paiement en espèces à la collecte, chez l'emprunteur, et l'enregistre après la remise.
+
 Le paiement ne reçoit pas de montant depuis le client : le serveur enregistre le prix confirmé de la mission. Un appel répété après paiement renvoie l'état existant, sans créer de paiement supplémentaire. De même, répéter start ou failure renvoie la mission inchangée ; le premier motif est conservé.
 
 Le motif d'un échec (reason) est obligatoire, 500 caractères maximum. Après un échec, Book Service ne reçoit aucun événement : le livre reste indisponible et la mission n'est pas remplacée.
@@ -362,11 +366,13 @@ La réception vérifiée déclenche la synchronisation avec Book Service, indép
 | Méthode et route | Accès | Entrée | Réponse |
 |---|---|---|---|
 | POST /incidents | PARTICIPANT | borrowingId, deliveryId?, category, description | 201 IncidentDto |
-| GET /incidents | PARTICIPANT | page, size | 200 page des incidents autorisés |
+| GET /incidents | MEMBER | borrowingId?, page, size | 200 page des incidents de l'auteur, du plus récent au plus ancien |
 | GET /admin/incidents | ADMIN | status?, page, size | 200 page de IncidentDto |
 | PATCH /admin/incidents/{id}/resolve | ADMIN | resolution | 200 IncidentDto |
 
-Le service vérifie la participation à l'emprunt ou à la mission. Un incident résolu ne valide pas une remise non effectuée. GET /incidents complète la liste initiale des endpoints afin d'afficher les signalements autorisés.
+Un signalement suit l'affectation d'un livreur. Avec deliveryId, les deux membres et le livreur affecté à cette mission peuvent l'envoyer ; sans deliveryId, il concerne l'emprunt et seuls ses deux membres peuvent l'envoyer. Delivery Service le vérifie avec ses propres missions, sans appeler Book Service : une mission d'un autre emprunt, ou un emprunt dont l'utilisateur n'est pas membre, donne 404 ; tant qu'aucun livreur n'a accepté, 409 INVALID_DELIVERY_STATE. description est obligatoire, 1000 caractères maximum. Le même signalement ouvert envoyé de nouveau (réponse perdue) renvoie le premier. Un compte suspendu peut signaler un problème, car il peut avoir le livre.
+
+Chacun lit seulement ses propres signalements ; l'administration les voit tous. Un signalement ne change ni la mission ni l'emprunt, et un incident résolu ne valide pas une remise non effectuée.
 
 ## 5. API internes
 
@@ -379,8 +385,8 @@ Les appels suivants ont lieu directement entre microservices, via Eureka et un c
 | User Service | GET /internal/drivers/by-user/{userId}/eligibility | Même réponse ; recherche par compte |
 | Book Service | POST /internal/borrowings/{id}/reserve-delivery | deliveryId, type, borrowerId ; borrowingId, status, bookTitle, ownerId, ownerName, ownerAddress, borrowerId, borrowerName |
 | Book Service | POST /internal/borrowings/{id}/sync | operationId, deliveryId, type, eventType, occurredAt ; 204 |
-| Delivery Service | GET /internal/deliveries/{id} | Référence, emprunt, type, statut et dernière preuve |
-| Delivery Service | POST /internal/deliveries/{id}/cancel | Motif ; résultat idempotent, si annulation autorisée |
+
+Delivery Service n'expose aucune API interne : l'emprunteur annule sa mission lui-même, puis l'emprunt si besoin.
 
 Pour le contrôle d'éligibilité lors de l'acceptation, le service résout le profil livreur du userId authentifié via l'endpoint by-user ; le client ne choisit jamais l'identité du livreur affecté.
 

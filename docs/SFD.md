@@ -245,13 +245,15 @@ Les participants peuvent consulter le statut actuel et l'historique de la missio
 
 Le livreur du retour peut être différent du livreur de l'aller.
 
+L'emprunteur paie aussi le retour. Il donne le prix en espèces au livreur avec le livre, à la collecte ; le livreur enregistre ce paiement après la remise au propriétaire, comme pour l'aller.
+
 Un seul retour actif est autorisé pour chaque emprunt.
 
 ## 9. Paiements simulés
 
 Le paiement est simulé en espèces.
 
-Après confirmation de la remise, le livreur enregistre le paiement dans l'application.
+Après confirmation de la remise, le livreur enregistre le paiement dans l'application. Pour l'aller, l'emprunteur paie à la remise ; pour le retour, il paie à la collecte (section 8).
 
 | Statut | Description |
 |---|---|
@@ -264,13 +266,15 @@ Aucun paiement bancaire réel n'est effectué.
 
 ## 10. Annulations et signalements
 
-L'emprunteur peut annuler une mission avant son affectation.
+L'emprunteur peut annuler une mission avant son affectation. Une fois la mission aller annulée, l'emprunt peut être annulé à son tour, par l'un ou l'autre membre, et le livre redevient disponible. Une fois le retour annulé, le livre reste chez l'emprunteur, qui peut organiser un autre retour.
 
 En cas de problème après affectation, un participant peut créer un signalement en renseignant :
 
 - La mission ou l'emprunt concerné.
-- Le motif.
-- Une description du problème.
+- Le motif : livre abîmé, livre perdu, personne absente, retard, problème de paiement ou autre.
+- Une description du problème, de 1 000 caractères au plus.
+
+Les participants sont les deux membres de l'emprunt et le livreur affecté ; le livreur signale toujours une mission précise. Le signalement n'est visible que de son auteur et des administrateurs. Sur l'écran de signalement, l'auteur retrouve ceux qu'il a déjà envoyés pour cet emprunt, avec leur statut et la réponse de l'administrateur.
 
 L'administrateur consulte le signalement et enregistre son traitement.
 

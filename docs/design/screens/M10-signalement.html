@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>M10 — Signalement</title>
+<link rel="stylesheet" href="_kit/bookgo.css">
+</head>
+<body>
+
+<!-- Ouvert depuis M06 (l’emprunt), M08 (une livraison) ou L03 (la mission du livreur). La liste montre seulement les signalements de l’utilisateur pour cet emprunt. -->
+
+<section class="screen" data-state="normal">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Signaler un problème</h1><p class="supporting">Retour de La Boîte à merveilles</p></div>
+    <div class="field"><label>Motif</label><button class="input select"><span class="grow hint">Choisissez un motif</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button></div>
+    <div class="field"><label for="m10-4330631720">Description</label><div class="input"><textarea id="m10-4330631720" rows="4" placeholder="Ce qui s’est passé, et quand"></textarea></div><p class="supporting">L’équipe BookGo lira votre message et vous répondra ici. Les autres membres ne le voient pas.</p></div>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Envoyer le signalement</button></div>
+</section>
+
+<section class="screen" data-state="motif">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Signaler un problème</h1><p class="supporting">Retour de La Boîte à merveilles</p></div>
+    <div class="field"><label>Motif</label><button class="input select"><span class="grow hint">Choisissez un motif</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button></div>
+    <div class="field"><label for="m10-4330631720">Description</label><div class="input"><textarea id="m10-4330631720" rows="4" placeholder="Ce qui s’est passé, et quand"></textarea></div><p class="supporting">L’équipe BookGo lira votre message et vous répondra ici. Les autres membres ne le voient pas.</p></div>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Envoyer le signalement</button></div>
+  <div class="scrim"><div class="sheet" role="dialog" aria-label="Motif">
+    <h2 class="title">Motif</h2>
+    <div class="options"><button class="action" aria-checked="true" style="background:var(--color-bg-selected)"><span class="grow">Livre abîmé</span><i class="icon i-check_rounded" aria-hidden="true"></i></button><button class="action"><span class="grow">Livre perdu</span></button><button class="action"><span class="grow">Personne absente</span></button><button class="action"><span class="grow">Retard</span></button><button class="action"><span class="grow">Problème de paiement</span></button><button class="action"><span class="grow">Autre</span></button></div>
+  </div></div>
+</section>
+
+<section class="screen" data-state="rempli">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Signaler un problème</h1><p class="supporting">Retour de La Boîte à merveilles</p></div>
+    <div class="field"><label>Motif</label><button class="input select"><span class="grow">Livre abîmé</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button></div>
+    <div class="field"><label for="m10-4308961872">Description</label><div class="input active"><textarea id="m10-4308961872" rows="4" placeholder="Ce qui s’est passé, et quand">La couverture est arrivée déchirée sur toute la hauteur. Elle était intacte quand j’ai prêté le livre.</textarea></div><p class="supporting">L’équipe BookGo lira votre message et vous répondra ici. Les autres membres ne le voient pas.</p></div>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Envoyer le signalement</button></div>
+</section>
+
+<section class="screen" data-state="champs-manquants">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Signaler un problème</h1><p class="supporting">Retour de La Boîte à merveilles</p></div>
+    <div class="field"><label>Motif</label><button class="input select invalid"><span class="grow hint">Choisissez un motif</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button><p class="error" role="alert"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Choisissez un motif.</span></p></div>
+    <div class="field"><label for="m10-4330631720">Description</label><div class="input invalid"><textarea id="m10-4330631720" rows="4" placeholder="Ce qui s’est passé, et quand"></textarea></div><p class="error" role="alert"><i class="icon i-error_rounded" aria-hidden="true"></i><span>La description est obligatoire.</span></p></div>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Envoyer le signalement</button></div>
+</section>
+
+<section class="screen" data-state="envoi">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Signaler un problème</h1><p class="supporting">Retour de La Boîte à merveilles</p></div>
+    <div class="field"><label>Motif</label><button class="input select"><span class="grow">Livre abîmé</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button></div>
+    <div class="field"><label for="m10-4308961872">Description</label><div class="input"><textarea id="m10-4308961872" rows="4" placeholder="Ce qui s’est passé, et quand" disabled>La couverture est arrivée déchirée sur toute la hauteur. Elle était intacte quand j’ai prêté le livre.</textarea></div><p class="supporting">L’équipe BookGo lira votre message et vous répondra ici. Les autres membres ne le voient pas.</p></div>
+  </main>
+  <div class="bottom"><button class="btn btn-primary" disabled><i class="spinner"></i>Envoi en cours</button></div>
+</section>
+
+<section class="screen" data-state="erreur-envoi">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Signaler un problème</h1><p class="supporting">Retour de La Boîte à merveilles</p></div>
+    <div class="field"><label>Motif</label><button class="input select"><span class="grow">Livre abîmé</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button></div>
+    <div class="field"><label for="m10-4308961872">Description</label><div class="input"><textarea id="m10-4308961872" rows="4" placeholder="Ce qui s’est passé, et quand">La couverture est arrivée déchirée sur toute la hauteur. Elle était intacte quand j’ai prêté le livre.</textarea></div><p class="supporting">L’équipe BookGo lira votre message et vous répondra ici. Les autres membres ne le voient pas.</p></div>
+  </main>
+  <div class="bottom"><p class="error" role="alert"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Connexion impossible. Votre texte est gardé&nbsp;: réessayez.</span></p><button class="btn btn-primary">Envoyer le signalement</button></div>
+</section>
+
+<section class="screen" data-state="envoye">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Signaler un problème</h1><p class="supporting">Retour de La Boîte à merveilles</p></div>
+    <div class="card tight"><h2 class="title">Signalement envoyé</h2><p class="body">L’équipe BookGo vous répondra ici.</p></div>
+    <div class="field"><label>Motif</label><button class="input select"><span class="grow hint">Choisissez un motif</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button></div>
+    <div class="field"><label for="m10-4330631720">Description</label><div class="input"><textarea id="m10-4330631720" rows="4" placeholder="Ce qui s’est passé, et quand"></textarea></div><p class="supporting">L’équipe BookGo lira votre message et vous répondra ici. Les autres membres ne le voient pas.</p></div>
+    <section class="section"><h2 class="title">Vos signalements pour cet emprunt</h2><ul class="stack" style="gap:var(--spacing-section)"><li class="tight"><span class="status s-pending">Signalement ouvert</span><p class="title">Livre abîmé</p><p class="supporting">20 janvier, 18:05</p><p class="body clamp-2">La couverture est arrivée déchirée sur toute la hauteur. Elle était intacte quand j’ai prêté le livre.</p></li><li class="tight"><span class="status s-success">Signalement traité</span><p class="title">Retard</p><p class="supporting">18 décembre, 09:40</p><p class="body clamp-2">Le livreur est arrivé avec trois heures de retard, sans prévenir.</p><p class="body">Réponse de BookGo&nbsp;: Nous avons rappelé au livreur de prévenir en cas de retard.</p></li></ul></section>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Envoyer le signalement</button></div>
+</section>
+
+<section class="screen" data-state="avec-signalements">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Signaler un problème</h1><p class="supporting">Emprunt de La Boîte à merveilles</p></div>
+    <div class="field"><label>Motif</label><button class="input select"><span class="grow hint">Choisissez un motif</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button></div>
+    <div class="field"><label for="m10-4330631720">Description</label><div class="input"><textarea id="m10-4330631720" rows="4" placeholder="Ce qui s’est passé, et quand"></textarea></div><p class="supporting">L’équipe BookGo lira votre message et vous répondra ici. Les autres membres ne le voient pas.</p></div>
+    <section class="section"><h2 class="title">Vos signalements pour cet emprunt</h2><ul class="stack" style="gap:var(--spacing-section)"><li class="tight"><span class="status s-pending">Signalement ouvert</span><p class="title">Livre abîmé</p><p class="supporting">20 janvier, 18:05</p><p class="body clamp-2">La couverture est arrivée déchirée sur toute la hauteur. Elle était intacte quand j’ai prêté le livre.</p></li><li class="tight"><span class="status s-success">Signalement traité</span><p class="title">Retard</p><p class="supporting">18 décembre, 09:40</p><p class="body clamp-2">Le livreur est arrivé avec trois heures de retard, sans prévenir.</p><p class="body">Réponse de BookGo&nbsp;: Nous avons rappelé au livreur de prévenir en cas de retard.</p></li></ul></section>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Envoyer le signalement</button></div>
+</section>
+
+<section class="screen" data-state="chargement">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Signaler un problème</h1><span class="skel" style="width:60%;height:20px"></span></div>
+    <div class="stack"><span class="skel" style="width:30%;height:20px"></span><span class="skel" style="height:48px"></span></div>
+    <div class="stack"><span class="skel" style="width:40%;height:20px"></span><span class="skel" style="height:120px"></span></div>
+  </main>
+</section>
+
+<section class="screen" data-state="erreur">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="center"><div class="tight"><h2 class="title">Connexion impossible</h2><p class="supporting">Vérifiez votre réseau, puis réessayez.</p></div><button class="btn btn-secondary">Réessayer</button></div>
+  </main>
+</section>
+
+
+</body>
+</html>

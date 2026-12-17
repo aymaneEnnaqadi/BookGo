@@ -2,6 +2,7 @@ package com.bookgo.repository;
 
 import java.time.Instant;
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -36,6 +37,8 @@ public interface DeliveryRepository extends JpaRepository<Delivery, UUID> {
 			where d.driverId = :driverId and d.status in :statuses
 			order by d.assignedAt desc, d.id""")
 	Page<Delivery> searchByDriver(UUID driverId, Collection<DeliveryStatus> statuses, Pageable pageable);
+
+	List<Delivery> findByBorrowingId(UUID borrowingId);
 
 	/** Returns 1 for the first driver, and 0 for all the others: the database decides. */
 	@Modifying(clearAutomatically = true)

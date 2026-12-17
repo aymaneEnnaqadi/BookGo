@@ -88,6 +88,63 @@ DeliveryModel deliveryModel({
   failureReason: failureReason,
 );
 
+/// Return to Youssef of the book that [salma] borrowed. She pays.
+DeliveryModel returnModel({
+  String id = 'return',
+  String borrowingId = '30000000-0000-4000-8000-000000000001',
+  String pickupAddress = '14, avenue Al Massira, Agdal, Rabat',
+  String proposedPrice = '15.00',
+  String status = 'PENDING',
+  String? driverName,
+  String? assignedAt,
+  String? pickedUpAt,
+  String? deliveredAt,
+  String? completedAt,
+}) => deliveryModel(
+  id: id,
+  borrowingId: borrowingId,
+  type: 'RETURN',
+  senderId: salma.id,
+  senderName: salma.fullName,
+  recipientId: youssefId,
+  recipientName: 'Youssef Amrani',
+  payerId: salma.id,
+  driverName: driverName,
+  pickupAddress: pickupAddress,
+  destinationAddress: '12, rue Ibn Batouta, Fès',
+  proposedPrice: proposedPrice,
+  status: status,
+  assignedAt: assignedAt,
+  pickedUpAt: pickedUpAt,
+  deliveredAt: deliveredAt,
+  completedAt: completedAt,
+);
+
+extension DeliveryModelCopy on DeliveryModel {
+  DeliveryModel copy({required String status}) => DeliveryModel(
+    id: id,
+    borrowingId: borrowingId,
+    type: type,
+    bookTitle: bookTitle,
+    senderId: senderId,
+    senderName: senderName,
+    recipientId: recipientId,
+    recipientName: recipientName,
+    payerId: payerId,
+    driverName: driverName,
+    pickupAddress: pickupAddress,
+    destinationAddress: destinationAddress,
+    proposedPrice: proposedPrice,
+    status: status,
+    createdAt: createdAt,
+    assignedAt: assignedAt,
+    pickedUpAt: pickedUpAt,
+    deliveredAt: deliveredAt,
+    completedAt: completedAt,
+    failureReason: failureReason,
+  );
+}
+
 /// Times of the steps that [status] has passed. A failed one was assigned, and
 /// also collected when [isCollected].
 DeliveryModel deliveryAt(
@@ -232,15 +289,43 @@ class FakeDeliveryApi implements DeliveryApi {
     if (double.parse(proposedPrice) < double.parse(minimumPrice)) {
       throw priceBelowMinimum;
     }
-    final delivery = deliveryModel(
-      id: key,
-      borrowingId: borrowingId,
-      type: type,
-      destinationAddress: borrowerAddress,
-      proposedPrice: proposedPrice,
-    );
+    final isReturn = type == 'RETURN';
+    final delivery = isReturn
+        ? returnModel(
+            id: key,
+            borrowingId: borrowingId,
+            pickupAddress: borrowerAddress,
+            proposedPrice: proposedPrice,
+          )
+        : deliveryModel(
+            id: key,
+            borrowingId: borrowingId,
+            type: type,
+            destinationAddress: borrowerAddress,
+            proposedPrice: proposedPrice,
+          );
     deliveries = [delivery, ...deliveries];
-    borrowings?.link(borrowingId, key);
+    borrowings?.link(borrowingId, key, isReturn: isReturn);
+    return delivery;
+  }
+
+  Future<void> Function() beforeCancel = () async {};
+
+  @override
+  Future<DeliveryModel> cancel(String id) async {
+    calls.add('cancel');
+    await beforeCancel();
+    final old = deliveries.firstWhere(
+      (delivery) => delivery.id == id,
+      orElse: () => throw deliveryNotFound,
+    );
+    if (old.status == 'CANCELLED') return old;
+    if (old.status != 'PENDING') throw invalidDeliveryState;
+    final delivery = old.copy(status: 'CANCELLED');
+    deliveries = [
+      for (final other in deliveries) other.id == id ? delivery : other,
+    ];
+    borrowings?.unlink(old.borrowingId, isReturn: old.type == 'RETURN');
     return delivery;
   }
 

@@ -12,6 +12,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -22,6 +23,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+import com.bookgo.dto.ReserveDeliveryRequest;
+import com.bookgo.dto.SyncRequest;
+import com.bookgo.entity.DeliveryEvent;
+import com.bookgo.entity.DeliveryType;
+import com.bookgo.service.IBorrowingDeliveryService;
 import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -71,6 +77,9 @@ class BorrowingApiTests {
 
 	@Autowired
 	private JsonMapper json;
+
+	@Autowired
+	private IBorrowingDeliveryService deliveries;
 
 	@DynamicPropertySource
 	static void userService(DynamicPropertyRegistry registry) {
@@ -263,6 +272,38 @@ class BorrowingApiTests {
 		cancel(YOUSSEF, borrowing).andExpect(status().isConflict())
 			.andExpect(jsonPath("$.code").value("INVALID_BORROWING_STATE"));
 		assertThat(bookStatus(book)).isEqualTo("RESERVED");
+	}
+
+	@Test
+	void cancellingTheDeliveryThenTheBorrowingReleasesTheBook() throws Exception {
+		String book = publish("Atomic Habits");
+		String borrowing = id(request(YOUSSEF, book));
+		accept(SALMA, borrowing).andExpect(status().isOk());
+		UUID delivery = organize(borrowing, DeliveryType.OUTBOUND);
+		cancel(YOUSSEF, borrowing).andExpect(status().isConflict());
+
+		tell(borrowing, delivery, DeliveryType.OUTBOUND, DeliveryEvent.DELIVERY_CANCELLED);
+		assertThat(bookStatus(book)).isEqualTo("RESERVED");
+		cancel(YOUSSEF, borrowing).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("CANCELLED"));
+		assertThat(bookStatus(book)).isEqualTo("AVAILABLE");
+	}
+
+	@Test
+	void returnedBookCanBeBorrowedAgain() throws Exception {
+		String book = publish("Atomic Habits");
+		String first = id(request(YOUSSEF, book));
+		String waiting = id(request(NADIA, book));
+		accept(SALMA, first).andExpect(status().isOk());
+		lendAndGiveBack(first);
+		assertThat(bookStatus(book)).isEqualTo("AVAILABLE");
+
+		// The member who waited, then the one who has just given it back.
+		accept(SALMA, waiting).andExpect(status().isOk());
+		lendAndGiveBack(waiting);
+		String again = id(request(YOUSSEF, book));
+		assertThat(again).isNotEqualTo(first);
+		accept(SALMA, again).andExpect(status().isOk()).andExpect(jsonPath("$.bookStatus").value("RESERVED"));
+		assertThat(count("COMPLETED")).isEqualTo(2);
 	}
 
 	@Test
@@ -521,6 +562,29 @@ class BorrowingApiTests {
 
 	private ResultActions cancel(UUID member, String borrowing) throws Exception {
 		return perform(patch(BORROWINGS + "/" + borrowing + "/cancel"), member);
+	}
+
+	/** From the acceptance to the end, as delivery-service tells it. */
+	private void lendAndGiveBack(String borrowing) throws Exception {
+		UUID outbound = organize(borrowing, DeliveryType.OUTBOUND);
+		tell(borrowing, outbound, DeliveryType.OUTBOUND, DeliveryEvent.OUTBOUND_RECEIVED);
+		UUID back = organize(borrowing, DeliveryType.RETURN);
+		tell(borrowing, back, DeliveryType.RETURN, DeliveryEvent.RETURN_RECEIVED);
+	}
+
+	/** What delivery-service does when the borrower confirms a delivery. */
+	private UUID organize(String borrowing, DeliveryType type) {
+		UUID delivery = UUID.randomUUID();
+		UUID borrower = this.jdbc.queryForObject("select borrower_id from borrowings where id = ?", UUID.class,
+				UUID.fromString(borrowing));
+		this.deliveries.reserve(UUID.fromString(borrowing), new ReserveDeliveryRequest(delivery, type, borrower));
+		tell(borrowing, delivery, type, DeliveryEvent.DELIVERY_CREATED);
+		return delivery;
+	}
+
+	private void tell(String borrowing, UUID delivery, DeliveryType type, DeliveryEvent event) {
+		this.deliveries.apply(UUID.fromString(borrowing),
+				new SyncRequest(UUID.randomUUID(), delivery, type, event, Instant.now()));
 	}
 
 	private ResultActions titles(UUID member, String query) throws Exception {

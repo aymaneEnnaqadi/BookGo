@@ -7,7 +7,7 @@
 </head>
 <body>
 
-<!-- L03 suit l’acceptation de L02. « Signaler un problème » rejoint « Déclarer un échec » au jalon 8. -->
+<!-- L03 suit l’acceptation de L02. Les états « retour-… » montrent une mission RETURN : l’emprunteur paie à la collecte. -->
 
 <section class="screen" data-state="normal">
   <div class="statusbar"></div>
@@ -16,7 +16,7 @@
     <div class="tight"><p class="label">Étape 1 sur 4</p><h1 class="headline">Récupérez le livre</h1></div>
     <div class="card tight"><h2 class="title">12, rue Ibn Batouta, Fès</h2><p class="body">Chez Youssef Amrani</p><p class="body">Livre&nbsp;: La Boîte à merveilles</p></div>
     <div class="field"><label for="normal-code">Code de collecte</label><div class="input "><input class="code" id="normal-code" inputmode="numeric" value=""></div><p class="supporting">Demandez-le à Youssef Amrani quand vous prenez le livre.</p></div>
-    <button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button>
+    <div><button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button><button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div>
   </main>
   <div class="bottom"><button class="btn btn-primary">Valider la collecte</button></div>
 </section>
@@ -28,7 +28,7 @@
     <div class="tight"><p class="label">Étape 1 sur 4</p><h1 class="headline">Récupérez le livre</h1></div>
     <div class="card tight"><h2 class="title">12, rue Ibn Batouta, Fès</h2><p class="body">Chez Youssef Amrani</p><p class="body">Livre&nbsp;: La Boîte à merveilles</p></div>
     <div class="field"><label for="saisi-code">Code de collecte</label><div class="input active"><input class="code" id="saisi-code" inputmode="numeric" value="417&nbsp;905"></div><p class="supporting">Demandez-le à Youssef Amrani quand vous prenez le livre.</p></div>
-    <button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button>
+    <div><button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button><button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div>
   </main>
   <div class="bottom"><button class="btn btn-primary">Valider la collecte</button></div>
 </section>
@@ -40,7 +40,7 @@
     <div class="tight"><p class="label">Étape 1 sur 4</p><h1 class="headline">Récupérez le livre</h1></div>
     <div class="card tight"><h2 class="title">12, rue Ibn Batouta, Fès</h2><p class="body">Chez Youssef Amrani</p><p class="body">Livre&nbsp;: La Boîte à merveilles</p></div>
     <div class="field"><label for="envoi-code">Code de collecte</label><div class="input "><input class="code" id="envoi-code" inputmode="numeric" value="417&nbsp;905" disabled></div><p class="supporting">Demandez-le à Youssef Amrani quand vous prenez le livre.</p></div>
-    <button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button>
+    <div><button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button><button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div>
   </main>
   <div class="bottom"><button class="btn btn-primary" disabled><i class="spinner"></i>Envoi en cours</button></div>
 </section>
@@ -52,7 +52,7 @@
     <div class="tight"><p class="label">Étape 1 sur 4</p><h1 class="headline">Récupérez le livre</h1></div>
     <div class="card tight"><h2 class="title">12, rue Ibn Batouta, Fès</h2><p class="body">Chez Youssef Amrani</p><p class="body">Livre&nbsp;: La Boîte à merveilles</p></div>
     <div class="field"><label for="incorrect-code">Code de collecte</label><div class="input invalid"><input class="code" id="incorrect-code" inputmode="numeric" value="417&nbsp;950"></div><p class="error" role="alert"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Code incorrect. Il vous reste 4&nbsp;essais.</span></p></div>
-    <button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button>
+    <div><button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button><button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div>
   </main>
   <div class="bottom"><button class="btn btn-primary">Valider la collecte</button></div>
 </section>
@@ -64,7 +64,7 @@
     <div class="tight"><p class="label">Étape 1 sur 4</p><h1 class="headline">Récupérez le livre</h1></div>
     <div class="card tight"><h2 class="title">12, rue Ibn Batouta, Fès</h2><p class="body">Chez Youssef Amrani</p><p class="body">Livre&nbsp;: La Boîte à merveilles</p></div>
     <div class="field"><label for="manquant-code">Code de collecte</label><div class="input invalid"><input class="code" id="manquant-code" inputmode="numeric" value="417"></div><p class="error" role="alert"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Le code doit avoir six chiffres.</span></p></div>
-    <button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button>
+    <div><button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button><button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div>
   </main>
   <div class="bottom"><button class="btn btn-primary">Valider la collecte</button></div>
 </section>
@@ -76,7 +76,7 @@
     <div class="tight"><p class="label">Étape 1 sur 4</p><h1 class="headline">Récupérez le livre</h1></div>
     <div class="card tight"><h2 class="title">12, rue Ibn Batouta, Fès</h2><p class="body">Chez Youssef Amrani</p><p class="body">Livre&nbsp;: La Boîte à merveilles</p></div>
     <div class="field"><label for="reseau-code">Code de collecte</label><div class="input "><input class="code" id="reseau-code" inputmode="numeric" value="417&nbsp;905"></div><p class="supporting">Demandez-le à Youssef Amrani quand vous prenez le livre.</p></div>
-    <button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button>
+    <div><button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button><button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div>
   </main>
   <div class="bottom"><p class="error" role="alert" style="margin-bottom:12px"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Connexion impossible. Gardez le code et réessayez.</span></p><button class="btn btn-primary">Valider la collecte</button></div>
 </section>
@@ -98,7 +98,7 @@
   <main class="content" style="padding-top:0">
     <div class="tight"><p class="label">Étape 2 sur 4</p><h1 class="headline">Livre récupéré</h1><p class="body">Touchez le bouton au moment de partir.</p></div>
     <div class="card tight"><h2 class="title">14, avenue Al Massira, Agdal, Rabat</h2><p class="body">Chez Karim Alaoui</p><p class="body">Livre&nbsp;: La Boîte à merveilles</p></div>
-    <button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button>
+    <div><button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button><button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div>
   </main>
   <div class="bottom"><button class="btn btn-primary">Démarrer le transport</button></div>
 </section>
@@ -110,7 +110,7 @@
     <div class="tight"><p class="label">Étape 3 sur 4</p><h1 class="headline">Remettez le livre</h1></div>
     <div class="card tight"><h2 class="title">14, avenue Al Massira, Agdal, Rabat</h2><p class="body">Chez Karim Alaoui</p><p class="body">Livre&nbsp;: La Boîte à merveilles</p></div>
     <div class="field"><label for="remise-code">Code de livraison</label><div class="input "><input class="code" id="remise-code" inputmode="numeric" value=""></div><p class="supporting">Demandez-le à Karim Alaoui quand vous donnez le livre.</p></div>
-    <button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button>
+    <div><button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button><button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div>
   </main>
   <div class="bottom"><button class="btn btn-primary">Valider la remise</button></div>
 </section>
@@ -132,6 +132,7 @@
   <main class="content" style="padding-top:0">
     <div class="tight"><p class="label">Étape 4 sur 4</p><h1 class="headline">Encaissez 15,00&nbsp;MAD</h1><p class="body">En espèces, auprès de Karim Alaoui.</p></div>
     <div class="card tight"><h2 class="title">Livre remis</h2><p class="body">La Boîte à merveilles est chez Karim Alaoui. Il reste le paiement à enregistrer.</p></div>
+    <button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button>
   </main>
   <div class="bottom"><button class="btn btn-primary">Enregistrer le paiement</button></div>
 </section>
@@ -146,6 +147,7 @@
       <div><dt class="supporting">Livre</dt><dd class="body" style="margin:0">La Boîte à merveilles</dd></div>
       <div><dt class="supporting">Paiement enregistré</dt><dd class="body" style="margin:0">17 décembre, 16:22</dd></div>
     </dl>
+    <button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button>
   </main>
   <div class="bottom"><button class="btn btn-secondary">Voir les missions</button></div>
 </section>
@@ -161,9 +163,34 @@
       <div><dt class="supporting">Livre</dt><dd class="body" style="margin:0">La Boîte à merveilles</dd></div>
       <div><dt class="supporting">Prix non encaissé</dt><dd class="body" style="margin:0">15,00&nbsp;MAD</dd></div>
     </dl>
+    <button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button>
   </main>
   <div class="bottom"><button class="btn btn-secondary">Voir les missions</button></div>
 </section>
+
+<section class="screen" data-state="retour-collecte">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><p class="label">Étape 1 sur 4</p><h1 class="headline">Récupérez le livre</h1><p class="body">Prenez aussi 15,00&nbsp;MAD en espèces&nbsp;: Karim Alaoui paie ce retour.</p></div>
+    <div class="card tight"><h2 class="title">14, avenue Al Massira, Agdal, Rabat</h2><p class="body">Chez Karim Alaoui</p><p class="body">Livre&nbsp;: La Boîte à merveilles</p></div>
+    <div class="field"><label for="retour-code">Code de collecte</label><div class="input "><input class="code" id="retour-code" inputmode="numeric" value=""></div><p class="supporting">Demandez-le à Karim Alaoui quand vous prenez le livre.</p></div>
+    <div><button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button><button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Valider la collecte</button></div>
+</section>
+
+<section class="screen" data-state="retour-paiement">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><p class="label">Étape 4 sur 4</p><h1 class="headline">Enregistrez 15,00&nbsp;MAD</h1><p class="body">Reçus de Karim Alaoui à la collecte.</p></div>
+    <div class="card tight"><h2 class="title">Livre remis</h2><p class="body">La Boîte à merveilles est de retour chez Youssef Amrani. Il reste le paiement à enregistrer.</p></div>
+    <button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Enregistrer le paiement</button></div>
+</section>
+
 
 <section class="screen" data-state="declarer-echec">
   <div class="statusbar"></div>
@@ -172,7 +199,7 @@
     <div class="tight"><p class="label">Étape 1 sur 4</p><h1 class="headline">Récupérez le livre</h1></div>
     <div class="card tight"><h2 class="title">12, rue Ibn Batouta, Fès</h2><p class="body">Chez Youssef Amrani</p><p class="body">Livre&nbsp;: La Boîte à merveilles</p></div>
     <div class="field"><label for="fond1-code">Code de collecte</label><div class="input "><input class="code" id="fond1-code" inputmode="numeric" value=""></div><p class="supporting">Demandez-le à Youssef Amrani quand vous prenez le livre.</p></div>
-    <button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button>
+    <div><button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button><button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div>
   </main>
   <div class="bottom"><button class="btn" style="background:var(--color-action-primary-bg)">Valider la collecte</button></div>
   <div class="scrim"><div class="sheet" role="dialog" aria-label="Déclarer un échec">
@@ -189,7 +216,7 @@
     <div class="tight"><p class="label">Étape 1 sur 4</p><h1 class="headline">Récupérez le livre</h1></div>
     <div class="card tight"><h2 class="title">12, rue Ibn Batouta, Fès</h2><p class="body">Chez Youssef Amrani</p><p class="body">Livre&nbsp;: La Boîte à merveilles</p></div>
     <div class="field"><label for="fond2-code">Code de collecte</label><div class="input "><input class="code" id="fond2-code" inputmode="numeric" value=""></div><p class="supporting">Demandez-le à Youssef Amrani quand vous prenez le livre.</p></div>
-    <button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button>
+    <div><button class="action"><i class="icon i-flag_outlined" aria-hidden="true"></i><span class="grow">Signaler un problème</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button><button class="action danger"><i class="icon i-report_outlined" aria-hidden="true"></i><span class="grow">Déclarer un échec</span><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div>
   </main>
   <div class="bottom"><button class="btn" style="background:var(--color-action-primary-bg)">Valider la collecte</button></div>
   <div class="scrim"><div class="sheet" role="dialog" aria-label="Déclarer un échec">

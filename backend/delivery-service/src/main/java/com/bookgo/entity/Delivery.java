@@ -161,6 +161,11 @@ public class Delivery implements Persistable<UUID> {
 		this.failureReason = reason;
 	}
 
+	/** Only before a driver accepts. */
+	public void cancel() {
+		this.status = DeliveryStatus.CANCELLED;
+	}
+
 	/** The address given by the borrower, who organises the delivery. */
 	public String getBorrowerAddress() {
 		return (this.type == DeliveryType.OUTBOUND) ? this.destinationAddress : this.pickupAddress;

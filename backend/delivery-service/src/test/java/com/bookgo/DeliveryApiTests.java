@@ -48,7 +48,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
-/** The routes of milestone 6, through the real security filters and database. The other services are simulated. */
+/** The price, and a delivery until its assignment or its cancellation, through the real security filters and database. The other services are simulated. */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestDatabase.class)
@@ -102,7 +102,7 @@ class DeliveryApiTests {
 	/** Youssef borrows a book of Salma. Karim and Nadia are drivers. */
 	@BeforeEach
 	void start() {
-		for (String table : List.of("pending_sync", "payments", "verification_codes", "deliveries")) {
+		for (String table : List.of("incidents", "pending_sync", "payments", "verification_codes", "deliveries")) {
 			this.jdbc.update("delete from " + table);
 		}
 		this.jdbc.update("update pricing_config set minimum_price = 10, updated_by = null");
@@ -427,6 +427,77 @@ class DeliveryApiTests {
 		call(post(path("/refuse")), YOUSSEF, "MEMBER").andExpect(status().isForbidden());
 	}
 
+	// Cancellation
+
+	@Test
+	void borrowerCancelsBeforeTheAssignment() throws Exception {
+		create().andExpect(status().isCreated());
+		for (int i = 0; i < 2; i++) { // The same request can be sent again.
+			cancel(YOUSSEF).andExpect(status().isOk())
+				.andExpect(jsonPath("$.status").value("CANCELLED"))
+				.andExpect(jsonPath("$.paymentStatus").value("PENDING"));
+		}
+		assertThat(SERVICES.syncs).hasSize(2);
+		assertThat(SERVICES.syncs.getLast()).contains("\"DELIVERY_CANCELLED\"", DELIVERY.toString());
+
+		call(get("/api/v1/deliveries/available"), KARIM, "MEMBER", "DRIVER")
+			.andExpect(jsonPath("$.totalElements").value(0));
+		accept(KARIM).andExpect(status().isConflict());
+		create(YOUSSEF, UUID.randomUUID(), Map.of()).andExpect(status().isCreated());
+	}
+
+	@Test
+	void onlyTheBorrowerCancels() throws Exception {
+		cancel(YOUSSEF).andExpect(status().isNotFound());
+		create().andExpect(status().isCreated());
+		cancel(SALMA).andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("ACCESS_DENIED"));
+		cancel(OTHER).andExpect(status().isNotFound());
+		cancel(KARIM).andExpect(status().isNotFound());
+		call(patch(path("/cancel")), ADMIN, "ADMIN").andExpect(status().isForbidden());
+		SERVICES.addAccount(YOUSSEF, "Youssef Amrani", false);
+		cancel(YOUSSEF).andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("ACCOUNT_INACTIVE"));
+		assertThat(deliveryStatus()).isEqualTo("PENDING");
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { "ASSIGNED", "PICKED_UP", "IN_TRANSIT", "DELIVERED", "COMPLETED", "FAILED" })
+	void acceptedDeliveryCannotBeCancelled(String status) throws Exception {
+		create().andExpect(status().isCreated());
+		accept(KARIM).andExpect(status().isOk());
+		this.jdbc.update("update deliveries set status = ?", status);
+
+		cancel(YOUSSEF).andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("INVALID_DELIVERY_STATE"));
+		assertThat(deliveryStatus()).isEqualTo(status);
+		assertThat(SERVICES.syncs).hasSize(1);
+	}
+
+	@RepeatedTest(5)
+	void deliveryIsEitherAcceptedOrCancelled() throws Exception {
+		create().andExpect(status().isCreated());
+
+		assertThat(together(() -> accept(KARIM).andReturn().getResponse().getStatus(),
+				() -> cancel(YOUSSEF).andReturn().getResponse().getStatus()))
+			.containsExactlyInAnyOrder(200, 409);
+		boolean isCancelled = deliveryStatus().equals("CANCELLED");
+		assertThat(count("verification_codes")).isEqualTo(isCancelled ? 0 : 2);
+		assertThat(count("pending_sync")).isEqualTo(isCancelled ? 2 : 1);
+	}
+
+	@Test
+	void cancellationWaitsForBookServiceAfterTheCreation() throws Exception {
+		SERVICES.answerSyncsWith(500);
+		create().andExpect(status().isCreated());
+		cancel(YOUSSEF).andExpect(status().isOk());
+
+		SERVICES.syncs.clear();
+		SERVICES.answerSyncsWith(204);
+		this.jdbc.update("update pending_sync set next_retry_at = now() - interval '1 second'");
+		this.sync.sendDue();
+		assertThat(SERVICES.syncs).hasSize(2);
+		assertThat(SERVICES.syncs.getFirst()).contains("\"DELIVERY_CREATED\"");
+		assertThat(SERVICES.syncs.getLast()).contains("\"DELIVERY_CANCELLED\"");
+	}
+
 	// Reading
 
 	@Test
@@ -556,6 +627,10 @@ class DeliveryApiTests {
 
 	private ResultActions accept(UUID user) throws Exception {
 		return call(patch(path("/accept")), user, "MEMBER", "DRIVER");
+	}
+
+	private ResultActions cancel(UUID user) throws Exception {
+		return call(patch(path("/cancel")), user, "MEMBER");
 	}
 
 	private ResultActions list(String query, UUID user, String... roles) throws Exception {

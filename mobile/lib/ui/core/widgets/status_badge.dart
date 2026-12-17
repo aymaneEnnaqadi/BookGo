@@ -4,6 +4,7 @@ import '../../../domain/models/book.dart';
 import '../../../domain/models/borrowing.dart';
 import '../../../domain/models/delivery.dart';
 import '../../../domain/models/driver_profile.dart';
+import '../../../domain/models/incident.dart';
 import '../theme/app_tokens.dart';
 
 /// Dot and text of a status. The color never says anything alone.
@@ -50,6 +51,13 @@ class StatusBadge extends StatelessWidget {
         ApplicationStatus.pending => AppColors.statusPending,
         ApplicationStatus.approved => AppColors.statusSuccess,
         ApplicationStatus.rejected => AppColors.statusError,
+      };
+
+  StatusBadge.incident(IncidentStatus status, {super.key})
+    : label = status.label,
+      color = switch (status) {
+        IncidentStatus.open => AppColors.statusPending,
+        IncidentStatus.resolved => AppColors.statusSuccess,
       };
 
   final String label;

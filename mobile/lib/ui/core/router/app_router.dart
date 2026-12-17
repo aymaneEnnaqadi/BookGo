@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../data/repositories/session_repository.dart';
+import '../../../domain/models/delivery.dart';
 import '../../features/auth/views/login_view.dart';
 import '../../features/auth/views/register_view.dart';
 import '../../features/books/views/book_detail_view.dart';
@@ -12,6 +13,7 @@ import '../../features/books/views/library_view.dart';
 import '../../features/borrowings/views/borrowing_detail_view.dart';
 import '../../features/borrowings/views/borrowing_list_view.dart';
 import '../../features/driver_application/views/driver_application_view.dart';
+import '../../features/incidents/views/report_view.dart';
 import '../../features/driver_application/views/driver_form_view.dart';
 import '../../features/deliveries/views/delivery_request_view.dart';
 import '../../features/deliveries/views/delivery_tracking_view.dart';
@@ -58,9 +60,16 @@ abstract final class AppRoutes {
   static String organizeDelivery(String borrowingId) =>
       '${borrowing(borrowingId)}/organize-delivery';
 
+  /// M07, for the return.
+  static String organizeReturn(String borrowingId) =>
+      '${borrowing(borrowingId)}/organize-return';
+
   /// M08.
   static String delivery(String borrowingId, String id) =>
       '${borrowing(borrowingId)}/deliveries/$id';
+
+  /// M10, about the whole borrowing, or about [page]: M08, or L02 and L03.
+  static String report(String page) => '$page/report';
 
   /// L02, then L03.
   static String mission(String id) => '$missions/$id';
@@ -100,6 +109,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   GoRoute missionPage() => page(
     ':id',
     (state) => MissionDetailView(id: state.pathParameters['id']!),
+    routes: [
+      page(
+        'report',
+        (state) => ReportView(deliveryId: state.pathParameters['id']),
+      ),
+    ],
   );
 
   StatefulShellBranch tab(
@@ -167,10 +182,30 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   ),
                 ),
                 page(
+                  'organize-return',
+                  (state) => DeliveryRequestView(
+                    borrowingId: state.pathParameters['borrowingId']!,
+                    type: DeliveryType.returning,
+                  ),
+                ),
+                page(
                   'deliveries/:id',
                   (state) => DeliveryTrackingView(
                     borrowingId: state.pathParameters['borrowingId']!,
                     id: state.pathParameters['id']!,
+                  ),
+                  routes: [
+                    page(
+                      'report',
+                      (state) =>
+                          ReportView(deliveryId: state.pathParameters['id']),
+                    ),
+                  ],
+                ),
+                page(
+                  'report',
+                  (state) => ReportView(
+                    borrowingId: state.pathParameters['borrowingId'],
                   ),
                 ),
               ],

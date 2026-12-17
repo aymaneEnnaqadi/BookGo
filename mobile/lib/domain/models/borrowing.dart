@@ -1,4 +1,5 @@
 import 'book.dart';
+import 'delivery.dart';
 
 enum BorrowingStatus {
   pending('PENDING', 'En attente de réponse'),
@@ -38,6 +39,7 @@ class Borrowing {
     required this.borrowedAt,
     required this.returnedAt,
     required this.outboundDeliveryId,
+    required this.returnDeliveryId,
   });
 
   final String id;
@@ -66,7 +68,20 @@ class Borrowing {
   /// Delivery to the borrower, null until it is organized.
   final String? outboundDeliveryId;
 
+  /// Delivery back to the owner, null until it is organized.
+  final String? returnDeliveryId;
+
   bool get hasDelivery => outboundDeliveryId != null;
+
+  bool get hasReturn => returnDeliveryId != null;
+
+  String? deliveryIdOf(DeliveryType type) => switch (type) {
+    DeliveryType.outbound => outboundDeliveryId,
+    DeliveryType.returning => returnDeliveryId,
+  };
+
+  /// The borrower has the book and has not organized its return yet.
+  bool get canBeReturned => status == BorrowingStatus.borrowed && !hasReturn;
 
   bool get isPending => status == BorrowingStatus.pending;
 

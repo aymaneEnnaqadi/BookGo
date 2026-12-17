@@ -14,7 +14,7 @@ Chaque jalon livre une fonctionnalité complète, du backend à l'écran. On ter
 - [x] Jalon 5 — Livreurs
 - [x] Jalon 6 — Demande de livraison et affectation
 - [x] Jalon 7 — Collecte, remise et paiement
-- [ ] Jalon 8 — Retour, annulation et signalement
+- [x] Jalon 8 — Retour, annulation et signalement
 - [ ] Jalon 9 — Administration web
 - [ ] Jalon 10 — Recette finale
 
@@ -209,20 +209,25 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 
 ## Jalon 8 — Retour, annulation et signalement
 
+- [x] Décision prise : pour un retour, l'emprunteur paie le livreur en espèces à la collecte ; le livreur enregistre le paiement après la remise, comme à l'aller
+- [x] Décision prise : seul l'emprunteur annule une mission, et seulement avant l'affectation ; l'emprunt s'annule ensuite par la route existante
+- [x] Décision prise : un signalement n'est lu que par son auteur et les administrateurs ; M10 montre aussi les signalements déjà envoyés pour l'emprunt
+- [x] Décision prise : six motifs (livre abîmé, livre perdu, personne absente, retard, problème de paiement, autre) ; les deux routes `/internal/deliveries/**` sont retirées du contrat, aucun service ne les appelle
+
 **Backend**
-- [ ] Mission RETURN : adresses et participants inversés, emprunt RETURNING
-- [ ] Remise retour : `RETURN_RECEIVED` termine l'emprunt et rend le livre AVAILABLE
-- [ ] Annulation d'une mission avant affectation, puis de l'emprunt ; réservation libérée seulement après la mission
-- [ ] Création et liste des signalements, réservées aux participants
+- [x] Mission RETURN : adresses et participants inversés, emprunt RETURNING
+- [x] Remise retour : `RETURN_RECEIVED` termine l'emprunt et rend le livre AVAILABLE
+- [x] Annulation d'une mission avant affectation, puis de l'emprunt ; réservation libérée seulement après la mission
+- [x] Création et liste des signalements, réservées aux participants
 
 **Mobile**
-- [ ] « Organiser le retour » depuis M06, avec M07 et M08
-- [ ] Annulation d'une mission et d'un emprunt
-- [ ] M10 — Signalement, accessible depuis M06, M08 et L03
+- [x] « Organiser le retour » depuis M06, avec M07 et M08
+- [x] Annulation d'une mission et d'un emprunt
+- [x] M10 — Signalement, accessible depuis M06, M08 et L03
 
 **Vérification**
-- [ ] TEST-09 : retour complet, avec un autre livreur que l'aller
-- [ ] TEST-10 : le livre restitué peut être emprunté à nouveau
+- [x] TEST-09 : retour complet, avec un autre livreur que l'aller
+- [x] TEST-10 : le livre restitué peut être emprunté à nouveau
 
 ## Jalon 9 — Administration web
 

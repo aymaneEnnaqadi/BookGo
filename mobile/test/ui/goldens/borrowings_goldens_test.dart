@@ -45,6 +45,7 @@ BorrowingModel _habits({
   String? borrowedAt,
   String? returnedAt,
   String? outboundDeliveryId,
+  String? returnDeliveryId,
 }) => receivedModel(
   id: 'habits',
   bookCoverUrl: 'habits',
@@ -55,6 +56,27 @@ BorrowingModel _habits({
   borrowedAt: borrowedAt,
   returnedAt: returnedAt,
   outboundDeliveryId: outboundDeliveryId,
+  returnDeliveryId: returnDeliveryId,
+);
+
+/// Atomic Habits, that [salma] borrowed from Youssef.
+BorrowingModel _borrowedHabits({
+  String status = 'BORROWED',
+  String bookStatus = 'BORROWED',
+  String? returnedAt,
+  String? returnDeliveryId,
+}) => borrowingModel(
+  id: 'habits',
+  bookTitle: 'Atomic Habits',
+  bookAuthor: 'James Clear',
+  bookCoverUrl: 'habits',
+  bookStatus: bookStatus,
+  status: status,
+  acceptedAt: _accepted,
+  borrowedAt: '2026-12-18T12:00:00Z',
+  returnedAt: returnedAt,
+  outboundDeliveryId: 'd',
+  returnDeliveryId: returnDeliveryId,
 );
 
 void _golden(
@@ -260,19 +282,32 @@ void main() {
       ),
     ],
   );
+  _golden('M06-emprunteur-livre-emprunte', borrowings: [_borrowedHabits()]);
   _golden(
-    'M06-emprunteur-livre-emprunte',
+    'M06-emprunteur-retour',
+    borrowings: [_borrowedHabits(status: 'RETURNING', returnDeliveryId: 'r')],
+  );
+  _golden(
+    'M06-proprietaire-retour',
     borrowings: [
-      borrowingModel(
-        id: 'habits',
-        bookTitle: 'Atomic Habits',
-        bookAuthor: 'James Clear',
-        bookCoverUrl: 'habits',
+      _habits(
         bookStatus: 'BORROWED',
-        status: 'BORROWED',
+        status: 'RETURNING',
         acceptedAt: _accepted,
         borrowedAt: '2026-12-18T12:00:00Z',
         outboundDeliveryId: 'd',
+        returnDeliveryId: 'r',
+      ),
+    ],
+  );
+  _golden(
+    'M06-emprunteur-restitue',
+    borrowings: [
+      _borrowedHabits(
+        status: 'COMPLETED',
+        bookStatus: 'AVAILABLE',
+        returnedAt: '2027-01-20T12:00:00Z',
+        returnDeliveryId: 'r',
       ),
     ],
   );
@@ -284,6 +319,8 @@ void main() {
         acceptedAt: _accepted,
         borrowedAt: '2026-12-18T12:00:00Z',
         returnedAt: '2027-01-20T12:00:00Z',
+        outboundDeliveryId: 'd',
+        returnDeliveryId: 'r',
       ),
     ],
   );

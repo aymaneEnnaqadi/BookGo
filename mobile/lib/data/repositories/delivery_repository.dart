@@ -77,12 +77,13 @@ class DeliveryRepository {
   Future<Money> getMinimumPrice() async =>
       Money.parse(await _api.getMinimumPrice());
 
-  /// Organizes the delivery of a borrowed book to [address], which must be
-  /// valid. The same [key] never creates a second delivery: send it again when
-  /// the answer is lost.
+  /// Organizes the transport of a borrowed book, to the borrower at [address]
+  /// or back from it. [address] must be valid. The same [key] never creates a
+  /// second delivery: send it again when the answer is lost.
   Future<Delivery> organize({
     required String key,
     required String borrowingId,
+    required DeliveryType type,
     required String address,
     required Money price,
   }) async {
@@ -90,7 +91,7 @@ class DeliveryRepository {
       return (await _api.create(
         key: key,
         borrowingId: borrowingId,
-        type: DeliveryType.outbound.code,
+        type: type.code,
         borrowerAddress: address.trim(),
         proposedPrice: price.toApi(),
       )).toDomain();
@@ -170,6 +171,16 @@ class DeliveryRepository {
   /// Stops the mission for good. Both members read the [reason].
   Future<Delivery> fail(String id, String reason) =>
       _change(() async => (await _api.fail(id, reason.trim())).toDomain());
+
+  /// Releases the borrowing for another delivery. Only before a driver accepts.
+  Future<Delivery> cancel(String id) async {
+    try {
+      return await _change(() async => (await _api.cancel(id)).toDomain());
+    } finally {
+      // Also after a failure: the borrowing can be released without the answer.
+      onBorrowingsChanged();
+    }
+  }
 
   /// The six digits that the user gives to the driver.
   Future<String> getCode(String id, CodeOperation operation) async {

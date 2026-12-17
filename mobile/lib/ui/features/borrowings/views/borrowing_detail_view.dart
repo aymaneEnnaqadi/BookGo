@@ -8,6 +8,7 @@ import '../../../core/format/dates.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/async_content.dart';
+import '../../../core/widgets/action_row.dart';
 import '../../../core/widgets/auto_direction_text.dart';
 import '../../../core/widgets/book_cover.dart';
 import '../../../core/widgets/bottom_actions.dart';
@@ -29,6 +30,12 @@ const _padding = EdgeInsets.fromLTRB(
   AppSpacing.inset,
   AppSpacing.inset,
 );
+
+const _canReport = {
+  BorrowingStatus.borrowed,
+  BorrowingStatus.returning,
+  BorrowingStatus.completed,
+};
 
 /// M06 - Détail de l'emprunt.
 class BorrowingDetailView extends ConsumerWidget {
@@ -73,6 +80,18 @@ class BorrowingDetailView extends ConsumerWidget {
                 _NextStep(borrowing: borrowing, isOwner: isOwner),
                 const SizedBox(height: AppSpacing.section),
                 _Facts(borrowing: borrowing, isOwner: isOwner),
+                // A driver has carried the book, so a problem can be reported.
+                if (_canReport.contains(borrowing.status)) ...[
+                  const SizedBox(height: AppSpacing.section),
+                  ActionRow(
+                    icon: Icons.flag_outlined,
+                    label: 'Signaler un problème',
+                    trailing: Icons.chevron_right_rounded,
+                    onTap: () => context.go(
+                      AppRoutes.report(AppRoutes.borrowing(borrowing.id)),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -194,17 +213,36 @@ class _NextStep extends StatelessWidget {
       ),
       BorrowingStatus.completed => (
         null,
-        isOwner ? 'Votre livre vous a été rendu.' : 'Vous avez rendu ce livre.',
+        isOwner
+            ? 'Votre livre vous a été rendu. Il est de nouveau disponible dans '
+                  'le catalogue.'
+            : 'Vous avez rendu ce livre. Merci !',
       ),
-      BorrowingStatus.borrowed =>
+      // Also a return whose request was cut in the middle.
+      BorrowingStatus.borrowed || BorrowingStatus.returning
+          when borrowing.hasReturn =>
+        isOwner
+            ? (
+                'Votre livre revient',
+                'Suivez le retour pour voir votre code de livraison. Donnez-le '
+                    'au livreur quand vous recevez le livre.',
+              )
+            : (
+                'Le retour est organisé',
+                'Suivez-le pour voir votre code de collecte. Vous paierez le '
+                    'livreur quand il prendra le livre.',
+              ),
+      BorrowingStatus.borrowed || BorrowingStatus.returning =>
         isOwner
             ? (
                 'Le livre est chez $borrowerName',
                 "$borrowerName organisera son retour jusqu'à vous.",
               )
-            : ('Le livre est chez vous', 'Bonne lecture !'),
-      // Comes with the return, in milestone 8.
-      BorrowingStatus.returning => null,
+            : (
+                'Le livre est chez vous',
+                "Quand vous l'aurez lu, organisez son retour jusqu'à "
+                    '$ownerName. Vous paierez ce transport aussi.',
+              ),
     };
   }
 
@@ -342,16 +380,34 @@ class _Actions extends ConsumerWidget {
           ),
           child: const Text('Suivre la livraison'),
         )
-      // The delivery can still wait for its payment.
-      else if (borrowing.status == BorrowingStatus.borrowed &&
-          borrowing.hasDelivery)
-        OutlinedButton(
-          onPressed: () => context.go(
-            AppRoutes.delivery(borrowing.id, borrowing.outboundDeliveryId!),
+      else if (borrowing.returnDeliveryId case final returnId?) ...[
+        if (borrowing.status == BorrowingStatus.completed)
+          // It can still wait for its payment.
+          OutlinedButton(
+            onPressed: () =>
+                context.go(AppRoutes.delivery(borrowing.id, returnId)),
+            child: const Text('Voir le retour'),
+          )
+        else
+          FilledButton(
+            onPressed: () =>
+                context.go(AppRoutes.delivery(borrowing.id, returnId)),
+            child: const Text('Suivre le retour'),
           ),
-          child: const Text('Voir la livraison'),
-        )
-      else if (!isOwner && borrowing.status == BorrowingStatus.rejected)
+      ] else if (borrowing.status == BorrowingStatus.borrowed) ...[
+        if (!isOwner)
+          FilledButton(
+            onPressed: () => context.go(AppRoutes.organizeReturn(borrowing.id)),
+            child: const Text('Organiser le retour'),
+          ),
+        // The delivery can still wait for its payment.
+        if (borrowing.outboundDeliveryId case final outboundId?)
+          OutlinedButton(
+            onPressed: () =>
+                context.go(AppRoutes.delivery(borrowing.id, outboundId)),
+            child: const Text('Voir la livraison'),
+          ),
+      ] else if (!isOwner && borrowing.status == BorrowingStatus.rejected)
         OutlinedButton(
           onPressed: () => context.go(AppRoutes.home),
           child: const Text('Trouver un autre livre'),

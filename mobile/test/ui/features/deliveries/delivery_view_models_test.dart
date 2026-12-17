@@ -6,6 +6,7 @@ import 'package:bookgo/data/services/delivery_api.dart';
 import 'package:bookgo/data/services/token_storage.dart';
 import 'package:bookgo/domain/models/delivery.dart';
 import 'package:bookgo/domain/models/money.dart';
+import 'package:bookgo/ui/features/deliveries/view_models/cancel_delivery_view_model.dart';
 import 'package:bookgo/ui/features/deliveries/view_models/confirm_delivery_view_model.dart';
 import 'package:bookgo/ui/features/deliveries/view_models/delivery_code_view_model.dart';
 import 'package:bookgo/ui/features/deliveries/view_models/delivery_request_view_model.dart';
@@ -42,8 +43,9 @@ void main() {
   });
 
   group('request', () {
-    final request = deliveryRequestViewModelProvider('b');
-    final confirmation = confirmDeliveryViewModelProvider('b');
+    const outbound = (borrowingId: 'b', type: DeliveryType.outbound);
+    final request = deliveryRequestViewModelProvider(outbound);
+    final confirmation = confirmDeliveryViewModelProvider(outbound);
 
     Future<DeliveryRequestViewModel> load() async {
       container
@@ -117,6 +119,81 @@ void main() {
     });
   });
 
+  group('return', () {
+    const way = (borrowingId: 'r', type: DeliveryType.returning);
+    final request = deliveryRequestViewModelProvider(way);
+    final confirmation = confirmDeliveryViewModelProvider(way);
+
+    setUp(() {
+      api.borrowings!.borrowings = [
+        borrowingModel(
+          id: 'r',
+          status: 'BORROWED',
+          bookStatus: 'BORROWED',
+          outboundDeliveryId: 'outbound',
+        ),
+      ];
+    });
+
+    Future<DeliveryRequestViewModel> load() async {
+      container
+        ..listen(request, (_, _) {})
+        ..listen(confirmation, (_, _) {});
+      await container.read(request.future);
+      return container.read(request.notifier);
+    }
+
+    test('asks for a return, never with the key of the delivery', () async {
+      final viewModel = await load();
+      expect(viewModel.key, isNot('outbound'));
+      final delivery = await container
+          .read(confirmation.notifier)
+          .confirm(address);
+      expect(delivery!.type, DeliveryType.returning);
+      expect(api.calls.last, 'create RETURN 10.00 $address');
+      expect(api.keys.single, viewModel.key);
+      expect(api.borrowings!.borrowings.single.status, 'RETURNING');
+    });
+
+    test('a cut request keeps the reserved return', () async {
+      api.borrowings!.link('r', 'reserved', isReturn: true);
+      expect((await load()).key, 'reserved');
+    });
+  });
+
+  group('cancel', () {
+    const key = (borrowingId: 'b', id: 'delivery');
+    final tracking = deliveryTrackingViewModelProvider(key);
+    final cancellation = cancelDeliveryViewModelProvider(key);
+
+    Future<Delivery> cancel() async {
+      container
+        ..listen(tracking, (_, _) {})
+        ..listen(cancellation, (_, _) {});
+      await container.read(tracking.future);
+      await container.read(cancellation.notifier).cancel();
+      return container.read(tracking).requireValue;
+    }
+
+    test('shows the cancelled delivery', () async {
+      api.deliveries = [deliveryModel(id: 'delivery', borrowingId: 'b')];
+      api.borrowings!.link('b', 'delivery');
+      expect((await cancel()).status, DeliveryStatus.cancelled);
+      expect(api.borrowings!.borrowings.single.outboundDeliveryId, isNull);
+      expect(container.read(cancellation).message, isNull);
+    });
+
+    test('a driver who accepted meanwhile is shown with the refusal', () async {
+      api.deliveries = [deliveryAt('PENDING')];
+      api.beforeCancel = () async => api.deliveries = [deliveryAt('ASSIGNED')];
+      expect((await cancel()).status, DeliveryStatus.assigned);
+      expect(
+        container.read(cancellation).message,
+        invalidDeliveryState.message,
+      );
+    });
+  });
+
   group('tracking', () {
     final tracking = deliveryTrackingViewModelProvider((
       borrowingId: 'b',
@@ -146,7 +223,36 @@ void main() {
 
     test('says when the request was cut', () async {
       api.borrowings!.link('b', 'delivery');
-      await expectLater(load(), throwsA(isA<UnconfirmedDelivery>()));
+      await expectLater(
+        load(),
+        throwsA(
+          isA<UnconfirmedDelivery>().having(
+            (error) => error.type,
+            'type',
+            DeliveryType.outbound,
+          ),
+        ),
+      );
+    });
+
+    test('also when a return request was cut', () async {
+      api.borrowings!.borrowings = [
+        borrowingModel(
+          id: 'b',
+          status: 'BORROWED',
+          returnDeliveryId: 'delivery',
+        ),
+      ];
+      await expectLater(
+        load(),
+        throwsA(
+          isA<UnconfirmedDelivery>().having(
+            (error) => error.type,
+            'type',
+            DeliveryType.returning,
+          ),
+        ),
+      );
     });
 
     test('refreshing also reads the code again', () async {

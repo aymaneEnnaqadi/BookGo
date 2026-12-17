@@ -20,6 +20,7 @@ class BorrowingModel {
     this.borrowedAt,
     this.returnedAt,
     this.outboundDeliveryId,
+    this.returnDeliveryId,
   });
 
   factory BorrowingModel.fromJson(Map<String, dynamic> json) => BorrowingModel(
@@ -38,6 +39,7 @@ class BorrowingModel {
     borrowedAt: json['borrowedAt'] as String?,
     returnedAt: json['returnedAt'] as String?,
     outboundDeliveryId: json['outboundDeliveryId'] as String?,
+    returnDeliveryId: json['returnDeliveryId'] as String?,
   );
 
   final String id;
@@ -57,6 +59,7 @@ class BorrowingModel {
   final String? borrowedAt;
   final String? returnedAt;
   final String? outboundDeliveryId;
+  final String? returnDeliveryId;
 
   Borrowing toDomain() => Borrowing(
     id: id,
@@ -76,6 +79,7 @@ class BorrowingModel {
     borrowedAt: _local(borrowedAt),
     returnedAt: _local(returnedAt),
     outboundDeliveryId: outboundDeliveryId,
+    returnDeliveryId: returnDeliveryId,
   );
 
   static DateTime? _local(String? date) =>

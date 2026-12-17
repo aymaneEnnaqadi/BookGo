@@ -9,6 +9,7 @@ import 'package:bookgo/ui/core/router/app_router.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/fake_books.dart';
 import '../../support/fake_deliveries.dart';
 import '../../support/fake_drivers.dart';
 import '../../support/fakes.dart';
@@ -85,6 +86,7 @@ void _step(
   Map<String, String> write = const {},
   List<String> tapped = const [],
   void Function(FakeDeliveryApi api)? server,
+  bool isReturn = false,
   bool isAnimated = false,
 }) => golden(
   'L03-$name',
@@ -92,7 +94,9 @@ void _step(
   deliveries: () {
     final api = FakeDeliveryApi(
       drivers: FakeDriverApi(availableDriver),
-      deliveries: [transportedAt(status, isCollected: true)],
+      deliveries: [
+        isReturn ? _returnAt(status) : transportedAt(status, isCollected: true),
+      ],
     );
     server?.call(api);
     return api;
@@ -109,6 +113,32 @@ void _step(
   },
   isAnimated: isAnimated,
 );
+
+/// Return to Youssef of the book that Karim borrowed, transported by [salma].
+DeliveryModel _returnAt(String status) {
+  final step = const [
+    'ASSIGNED',
+    'PICKED_UP',
+    'IN_TRANSIT',
+    'DELIVERED',
+  ].indexOf(status);
+  return deliveryModel(
+    id: 'mission',
+    type: 'RETURN',
+    senderId: karimId,
+    senderName: 'Karim Alaoui',
+    recipientId: youssefId,
+    recipientName: 'Youssef Amrani',
+    payerId: karimId,
+    driverName: salma.fullName,
+    pickupAddress: '14, avenue Al Massira, Agdal, Rabat',
+    destinationAddress: '12, rue Ibn Batouta, Fès',
+    status: status,
+    assignedAt: '2026-12-17T10:40:00',
+    pickedUpAt: step >= 1 ? '2026-12-17T14:05:00' : null,
+    deliveredAt: step >= 3 ? '2026-12-17T16:20:00' : null,
+  );
+}
 
 void _transport() {
   final never = Completer<Never>().future;
@@ -158,6 +188,8 @@ void _transport() {
     server: (api) => api.wrongCodes['DELIVERY'] = 4,
   );
   _step('paiement', 'DELIVERED');
+  _step('retour-collecte', 'ASSIGNED', isReturn: true);
+  _step('retour-paiement', 'DELIVERED', isReturn: true);
   _step('terminee', 'COMPLETED');
   _step('echec', 'FAILED');
   _step('declarer-echec', 'ASSIGNED', tapped: const [report]);

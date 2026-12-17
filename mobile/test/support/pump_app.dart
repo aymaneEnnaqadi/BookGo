@@ -4,6 +4,7 @@ import 'package:bookgo/data/services/book_api.dart';
 import 'package:bookgo/data/services/borrowing_api.dart';
 import 'package:bookgo/data/services/delivery_api.dart';
 import 'package:bookgo/data/services/driver_api.dart';
+import 'package:bookgo/data/services/incident_api.dart';
 import 'package:bookgo/data/services/photo_picker.dart';
 import 'package:bookgo/data/services/token_storage.dart';
 import 'package:bookgo/main.dart';
@@ -15,6 +16,7 @@ import 'fake_books.dart';
 import 'fake_borrowings.dart';
 import 'fake_deliveries.dart';
 import 'fake_drivers.dart';
+import 'fake_incidents.dart';
 import 'fakes.dart';
 
 /// Starts the whole application like `main`, with a fake server and storage.
@@ -25,6 +27,7 @@ Future<ProviderContainer> pumpApp(
   FakeBorrowingApi? borrowings,
   FakeDriverApi? drivers,
   FakeDeliveryApi? deliveries,
+  FakeIncidentApi? incidents,
   FakePhotoPicker? photos,
   FakeTokenStorage? storage,
   Size size = const Size(360, 780),
@@ -49,6 +52,7 @@ Future<ProviderContainer> pumpApp(
         drivers ?? deliveries?.drivers ?? FakeDriverApi(),
       ),
       deliveryApiProvider.overrideWithValue(deliveries ?? FakeDeliveryApi()),
+      incidentApiProvider.overrideWithValue(incidents ?? FakeIncidentApi()),
       photoPickerProvider.overrideWithValue(photos ?? FakePhotoPicker()),
       tokenStorageProvider.overrideWithValue(storage ?? FakeTokenStorage()),
     ],

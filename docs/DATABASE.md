@@ -307,14 +307,14 @@ Une seule ligne de configuration. L'administrateur modifie le prix minimum. Le p
 | borrowing_id | UUID | REF borrowings.id |
 | delivery_id | UUID | FK deliveries.id, NULL pour incident d'emprunt |
 | reporter_id | UUID | REF users.id |
-| category | VARCHAR(40) | Catégorie du problème |
-| description | TEXT | Obligatoire |
+| category | VARCHAR(40) | BOOK_DAMAGED, BOOK_LOST, PERSON_ABSENT, DELAY, PAYMENT ou OTHER |
+| description | TEXT | Obligatoire, 1 000 caractères au plus (vérifié par le service) |
 | status | VARCHAR(20) | OPEN ou RESOLVED |
 | resolution | TEXT | NULL avant résolution |
 | resolved_by | UUID | REF users.id, NULL avant résolution |
 | resolved_at | TIMESTAMPTZ | NULL avant résolution |
 
-Si delivery_id est renseigné, la mission doit appartenir au même borrowing_id. Le signalement ne modifie pas les preuves physiques ni la propriété du livre. Résoudre un incident ne signifie pas déclarer une mission réussie.
+Si delivery_id est renseigné, la mission doit appartenir au même borrowing_id. Delivery Service vérifie l'auteur dans sa propre table `deliveries`, sans appeler Book Service : un membre doit être participant d'une mission de l'emprunt, le livreur doit être affecté à la mission indiquée, et au moins une mission concernée doit avoir eu un livreur. Le signalement ne modifie pas les preuves physiques ni la propriété du livre. Résoudre un incident ne signifie pas déclarer une mission réussie.
 
 ### 4.7 pending_sync
 
@@ -344,7 +344,7 @@ Les erreurs métier définitives passent l'opération à FAILED ; elles sont jou
 | deliveries.sender_id / recipient_id / payer_id | Book Service et User Service |
 | deliveries.driver_id | User Service |
 | verification_codes.holder_id | Delivery Service, selon les participants |
-| incidents.borrowing_id / reporter_id | Book Service et User Service |
+| incidents.borrowing_id / reporter_id | Delivery Service, par les participants de ses missions ; reporter_id vient du jeton |
 
 Le propriétaire et l'emprunteur ne changent pas au cours d'un emprunt. Les deux missions utilisent les mêmes participants, dans un ordre inverse. Les adresses exactes sont propres à la mission et ne sont ni publiques ni visibles dans le catalogue.
 

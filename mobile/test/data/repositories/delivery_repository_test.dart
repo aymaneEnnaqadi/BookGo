@@ -86,12 +86,14 @@ void main() {
     expect(server.request.path, '/pricing');
   });
 
-  Future<Delivery> organize() => deliveries().organize(
-    key: 'the-key',
-    borrowingId: 'b',
-    address: '  El Menzah, Rabat ',
-    price: Money.parse('15.00'),
-  );
+  Future<Delivery> organize({DeliveryType type = DeliveryType.outbound}) =>
+      deliveries().organize(
+        key: 'the-key',
+        borrowingId: 'b',
+        type: type,
+        address: '  El Menzah, Rabat ',
+        price: Money.parse('15.00'),
+      );
 
   test('organizes with the fields and the header of the contract', () async {
     server.status = 201;
@@ -115,6 +117,24 @@ void main() {
     expect(delivery.createdAt.isUtc, isFalse);
     expect(delivery.pickedUpAt, isNull);
     expect(changes(), (1, 1));
+  });
+
+  test('organizes a return with its type', () async {
+    server.status = 201;
+    await organize(type: DeliveryType.returning);
+    expect((server.request.data as Map)['type'], 'RETURN');
+  });
+
+  test('cancels, and announces it even without an answer', () async {
+    await deliveries().cancel('abc');
+    expect(server.request.method, 'PATCH');
+    expect(server.request.path, '/deliveries/abc/cancel');
+    expect(changes(), (1, 1));
+
+    refuseWith(503, 'SERVICE_UNAVAILABLE');
+    await expectLater(deliveries().cancel('abc'), throwsA(isA<AppException>()));
+    // A retry gives the same answer, so the delivery does not change.
+    expect(changes(), (1, 2));
   });
 
   test('a request without answer may have created the delivery', () async {

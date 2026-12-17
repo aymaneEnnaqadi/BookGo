@@ -7,7 +7,7 @@
 </head>
 <body>
 
-<!-- « Annuler la livraison » et « Signaler un problème » arrivent au jalon 8. Les états à partir de la collecte arrivent au jalon 7. -->
+<!-- Les états « retour-… » montrent la mission RETURN : Karim Alaoui rend à Youssef Amrani le livre qu’il a emprunté. Il paie ce transport au livreur à la collecte. -->
 
 <section class="screen" data-state="emprunteur-en-attente">
   <div class="statusbar"></div>
@@ -163,6 +163,7 @@
       <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, payés</dd></div>
     </dl>
   </main>
+  <div class="bottom"><button class="btn btn-secondary">Signaler un problème</button></div>
 </section>
 
 <section class="screen" data-state="echec">
@@ -215,6 +216,107 @@
     <div class="stack"><button class="btn btn-danger">Annuler la livraison</button><button class="btn btn-secondary">Garder la livraison</button></div>
   </div></div>
 </section>
+
+<section class="screen" data-state="retour-emprunteur-en-attente">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Retour vers Youssef Amrani</p></div><span class="status s-pending">En attente d’un livreur</span></div>
+    <div class="card tight"><h2 class="title">Un livreur doit accepter</h2><p class="body">Votre code de collecte s’affichera ici ensuite. Gardez le livre jusque-là.</p></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Retour demandé</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="now"><div class="tight"><p>En attente d’un livreur</p></div></li><li><div class="tight"><p>Livre collecté</p></div></li><li><div class="tight"><p>Transport en cours</p></div></li><li><div class="tight"><p>Livre livré</p></div></li><li><div class="tight"><p>Mission terminée</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez vous</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li><li><div class="tight"><p class="supporting">Remise chez Youssef Amrani</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, à donner en espèces au livreur avec le livre</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-danger">Annuler le retour</button></div>
+</section>
+
+<section class="screen" data-state="retour-annulation">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Retour vers Youssef Amrani</p></div><span class="status s-pending">En attente d’un livreur</span></div>
+    <div class="card tight"><h2 class="title">Un livreur doit accepter</h2><p class="body">Votre code de collecte s’affichera ici ensuite. Gardez le livre jusque-là.</p></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Retour demandé</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="now"><div class="tight"><p>En attente d’un livreur</p></div></li><li><div class="tight"><p>Livre collecté</p></div></li><li><div class="tight"><p>Transport en cours</p></div></li><li><div class="tight"><p>Livre livré</p></div></li><li><div class="tight"><p>Mission terminée</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez vous</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li><li><div class="tight"><p class="supporting">Remise chez Youssef Amrani</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, à donner en espèces au livreur avec le livre</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-danger">Annuler le retour</button></div>
+  <div class="scrim centered"><div class="dialog" role="dialog" aria-label="Annuler ce retour">
+    <h2 class="title">Annuler ce retour&nbsp;?</h2>
+    <p class="body">Le livre reste chez vous. Vous pourrez organiser un autre retour.</p>
+    <div class="stack"><button class="btn btn-danger">Annuler le retour</button><button class="btn btn-secondary">Garder le retour</button></div>
+  </div></div>
+</section>
+
+<section class="screen" data-state="retour-emprunteur-livreur-affecte">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Retour vers Youssef Amrani</p></div><span class="status s-progress">Livreur affecté</span></div>
+    <div class="card stack"><h2 class="label">Votre code de collecte</h2><p class="code">417&nbsp;905</p><p class="body">Donnez ce code au livreur uniquement quand vous lui remettez le livre.</p></div>
+    <div class="card tight"><h2 class="title">Préparez 15,00&nbsp;MAD</h2><p class="body">En espèces. Vous les donnez au livreur avec le livre.</p></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Retour demandé</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="now"><div class="tight"><p>Livreur affecté</p><p class="supporting">17 décembre, 10:40</p></div></li><li><div class="tight"><p>Livre collecté</p></div></li><li><div class="tight"><p>Transport en cours</p></div></li><li><div class="tight"><p>Livre livré</p></div></li><li><div class="tight"><p>Mission terminée</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez vous</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li><li><div class="tight"><p class="supporting">Remise chez Youssef Amrani</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Livreur</dt><dd class="body" style="margin:0">Nadia Tazi</dd></div>
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, à donner en espèces au livreur avec le livre</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-secondary">Signaler un problème</button></div>
+</section>
+
+<section class="screen" data-state="retour-emprunteur-transport">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Retour vers Youssef Amrani</p></div><span class="status s-progress">Transport en cours</span></div>
+    <div class="card tight"><h2 class="title">Vous avez remis le livre</h2><p class="body">Nadia Tazi le rapporte à Youssef Amrani.</p></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Retour demandé</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="done"><div class="tight"><p>Livreur affecté</p><p class="supporting">17 décembre, 10:40</p></div></li><li class="done"><div class="tight"><p>Livre collecté</p><p class="supporting">17 décembre, 14:05</p></div></li><li class="now"><div class="tight"><p>Transport en cours</p></div></li><li><div class="tight"><p>Livre livré</p></div></li><li><div class="tight"><p>Mission terminée</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez vous</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li><li><div class="tight"><p class="supporting">Remise chez Youssef Amrani</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Livreur</dt><dd class="body" style="margin:0">Nadia Tazi</dd></div>
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, donnés au livreur à la collecte</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-secondary">Signaler un problème</button></div>
+</section>
+
+<section class="screen" data-state="retour-proprietaire-transport">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Retour depuis Karim Alaoui</p></div><span class="status s-progress">Transport en cours</span></div>
+    <div class="card stack"><h2 class="label">Votre code de livraison</h2><p class="code">082&nbsp;614</p><p class="body">Donnez ce code au livreur uniquement quand vous recevez le livre.</p></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Retour demandé</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="done"><div class="tight"><p>Livreur affecté</p><p class="supporting">17 décembre, 10:40</p></div></li><li class="done"><div class="tight"><p>Livre collecté</p><p class="supporting">17 décembre, 14:05</p></div></li><li class="now"><div class="tight"><p>Transport en cours</p></div></li><li><div class="tight"><p>Livre livré</p></div></li><li><div class="tight"><p>Mission terminée</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez Karim Alaoui</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li><li><div class="tight"><p class="supporting">Remise chez vous</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Livreur</dt><dd class="body" style="margin:0">Nadia Tazi</dd></div>
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, payés par Karim Alaoui</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-secondary">Signaler un problème</button></div>
+</section>
+
+<section class="screen" data-state="retour-proprietaire-termine">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Retour depuis Karim Alaoui</p></div><span class="status s-success">Mission terminée</span></div>
+    <div class="card tight"><h2 class="title">Votre livre est de retour</h2><p class="body">L’emprunt est terminé. Le livre est de nouveau disponible dans le catalogue.</p></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Retour demandé</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="done"><div class="tight"><p>Livreur affecté</p><p class="supporting">17 décembre, 10:40</p></div></li><li class="done"><div class="tight"><p>Livre collecté</p><p class="supporting">17 décembre, 14:05</p></div></li><li class="done"><div class="tight"><p>Transport en cours</p></div></li><li class="done"><div class="tight"><p>Livre livré</p><p class="supporting">17 décembre, 16:20</p></div></li><li class="done"><div class="tight"><p>Mission terminée</p><p class="supporting">17 décembre, 16:22</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez Karim Alaoui</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li><li><div class="tight"><p class="supporting">Remise chez vous</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Livreur</dt><dd class="body" style="margin:0">Nadia Tazi</dd></div>
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, payés</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-secondary">Signaler un problème</button></div>
+</section>
+
 
 <section class="screen" data-state="chargement">
   <div class="statusbar"></div>

@@ -31,4 +31,7 @@ public interface IDeliveryService {
 	/** Changes nothing: the delivery stays available to the other drivers. */
 	void refuse(UUID userId, UUID deliveryId);
 
+	/** For the borrower, before a driver accepts. Their borrowing can then have another delivery, or be cancelled. */
+	DeliveryDto cancel(UUID userId, UUID deliveryId);
+
 }

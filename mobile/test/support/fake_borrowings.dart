@@ -22,6 +22,7 @@ BorrowingModel borrowingModel({
   String? borrowedAt,
   String? returnedAt,
   String? outboundDeliveryId,
+  String? returnDeliveryId,
 }) => BorrowingModel(
   id: id,
   bookId: bookId,
@@ -38,7 +39,44 @@ BorrowingModel borrowingModel({
   borrowedAt: borrowedAt,
   returnedAt: returnedAt,
   outboundDeliveryId: outboundDeliveryId,
+  returnDeliveryId: returnDeliveryId,
 );
+
+const _keep = Object();
+
+extension BorrowingModelCopy on BorrowingModel {
+  /// The same borrowing, with the values given.
+  BorrowingModel copy({
+    String? status,
+    String? bookStatus,
+    Object? acceptedAt = _keep,
+    Object? borrowedAt = _keep,
+    Object? returnedAt = _keep,
+    Object? outboundDeliveryId = _keep,
+    Object? returnDeliveryId = _keep,
+  }) {
+    T? or<T>(Object? value, T? old) =>
+        identical(value, _keep) ? old : value as T?;
+    return borrowingModel(
+      id: id,
+      bookId: bookId,
+      bookTitle: bookTitle,
+      bookAuthor: bookAuthor,
+      bookCoverUrl: bookCoverUrl,
+      bookStatus: bookStatus ?? this.bookStatus,
+      ownerId: ownerId,
+      ownerName: ownerName,
+      borrowerName: borrowerName,
+      status: status ?? this.status,
+      createdAt: createdAt,
+      acceptedAt: or(acceptedAt, this.acceptedAt),
+      borrowedAt: or(borrowedAt, this.borrowedAt),
+      returnedAt: or(returnedAt, this.returnedAt),
+      outboundDeliveryId: or(outboundDeliveryId, this.outboundDeliveryId),
+      returnDeliveryId: or(returnDeliveryId, this.returnDeliveryId),
+    );
+  }
+}
 
 /// Request of Karim for a book of [salma].
 BorrowingModel receivedModel({
@@ -54,6 +92,7 @@ BorrowingModel receivedModel({
   String? borrowedAt,
   String? returnedAt,
   String? outboundDeliveryId,
+  String? returnDeliveryId,
 }) => borrowingModel(
   id: id,
   bookId: bookId,
@@ -69,6 +108,7 @@ BorrowingModel receivedModel({
   borrowedAt: borrowedAt,
   returnedAt: returnedAt,
   outboundDeliveryId: outboundDeliveryId,
+  returnDeliveryId: returnDeliveryId,
 );
 
 const bookUnavailable = AppException(
@@ -181,27 +221,28 @@ class FakeBorrowingApi implements BorrowingApi {
     orElse: () => throw borrowingNotFound,
   );
 
-  /// Delivery Service has reserved a delivery for the borrowing.
-  void link(String id, String deliveryId) {
-    final old = _find(id);
+  /// Delivery Service has reserved a delivery for the borrowing. A return
+  /// also starts it.
+  void link(String id, String deliveryId, {bool isReturn = false}) => _change(
+    id,
+    (old) => isReturn
+        ? old.copy(status: 'RETURNING', returnDeliveryId: deliveryId)
+        : old.copy(outboundDeliveryId: deliveryId),
+  );
+
+  /// Delivery Service has cancelled a delivery without a driver.
+  void unlink(String id, {bool isReturn = false}) => _change(
+    id,
+    (old) => isReturn
+        ? old.copy(status: 'BORROWED', returnDeliveryId: null)
+        : old.copy(outboundDeliveryId: null),
+  );
+
+  void _change(String id, BorrowingModel Function(BorrowingModel) change) {
+    _find(id);
     borrowings = [
       for (final borrowing in borrowings)
-        borrowing.id != id
-            ? borrowing
-            : borrowingModel(
-                id: id,
-                bookId: old.bookId,
-                bookTitle: old.bookTitle,
-                bookAuthor: old.bookAuthor,
-                bookCoverUrl: old.bookCoverUrl,
-                bookStatus: old.bookStatus,
-                ownerId: old.ownerId,
-                ownerName: old.ownerName,
-                borrowerName: old.borrowerName,
-                status: old.status,
-                acceptedAt: old.acceptedAt,
-                outboundDeliveryId: deliveryId,
-              ),
+        borrowing.id == id ? change(borrowing) : borrowing,
     ];
   }
 
@@ -216,17 +257,9 @@ class FakeBorrowingApi implements BorrowingApi {
       for (final borrowing in borrowings)
         borrowing.bookId != bookId
             ? borrowing
-            : borrowingModel(
-                id: borrowing.id,
-                bookId: bookId,
-                bookTitle: borrowing.bookTitle,
-                bookAuthor: borrowing.bookAuthor,
-                bookCoverUrl: borrowing.bookCoverUrl,
-                bookStatus: bookStatus ?? borrowing.bookStatus,
-                ownerId: borrowing.ownerId,
-                ownerName: borrowing.ownerName,
-                borrowerName: borrowing.borrowerName,
-                status: borrowing.id == id ? status : borrowing.status,
+            : borrowing.copy(
+                bookStatus: bookStatus,
+                status: borrowing.id == id ? status : null,
                 acceptedAt: borrowing.id == id && status == 'ACCEPTED'
                     ? '2026-12-15T12:00:00Z'
                     : borrowing.acceptedAt,

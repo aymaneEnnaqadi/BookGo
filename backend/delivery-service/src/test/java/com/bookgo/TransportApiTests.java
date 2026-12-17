@@ -111,7 +111,7 @@ class TransportApiTests {
 	}
 
 	private void deleteAll() {
-		for (String table : List.of("pending_sync", "payments", "verification_codes", "deliveries")) {
+		for (String table : List.of("incidents", "pending_sync", "payments", "verification_codes", "deliveries")) {
 			this.jdbc.update("delete from " + table);
 		}
 	}
@@ -166,6 +166,11 @@ class TransportApiTests {
 		verify("delivery", code(SALMA, "DELIVERY")).andExpect(status().isOk());
 
 		assertThat(SERVICES.syncs).singleElement().asString().contains("\"RETURN_RECEIVED\"", "\"RETURN\"");
+		// The borrower still pays, even if the book is now with its owner.
+		step("payment").andExpect(status().isOk())
+			.andExpect(jsonPath("$.status").value("COMPLETED"))
+			.andExpect(jsonPath("$.payerId").value(YOUSSEF.toString()));
+		assertThat(paid()).isEqualTo(1);
 	}
 
 	@Test

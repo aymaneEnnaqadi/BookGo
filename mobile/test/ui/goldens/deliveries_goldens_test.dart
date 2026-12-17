@@ -18,6 +18,46 @@ import '../../support/pump_app.dart';
 const _address = {'Votre adresse': '14, avenue Al Massira, Agdal, Rabat'};
 const _borrowing = 'b';
 
+/// Return of the book that [salma] borrowed from Youssef, or when [toSalma],
+/// of her book that Karim borrowed.
+DeliveryModel _returnAt(String status, {bool toSalma = false}) {
+  final step = const [
+    'PENDING',
+    'ASSIGNED',
+    'PICKED_UP',
+    'IN_TRANSIT',
+    'DELIVERED',
+    'COMPLETED',
+  ].indexOf(status);
+  final delivery = returnModel(
+    id: 'delivery',
+    status: status,
+    driverName: step >= 1 ? 'Nadia Tazi' : null,
+    assignedAt: step >= 1 ? '2026-12-17T10:40:00' : null,
+    pickedUpAt: step >= 2 ? '2026-12-17T14:05:00' : null,
+    deliveredAt: step >= 4 ? '2026-12-17T16:20:00' : null,
+    completedAt: step >= 5 ? '2026-12-17T16:22:00' : null,
+  );
+  if (!toSalma) return delivery;
+  return deliveryModel(
+    id: 'delivery',
+    type: 'RETURN',
+    senderId: karimId,
+    senderName: 'Karim Alaoui',
+    recipientId: salma.id,
+    recipientName: salma.fullName,
+    payerId: karimId,
+    driverName: delivery.driverName,
+    pickupAddress: '14, avenue Al Massira, Agdal, Rabat',
+    destinationAddress: '12, rue Ibn Batouta, Fès',
+    status: status,
+    assignedAt: delivery.assignedAt,
+    pickedUpAt: delivery.pickedUpAt,
+    deliveredAt: delivery.deliveredAt,
+    completedAt: delivery.completedAt,
+  );
+}
+
 void _golden(
   String name, {
   required String route,
@@ -105,6 +145,12 @@ void main() {
     server: (api) => api.beforePrice = () => never,
   );
   _golden('M07-erreur', route: m07, server: (api) => api.beforePrice = fail);
+  _golden(
+    'M07-retour',
+    route: AppRoutes.organizeReturn(_borrowing),
+    server: (api) => api.borrowings!.answer(_borrowing, 'BORROWED'),
+    steps: _fill(supplement: 0),
+  );
 
   final m08 = AppRoutes.delivery(_borrowing, 'delivery');
   for (final MapEntry(key: name, value: delivery) in {
@@ -118,9 +164,26 @@ void main() {
     'terminee': deliveryAt('COMPLETED'),
     'echec': deliveryAt('FAILED'),
     'annulee': deliveryAt('CANCELLED'),
+    'retour-emprunteur-en-attente': _returnAt('PENDING'),
+    'retour-emprunteur-livreur-affecte': _returnAt('ASSIGNED'),
+    'retour-emprunteur-transport': _returnAt('IN_TRANSIT'),
+    'retour-proprietaire-transport': _returnAt('IN_TRANSIT', toSalma: true),
+    'retour-proprietaire-termine': _returnAt('COMPLETED', toSalma: true),
   }.entries) {
     _golden('M08-$name', route: m08, deliveries: [delivery]);
   }
+  _golden(
+    'M08-annulation',
+    route: m08,
+    deliveries: [deliveryAt('PENDING')],
+    steps: (tester, _) => tapText(tester, 'Annuler la livraison'),
+  );
+  _golden(
+    'M08-retour-annulation',
+    route: m08,
+    deliveries: [_returnAt('PENDING')],
+    steps: (tester, _) => tapText(tester, 'Annuler le retour'),
+  );
   _golden(
     'M08-code-indisponible',
     route: m08,

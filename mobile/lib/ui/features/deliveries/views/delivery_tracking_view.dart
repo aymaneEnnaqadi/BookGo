@@ -10,14 +10,17 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/async_content.dart';
 import '../../../core/widgets/auto_direction_text.dart';
 import '../../../core/widgets/bottom_actions.dart';
+import '../../../core/widgets/confirm_dialog.dart';
 import '../../../core/widgets/info_card.dart';
 import '../../../core/widgets/info_line.dart';
 import '../../../core/widgets/load_error.dart';
 import '../../../core/widgets/message_block.dart';
+import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/progress_steps.dart';
 import '../../../core/widgets/route_stops.dart';
 import '../../../core/widgets/skeleton_block.dart';
 import '../../../core/widgets/status_badge.dart';
+import '../view_models/cancel_delivery_view_model.dart';
 import '../view_models/delivery_tracking_view_model.dart';
 import 'delivery_code_card.dart';
 
@@ -28,8 +31,7 @@ const _padding = EdgeInsets.fromLTRB(
   AppSpacing.inset,
 );
 
-/// M08 - Suivi de livraison. Its cancellation and its problem report come with
-/// milestone 8.
+/// M08 - Suivi de livraison, for the delivery and for the return.
 class DeliveryTrackingView extends ConsumerWidget {
   const DeliveryTrackingView({
     super.key,
@@ -55,15 +57,24 @@ class DeliveryTrackingView extends ConsumerWidget {
         body: Padding(
           padding: const EdgeInsets.all(AppSpacing.inset),
           child: switch (error) {
-            UnconfirmedDelivery(isBorrower: true) => MessageBlock(
-              title: 'Livraison à confirmer',
+            UnconfirmedDelivery(isBorrower: true, :final type) => MessageBlock(
+              title: type == DeliveryType.returning
+                  ? 'Retour à confirmer'
+                  : 'Livraison à confirmer',
               message: "Votre demande n'est pas arrivée jusqu'au bout.",
-              action: 'Organiser la livraison',
-              onAction: () =>
-                  context.go(AppRoutes.organizeDelivery(borrowingId)),
+              action: type == DeliveryType.returning
+                  ? 'Organiser le retour'
+                  : 'Organiser la livraison',
+              onAction: () => context.go(
+                type == DeliveryType.returning
+                    ? AppRoutes.organizeReturn(borrowingId)
+                    : AppRoutes.organizeDelivery(borrowingId),
+              ),
             ),
-            UnconfirmedDelivery() => MessageBlock(
-              title: 'Livraison pas encore confirmée',
+            UnconfirmedDelivery(:final type) => MessageBlock(
+              title: type == DeliveryType.returning
+                  ? 'Retour pas encore confirmé'
+                  : 'Livraison pas encore confirmée',
               message: "L'emprunteur doit confirmer sa demande de nouveau.",
               action: 'Actualiser',
               onAction: viewModel.refresh,
@@ -108,19 +119,11 @@ class DeliveryTrackingView extends ConsumerWidget {
               ),
             ),
           ),
-          bottomNavigationBar:
-              delivery.status == DeliveryStatus.cancelled &&
-                  delivery.payerId == userId
-              ? BottomActions(
-                  children: [
-                    OutlinedButton(
-                      onPressed: () =>
-                          context.go(AppRoutes.borrowing(borrowingId)),
-                      child: const Text("Voir l'emprunt"),
-                    ),
-                  ],
-                )
-              : null,
+          bottomNavigationBar: _Actions(
+            delivery,
+            deliveryKey: (borrowingId: borrowingId, id: id),
+            isPayer: delivery.payerId == userId,
+          ),
         );
       },
     );
@@ -140,7 +143,7 @@ List<ProgressStep> _steps(Delivery delivery) {
   ];
   return [
     (
-      label: 'Livraison demandée',
+      label: delivery.isReturn ? 'Retour demandé' : 'Livraison demandée',
       time: formatDayAndTime(delivery.createdAt),
       state: StepProgress.done,
     ),
@@ -212,12 +215,27 @@ class _Now extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final operation = delivery.codeFor(userId);
-    if (operation != null) {
-      return DeliveryCodeCard((id: delivery.id, operation: operation));
-    }
     final isSender = delivery.senderId == userId;
     final isPayer = delivery.payerId == userId;
-    final Delivery(:recipientName, :driverName, :payerName) = delivery;
+    final Delivery(:recipientName, :driverName, :payerName, :isReturn) =
+        delivery;
+    final price = delivery.price.label;
+    if (operation != null) {
+      final code = DeliveryCodeCard((id: delivery.id, operation: operation));
+      // On a return, the borrower pays when the book leaves.
+      if (!isReturn || !isPayer) return code;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.section,
+        children: [
+          code,
+          InfoCard(
+            title: 'Préparez $price',
+            message: 'En espèces. Vous les donnez au livreur avec le livre.',
+          ),
+        ],
+      );
+    }
     final (title, message) = switch (delivery.status) {
       DeliveryStatus.pending => (
         'Un livreur doit accepter',
@@ -231,17 +249,24 @@ class _Now extends StatelessWidget {
       DeliveryStatus.pickedUp ||
       DeliveryStatus.inTransit => (
         'Vous avez remis le livre',
-        "$driverName le transporte jusqu'à $recipientName.",
+        isReturn
+            ? '$driverName le rapporte à $recipientName.'
+            : "$driverName le transporte jusqu'à $recipientName.",
       ),
-      DeliveryStatus.delivered when isPayer => (
-        'Payez ${delivery.price.label} au livreur',
+      DeliveryStatus.delivered when isPayer && !isReturn => (
+        'Payez $price au livreur',
         'En espèces. La mission se termine quand le livreur enregistre votre '
             'paiement.',
       ),
       DeliveryStatus.delivered => (
         isSender ? '$recipientName a reçu le livre' : 'Le livre est chez vous',
-        'La mission se termine quand le livreur enregistre le paiement de '
-            '$payerName.',
+        'La mission se termine quand le livreur enregistre '
+            '${isPayer ? 'votre paiement' : 'le paiement de $payerName'}.',
+      ),
+      DeliveryStatus.completed when isReturn && !isSender => (
+        'Votre livre est de retour',
+        "L'emprunt est terminé. Le livre est de nouveau disponible dans le "
+            'catalogue.',
       ),
       DeliveryStatus.completed => (
         isSender ? '$recipientName a reçu le livre' : 'Le livre est chez vous',
@@ -250,12 +275,18 @@ class _Now extends StatelessWidget {
             : "Vous n'avez plus rien à faire.",
       ),
       DeliveryStatus.failed => (
-        'La livraison a échoué',
+        isReturn ? 'Le retour a échoué' : 'La livraison a échoué',
         [
           if (delivery.failureReason case final reason?)
-            'Motif du livreur : « $reason »',
+            'Motif du livreur : « $reason »',
           'Le livre reste indisponible.',
         ].join('\n'),
+      ),
+      DeliveryStatus.cancelled when isReturn => (
+        'Retour annulé',
+        isPayer
+            ? "Vous pouvez en organiser un autre depuis l'emprunt."
+            : '$payerName peut en organiser un autre.',
       ),
       DeliveryStatus.cancelled => (
         'Livraison annulée',
@@ -323,13 +354,20 @@ class _Facts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final driver = delivery.driverName;
+    final payerName = delivery.payerName;
+    final isPaidAtPickup =
+        delivery.isReturn &&
+        delivery.status.index > DeliveryStatus.assigned.index;
     final payment = switch (delivery.status) {
       DeliveryStatus.completed => 'payés',
       DeliveryStatus.cancelled || DeliveryStatus.failed => 'non payés',
-      _ =>
+      _ when isPaidAtPickup =>
+        isPayer ? 'donnés au livreur à la collecte' : 'payés par $payerName',
+      _ when delivery.isReturn =>
         isPayer
-            ? 'à payer en espèces au livreur'
-            : 'à payer par ${delivery.payerName}',
+            ? 'à donner en espèces au livreur avec le livre'
+            : 'à payer par $payerName',
+      _ => isPayer ? 'à payer en espèces au livreur' : 'à payer par $payerName',
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -342,6 +380,81 @@ class _Facts extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+/// What the user can still do about the delivery.
+class _Actions extends ConsumerWidget {
+  const _Actions(
+    this.delivery, {
+    required this.deliveryKey,
+    required this.isPayer,
+  });
+
+  final Delivery delivery;
+  final DeliveryKey deliveryKey;
+  final bool isPayer;
+
+  Future<void> _cancel(BuildContext context, WidgetRef ref) async {
+    final viewModel = ref.read(
+      cancelDeliveryViewModelProvider(deliveryKey).notifier,
+    );
+    final isConfirmed = delivery.isReturn
+        ? await confirm(
+            context,
+            title: 'Annuler ce retour ?',
+            message:
+                'Le livre reste chez vous. Vous pourrez organiser un autre '
+                'retour.',
+            action: 'Annuler le retour',
+            cancel: 'Garder le retour',
+          )
+        : await confirm(
+            context,
+            title: 'Annuler cette livraison ?',
+            message:
+                "L'emprunt reste accepté. Vous pourrez organiser une autre "
+                'livraison.',
+            action: 'Annuler la livraison',
+            cancel: 'Garder la livraison',
+          );
+    if (isConfirmed && context.mounted) await viewModel.cancel();
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final status = ref.watch(cancelDeliveryViewModelProvider(deliveryKey));
+    final borrowingId = deliveryKey.borrowingId;
+    final action = switch (delivery.status) {
+      DeliveryStatus.pending when isPayer => TextButton(
+        onPressed: status.isSending ? null : () => _cancel(context, ref),
+        style: TextButton.styleFrom(foregroundColor: AppColors.statusError),
+        child: status.isSending
+            ? const SendingLabel('Envoi en cours')
+            : Text(
+                delivery.isReturn
+                    ? 'Annuler le retour'
+                    : 'Annuler la livraison',
+              ),
+      ),
+      DeliveryStatus.pending => null,
+      DeliveryStatus.cancelled when isPayer => OutlinedButton(
+        onPressed: () => context.go(AppRoutes.borrowing(borrowingId)),
+        child: const Text("Voir l'emprunt"),
+      ),
+      DeliveryStatus.cancelled => null,
+      // A driver has accepted.
+      _ => OutlinedButton(
+        onPressed: () => context.go(
+          AppRoutes.report(AppRoutes.delivery(borrowingId, delivery.id)),
+        ),
+        child: const Text('Signaler un problème'),
+      ),
+    };
+    if (action == null && status.message == null) {
+      return const SizedBox.shrink();
+    }
+    return BottomActions(error: status.message, children: [?action]);
   }
 }
 
