@@ -122,6 +122,8 @@ void main() {
       AppRoutes.activity,
       AppRoutes.borrowing('1'),
       AppRoutes.editProfile,
+      AppRoutes.driverApplication,
+      AppRoutes.missions,
       '/autre',
     ]) {
       container.read(appRouterProvider).go(route);

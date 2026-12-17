@@ -1,3 +1,5 @@
+import 'user.dart';
+
 enum SessionStatus {
   signedOut,
 
@@ -7,7 +9,12 @@ enum SessionStatus {
 }
 
 class Session {
-  const Session(this.status, {this.email = '', this.userId});
+  const Session(
+    this.status, {
+    this.email = '',
+    this.userId,
+    this.roles = const {},
+  });
 
   final SessionStatus status;
 
@@ -16,6 +23,11 @@ class Session {
 
   /// Null when nobody is logged in.
   final String? userId;
+
+  /// Roles of the token. A role given later needs a new login.
+  final Set<UserRole> roles;
+
+  bool get isDriver => roles.contains(UserRole.driver);
 
   bool get isSignedIn => status == SessionStatus.signedIn;
 }

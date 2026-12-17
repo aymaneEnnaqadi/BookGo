@@ -12,6 +12,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/fake_books.dart';
 import '../../support/fakes.dart';
 
 const _user = {
@@ -195,6 +196,39 @@ void main() {
     expect(storage.email, isNull);
   });
 
+  test('reconnect forgets the token but keeps the email', () async {
+    await signIn();
+
+    await accounts().reconnect();
+
+    expect(session().status, SessionStatus.signedOut);
+    expect(session().email, 'salma.bennani@example.com');
+    expect(storage.token, isNull);
+    expect(storage.email, 'salma.bennani@example.com');
+  });
+
+  test('the token gives the user and the roles', () async {
+    Future<void> start(String token) => container
+        .read(sessionRepositoryProvider.notifier)
+        .start(token: token, email: 'salma.bennani@example.com');
+
+    await start(salmaDriverToken);
+    expect(session().userId, salma.id);
+    expect(session().roles, {UserRole.member, UserRole.driver});
+    expect(session().isDriver, isTrue);
+
+    await container
+        .read(sessionRepositoryProvider.notifier)
+        .changeEmail('nouveau@example.com');
+    expect(session().isDriver, isTrue);
+
+    for (final token in [salmaToken, 'jwt', 'a.b.c', 'e30.e30.e30']) {
+      await start(token);
+      expect(session().isDriver, isFalse, reason: token);
+      expect(session().isSignedIn, isTrue, reason: token);
+    }
+  });
+
   group('restore', () {
     test('opens the saved session', () async {
       storage
@@ -203,6 +237,12 @@ void main() {
       await container.read(sessionRepositoryProvider.notifier).restore();
       expect(session().isSignedIn, isTrue);
       expect(session().email, 'salma.bennani@example.com');
+    });
+
+    test('keeps the driver space open', () async {
+      storage.token = salmaDriverToken;
+      await container.read(sessionRepositoryProvider.notifier).restore();
+      expect(session().isDriver, isTrue);
     });
 
     test('asks to log in when the storage cannot be read', () async {

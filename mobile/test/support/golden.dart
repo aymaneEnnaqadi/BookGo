@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_books.dart';
 import 'fake_borrowings.dart';
+import 'fake_drivers.dart';
 import 'fakes.dart';
 import 'pump_app.dart';
 
@@ -32,9 +33,13 @@ typedef GoldenSteps = Future<void> Function(
 void golden(
   String name, {
   bool signedIn = false,
+
+  /// Opens the driver space too.
+  bool isDriver = false,
   FakeAccountApi Function()? accounts,
   FakeBookApi Function()? books,
   FakeBorrowingApi Function()? borrowings,
+  FakeDriverApi Function()? drivers,
   FakePhotoPicker Function()? photos,
   GoldenSteps? steps,
   bool isAnimated = false,
@@ -46,10 +51,15 @@ void golden(
         api: accounts?.call(),
         books: books?.call(),
         borrowings: borrowings?.call(),
+        drivers: drivers?.call(),
         photos: photos?.call(),
         storage: FakeTokenStorage(
-          token: signedIn ? salmaToken : null,
-          email: signedIn ? salma.email : null,
+          token: isDriver
+              ? salmaDriverToken
+              : signedIn
+              ? salmaToken
+              : null,
+          email: signedIn || isDriver ? salma.email : null,
         ),
         size: size,
         textScale: scale,

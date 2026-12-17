@@ -16,6 +16,11 @@ final class Inputs {
 		return (value == null) ? null : value.strip();
 	}
 
+	/** An empty text is the same as no text. */
+	static String optionalText(String value) {
+		return (value == null || value.isBlank()) ? null : value.strip();
+	}
+
 	static String email(String value) {
 		return (value == null) ? null : value.strip().toLowerCase(Locale.ROOT);
 	}

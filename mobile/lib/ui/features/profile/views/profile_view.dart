@@ -12,9 +12,11 @@ import '../../../core/widgets/load_error.dart';
 import '../view_models/profile_view_model.dart';
 import 'profile_skeleton.dart';
 
-/// S03 - Profil. "Devenir livreur" comes with M09.
+/// S03 - Profil, the same in the member space and in the driver space.
 class ProfileView extends ConsumerWidget {
-  const ProfileView({super.key});
+  const ProfileView({super.key, this.isInDriverSpace = false});
+
+  final bool isInDriverSpace;
 
   Future<void> _logout(BuildContext context, WidgetRef ref) async {
     final viewModel = ref.read(profileViewModelProvider.notifier);
@@ -41,7 +43,12 @@ class ProfileView extends ConsumerWidget {
       body: SafeArea(
         child: switch (profile) {
           AsyncValue(isLoading: true) => const ProfileSkeleton(),
-          AsyncValue(:final value?) => _Profile(user: value, logout: logout),
+          AsyncValue(:final value?) => _Profile(
+            user: value,
+            isInDriverSpace: isInDriverSpace,
+            isDriver: ref.read(profileViewModelProvider.notifier).isDriver,
+            logout: logout,
+          ),
           AsyncValue(:final error) => CustomScrollView(
             slivers: [
               SliverFillRemaining(
@@ -74,9 +81,16 @@ class ProfileView extends ConsumerWidget {
 }
 
 class _Profile extends StatelessWidget {
-  const _Profile({required this.user, required this.logout});
+  const _Profile({
+    required this.user,
+    required this.isInDriverSpace,
+    required this.isDriver,
+    required this.logout,
+  });
 
   final User user;
+  final bool isInDriverSpace;
+  final bool isDriver;
   final Widget logout;
 
   @override
@@ -94,8 +108,31 @@ class _Profile extends StatelessWidget {
           icon: Icons.edit_outlined,
           label: 'Modifier le profil',
           trailing: Icons.chevron_right_rounded,
-          onTap: () => context.go(AppRoutes.editProfile),
+          onTap: () => context.go(
+            isInDriverSpace
+                ? AppRoutes.editDriverSpaceProfile
+                : AppRoutes.editProfile,
+          ),
         ),
+        if (isInDriverSpace)
+          ActionRow(
+            icon: Icons.swap_horiz_rounded,
+            label: "Passer à l'espace membre",
+            onTap: () => context.go(AppRoutes.home),
+          )
+        else if (isDriver)
+          ActionRow(
+            icon: Icons.swap_horiz_rounded,
+            label: "Passer à l'espace livreur",
+            onTap: () => context.go(AppRoutes.missions),
+          )
+        else
+          ActionRow(
+            icon: Icons.two_wheeler_outlined,
+            label: 'Devenir livreur',
+            trailing: Icons.chevron_right_rounded,
+            onTap: () => context.go(AppRoutes.driverApplication),
+          ),
         logout,
       ],
     );

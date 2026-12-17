@@ -85,6 +85,7 @@ class AccountApiTests {
 
 	@BeforeEach
 	void emptyDatabase() {
+		this.jdbc.update("delete from drivers");
 		this.jdbc.update("delete from user_roles");
 		this.jdbc.update("delete from users");
 	}

@@ -12,7 +12,6 @@ import com.bookgo.exception.BusinessException;
 import com.bookgo.mapper.UserMapper;
 import com.bookgo.repository.UserRepository;
 import com.bookgo.service.IUserService;
-import org.hibernate.exception.ConstraintViolationException;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -29,10 +28,14 @@ public class UserServiceImpl implements IUserService {
 
 	private final PasswordEncoder passwordEncoder;
 
-	public UserServiceImpl(UserRepository users, UserMapper mapper, PasswordEncoder passwordEncoder) {
+	private final AccountReader accounts;
+
+	public UserServiceImpl(UserRepository users, UserMapper mapper, PasswordEncoder passwordEncoder,
+			AccountReader accounts) {
 		this.users = users;
 		this.mapper = mapper;
 		this.passwordEncoder = passwordEncoder;
+		this.accounts = accounts;
 	}
 
 	@Override
@@ -54,13 +57,13 @@ public class UserServiceImpl implements IUserService {
 	@Override
 	@Transactional(readOnly = true)
 	public UserDto getProfile(UUID userId) {
-		return this.mapper.toDto(findActive(userId));
+		return this.mapper.toDto(this.accounts.findActive(userId));
 	}
 
 	@Override
 	@Transactional
 	public UserDto updateProfile(UUID userId, UpdateProfileRequest request) {
-		User user = findActive(userId);
+		User user = this.accounts.findActive(userId);
 		user.updateProfile(request.fullName(), request.email(), request.phone());
 		return this.mapper.toDto(save(user));
 	}
@@ -70,23 +73,12 @@ public class UserServiceImpl implements IUserService {
 	public InternalUserDto getInternalUser(UUID userId) {
 		return this.users.findById(userId)
 			.map(this.mapper::toInternalDto)
-			.orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, "NOT_FOUND", "Ressource introuvable."));
+			.orElseThrow(() -> AccountErrors.notFound("Ressource introuvable."));
 	}
 
 	private User create(RegisterRequest request, Role role) {
 		return save(new User(request.fullName(), request.email(), request.phone(),
 				this.passwordEncoder.encode(request.password()), role));
-	}
-
-	/** The token stays valid for hours, so the account is read again for each operation. */
-	private User findActive(UUID userId) {
-		User user = this.users.findById(userId)
-			.orElseThrow(() -> new BusinessException(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED",
-					"Votre session a expiré. Reconnectez-vous."));
-		if (!user.isActive()) {
-			throw AccountErrors.inactive("Ce compte est suspendu.");
-		}
-		return user;
 	}
 
 	/** The unique constraint decides, so two simultaneous requests cannot use the same email. */
@@ -95,8 +87,7 @@ public class UserServiceImpl implements IUserService {
 			return this.users.saveAndFlush(user);
 		}
 		catch (DataIntegrityViolationException ex) {
-			if (ex.getCause() instanceof ConstraintViolationException violation
-					&& "users_email_key".equals(violation.getConstraintName())) {
+			if (AccountErrors.violates(ex, "users_email_key")) {
 				throw new BusinessException(HttpStatus.CONFLICT, "EMAIL_ALREADY_EXISTS",
 						"Cette adresse email est déjà utilisée.");
 			}

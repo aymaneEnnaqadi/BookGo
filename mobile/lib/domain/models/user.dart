@@ -1,4 +1,14 @@
-enum UserRole { member, driver, admin }
+enum UserRole {
+  member,
+  driver,
+  admin;
+
+  /// Reads the role names of the API. Unknown names are ignored.
+  static Set<UserRole> parse(List<Object?> names) => {
+    for (final role in values)
+      if (names.contains(role.name.toUpperCase())) role,
+  };
+}
 
 class User {
   const User({

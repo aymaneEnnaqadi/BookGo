@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../domain/models/user.dart';
-import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/form_page.dart';
@@ -15,14 +14,20 @@ import 'profile_skeleton.dart';
 
 /// S03 - Modifier le profil.
 class EditProfileView extends ConsumerWidget {
-  const EditProfileView({super.key});
+  const EditProfileView({super.key, required this.profileRoute});
+
+  /// The profile of the space it was opened from.
+  final String profileRoute;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // The profile is usually loaded already. It is not when this page is
     // reloaded in a browser.
     return switch (ref.watch(profileViewModelProvider)) {
-      AsyncValue(:final value?) => _EditForm(user: value),
+      AsyncValue(:final value?) => _EditForm(
+        user: value,
+        profileRoute: profileRoute,
+      ),
       AsyncValue(isLoading: true) => Scaffold(
         appBar: AppBar(),
         body: const ProfileSkeleton(),
@@ -42,9 +47,10 @@ class EditProfileView extends ConsumerWidget {
 }
 
 class _EditForm extends ConsumerStatefulWidget {
-  const _EditForm({required this.user});
+  const _EditForm({required this.user, required this.profileRoute});
 
   final User user;
+  final String profileRoute;
 
   @override
   ConsumerState<_EditForm> createState() => _EditFormState();
@@ -68,7 +74,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     final isSaved = await ref
         .read(editProfileViewModelProvider.notifier)
         .save(fullName: _fullName.text, email: _email.text, phone: _phone.text);
-    if (isSaved && mounted) context.go(AppRoutes.profile);
+    if (isSaved && mounted) context.go(widget.profileRoute);
   }
 
   @override

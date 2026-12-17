@@ -11,9 +11,12 @@ import '../../features/books/views/catalogue_view.dart';
 import '../../features/books/views/library_view.dart';
 import '../../features/borrowings/views/borrowing_detail_view.dart';
 import '../../features/borrowings/views/borrowing_list_view.dart';
+import '../../features/driver_application/views/driver_application_view.dart';
+import '../../features/driver_application/views/driver_form_view.dart';
+import '../../features/missions/views/empty_missions_view.dart';
 import '../../features/profile/views/edit_profile_view.dart';
 import '../../features/profile/views/profile_view.dart';
-import '../widgets/member_tabs.dart';
+import '../widgets/space_tabs.dart';
 
 abstract final class AppRoutes {
   static const login = '/login';
@@ -26,6 +29,19 @@ abstract final class AppRoutes {
   static const activity = '/activity';
   static const profile = '/profile';
   static const editProfile = '/profile/edit';
+
+  /// M09.
+  static const driverApplication = '/profile/driver';
+  static const applyAgain = '/profile/driver/apply';
+
+  /// Every page of the driver space is under this address.
+  static const _driverSpace = '/driver';
+
+  /// L01, first screen of the driver space.
+  static const missions = '$_driverSpace/missions';
+  static const missionHistory = '$_driverSpace/history';
+  static const driverSpaceProfile = '$_driverSpace/profile';
+  static const editDriverSpaceProfile = '$_driverSpace/profile/edit';
 
   // The detail opens above the tab it comes from, to go back to it.
   static String catalogueBook(String id) => '$home/books/$id';
@@ -80,10 +96,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     initialLocation: AppRoutes.home,
     refreshListenable: sessionChanges,
     redirect: (context, state) {
-      final isSignedIn = ref.read(sessionRepositoryProvider).isSignedIn;
+      final session = ref.read(sessionRepositoryProvider);
+      final isSignedIn = session.isSignedIn;
       final isPublic = state.matchedLocation.startsWith(AppRoutes.login);
       if (!isSignedIn && !isPublic) return AppRoutes.login;
       if (isSignedIn && isPublic) return AppRoutes.home;
+      final path = state.matchedLocation;
+      if (path.startsWith('${AppRoutes._driverSpace}/') && !session.isDriver) {
+        return AppRoutes.home;
+      }
+      // Nothing left to ask.
+      if (path.startsWith(AppRoutes.driverApplication) && session.isDriver) {
+        return AppRoutes.profile;
+      }
       return null;
     },
     // An unknown address, typed in a browser.
@@ -100,7 +125,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => MemberTabs(shell: shell),
+        builder: (context, state, shell) => SpaceTabs.member(shell: shell),
         branches: [
           tab(AppRoutes.home, const CatalogueView(), [bookPages()]),
           tab(AppRoutes.library, const LibraryView(), [
@@ -116,8 +141,35 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ),
           ]),
           tab(AppRoutes.profile, const ProfileView(), [
-            page('edit', (_) => const EditProfileView()),
+            page(
+              'edit',
+              (_) => const EditProfileView(profileRoute: AppRoutes.profile),
+            ),
+            page(
+              'driver',
+              (_) => const DriverApplicationView(),
+              routes: [page('apply', (_) => const DriverFormView())],
+            ),
           ]),
+        ],
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => SpaceTabs.driver(shell: shell),
+        branches: [
+          tab(AppRoutes.missions, const EmptyMissionsView.available()),
+          tab(AppRoutes.missionHistory, const EmptyMissionsView.history()),
+          tab(
+            AppRoutes.driverSpaceProfile,
+            const ProfileView(isInDriverSpace: true),
+            [
+              page(
+                'edit',
+                (_) => const EditProfileView(
+                  profileRoute: AppRoutes.driverSpaceProfile,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     ],

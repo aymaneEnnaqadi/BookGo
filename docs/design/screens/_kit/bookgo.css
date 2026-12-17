@@ -76,6 +76,12 @@ body { display: flex; align-items: flex-start; gap: 40px; padding: 64px 40px 40p
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-icon); }
 .choices .chip { justify-content: center; }
 
+/* Choices with an icon, one under the other */
+.options { display: flex; flex-direction: column; gap: var(--spacing-icon); }
+.option { display: flex; align-items: center; gap: var(--spacing-inset); width: 100%; min-height: 56px; padding: var(--spacing-icon) var(--spacing-inset); background: var(--color-bg-surface); border-radius: var(--radius-card); font: var(--font-role-body); }
+.option .grow { flex: 1; min-width: 0; }
+.option[aria-checked='true'] { background: var(--color-bg-selected); }
+
 /* Forms */
 .field { display: flex; flex-direction: column; gap: var(--spacing-tight); }
 .field > label { font: var(--font-role-label); }

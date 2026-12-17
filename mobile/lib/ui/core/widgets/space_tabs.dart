@@ -1,18 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-/// Frame of the member space: the open tab, and the tab bar under it.
-class MemberTabs extends StatelessWidget {
-  const MemberTabs({super.key, required this.shell});
+typedef _Tab = (String label, IconData icon, IconData selectedIcon);
+
+/// Frame of a space: the open tab, and the tab bar under it.
+class SpaceTabs extends StatelessWidget {
+  const SpaceTabs.member({super.key, required this.shell}) : _tabs = _member;
+
+  const SpaceTabs.driver({super.key, required this.shell}) : _tabs = _driver;
 
   final StatefulNavigationShell shell;
+  final List<_Tab> _tabs;
 
-  static const _tabs = [
+  static const _member = [
     ('Accueil', Icons.home_outlined, Icons.home_rounded),
     ('Bibliothèque', Icons.menu_book_outlined, Icons.menu_book_rounded),
     ('Activité', Icons.swap_horiz_outlined, Icons.swap_horiz_rounded),
-    ('Profil', Icons.person_outlined, Icons.person_rounded),
+    _profile,
   ];
+
+  static const _driver = [
+    ('Missions', Icons.local_shipping_outlined, Icons.local_shipping_rounded),
+    ('Historique', Icons.history_outlined, Icons.history_rounded),
+    _profile,
+  ];
+
+  static const _profile = (
+    'Profil',
+    Icons.person_outlined,
+    Icons.person_rounded,
+  );
 
   @override
   Widget build(BuildContext context) {

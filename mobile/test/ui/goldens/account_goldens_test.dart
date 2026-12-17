@@ -3,10 +3,10 @@ library;
 
 import 'dart:async';
 
-import 'package:bookgo/data/models/user_model.dart';
 import 'package:bookgo/data/repositories/session_repository.dart';
 import 'package:bookgo/domain/models/app_exception.dart';
 import 'package:bookgo/ui/core/router/app_router.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -14,14 +14,6 @@ import '../../support/fake_books.dart';
 import '../../support/fakes.dart';
 import '../../support/golden.dart';
 import '../../support/pump_app.dart';
-
-const _fatima = UserModel(
-  id: '10000000-0000-4000-8000-000000000002',
-  fullName: 'Fatima-Zahra El Idrissi Benjelloun',
-  email: 'fatimazahra.elidrissi@example.com',
-  phone: '+212661234567',
-  roles: ['MEMBER'],
-);
 
 void _golden(
   String name, {
@@ -33,7 +25,7 @@ void _golden(
   name,
   signedIn: signedIn,
   accounts: () {
-    final api = FakeAccountApi()..onGetProfile = () async => _fatima;
+    final api = FakeAccountApi()..onGetProfile = () async => fatima;
     server?.call(api);
     return api;
   },
@@ -172,6 +164,12 @@ void main() {
     signedIn: true,
     steps: (tester, container) async {
       await _profile(tester, container);
+      // Below the others, out of sight with a large text.
+      await tester.scrollUntilVisible(
+        find.text('Se déconnecter'),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tapText(tester, 'Se déconnecter');
     },
   );

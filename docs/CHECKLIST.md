@@ -11,7 +11,7 @@ Chaque jalon livre une fonctionnalité complète, du backend à l'écran. On ter
 - [x] Jalon 2 — Comptes et connexion
 - [x] Jalon 3 — Livres
 - [x] Jalon 4 — Emprunts
-- [ ] Jalon 5 — Livreurs
+- [x] Jalon 5 — Livreurs
 - [ ] Jalon 6 — Demande de livraison et affectation
 - [ ] Jalon 7 — Collecte, remise et paiement
 - [ ] Jalon 8 — Retour, annulation et signalement
@@ -145,23 +145,25 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 
 ## Jalon 5 — Livreurs
 
+- [x] Décision prise : deux moyens de transport (moto ou scooter, voiture) et nouvelle candidature possible après un refus
+
 **Backend (user-service)**
-- [ ] Migration `V2__create_drivers.sql`
-- [ ] Candidature : un seul profil par compte
-- [ ] Approbation ou refus par un ADMIN ; l'approbation ajoute DRIVER et conserve MEMBER, dans la même transaction
-- [ ] Disponibilité, réservée aux livreurs approuvés et actifs
-- [ ] Endpoints internes d'éligibilité, dont la recherche par compte (`by-user`)
+- [x] Migration `V2__create_drivers.sql`
+- [x] Candidature : un seul profil par compte
+- [x] Approbation ou refus par un ADMIN ; l'approbation ajoute DRIVER et conserve MEMBER, dans la même transaction
+- [x] Disponibilité, réservée aux livreurs approuvés et actifs
+- [x] Endpoints internes d'éligibilité, dont la recherche par compte (`by-user`)
 
 **Mobile**
-- [ ] M09 — Candidature livreur et suivi de la réponse
-- [ ] Passage entre l'espace membre et l'espace livreur, et barre d'onglets livreur
+- [x] M09 — Candidature livreur et suivi de la réponse
+- [x] Passage entre l'espace membre et l'espace livreur, et barre d'onglets livreur ; les onglets Missions et Historique restent vides jusqu'à L01 (jalon 6) et L04 (jalon 7)
 
 **Vérification**
-- [ ] TEST-05 : candidature envoyée, approuvée par l'API d'administration, espace livreur accessible après reconnexion
+- [x] TEST-05 : candidature envoyée, approuvée par l'API d'administration, espace livreur accessible après reconnexion
 
 ## Jalon 6 — Demande de livraison et affectation
 
-- [ ] Décision prise : prix minimum initial et règles des codes
+- [x] Décision prise : prix minimum initial de 10,00 MAD ; codes à six chiffres, 5 essais
 
 **Backend**
 - [ ] Migrations `V1`, `V2` et `V3` de delivery-service

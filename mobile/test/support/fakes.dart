@@ -12,6 +12,15 @@ const salma = UserModel(
   roles: ['MEMBER'],
 );
 
+/// The long name and email of the mockups.
+const fatima = UserModel(
+  id: '10000000-0000-4000-8000-000000000002',
+  fullName: 'Fatima-Zahra El Idrissi Benjelloun',
+  email: 'fatimazahra.elidrissi@example.com',
+  phone: '+212661234567',
+  roles: ['MEMBER'],
+);
+
 const networkError = AppException(
   code: AppException.networkCode,
   message:

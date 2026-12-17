@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../data/repositories/account_repository.dart';
+import '../../../../data/repositories/session_repository.dart';
 import '../../../../domain/models/user.dart';
 
 final profileViewModelProvider =
@@ -14,6 +15,9 @@ final profileViewModelProvider =
 class ProfileViewModel extends AsyncNotifier<User> {
   @override
   Future<User> build() => ref.read(accountRepositoryProvider).getProfile();
+
+  /// The token opens the driver space.
+  bool get isDriver => ref.read(sessionRepositoryProvider).isDriver;
 
   void reload() => ref.invalidateSelf();
 

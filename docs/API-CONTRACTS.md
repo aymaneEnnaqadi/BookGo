@@ -50,8 +50,10 @@ PUBLIC : inscription et connexion. MEMBER : espace lecteur. DRIVER : espace livr
 |---|---|
 | UserDto | id, fullName, email, phone, roles[], status |
 | DriverDto | id, userId, vehicleType, applicationStatus, available, rejectionReason (facultatif) |
-| AdminDriverDto | DriverDto + compte du candidat (nom, email, téléphone) |
+| AdminDriverDto | DriverDto + compte du candidat : fullName, email, phone |
 | AuthDto | accessToken, tokenType, expiresInSeconds, user (UserDto) |
+
+vehicleType vaut MOTORCYCLE ou CAR. applicationStatus vaut PENDING, APPROVED ou REJECTED.
 
 Les informations de profil sont accessibles uniquement au titulaire et à l'administration autorisée.
 
@@ -72,6 +74,12 @@ Les informations de profil sont accessibles uniquement au titulaire et à l'admi
 | PATCH /admin/drivers/{id}/status | ADMIN | applicationStatus : APPROVED ou REJECTED, rejectionReason? | 200 AdminDriverDto |
 
 L'inscription crée un compte MEMBER ; role n'est pas accepté dans le corps de la requête. L'approbation livreur ajoute DRIVER. Seul un livreur approuvé et actif peut passer disponible. La déconnexion supprime le jeton côté client ; aucun refresh token n'est exigé pour le MVP. Une nouvelle connexion actualise les rôles après une approbation. Le jeton dure 3 heures, sans renouvellement ; les opérations sensibles vérifient aussi l'état actuel du compte.
+
+Candidature livreur :
+
+- Un compte a un seul profil livreur. Après un refus, POST /drivers/apply renvoie le même profil en attente (même id) et efface l'ancienne décision. Une candidature en attente ou approuvée donne 409 DRIVER_APPLICATION_EXISTS.
+- Un administrateur répond une seule fois à une candidature en attente ; une deuxième réponse donne 409 INVALID_APPLICATION_STATE. rejectionReason est facultatif (500 caractères maximum) et ignoré pour une approbation.
+- PATCH /drivers/availability vérifie le rôle DRIVER du jeton, puis relit la candidature et l'état du compte.
 
 Règles de saisie, appliquées à l'inscription et à la modification du profil :
 
@@ -303,7 +311,7 @@ Le livreur envoie POST /deliveries/{id}/verify-pickup ou verify-delivery :
 {"code":"123456"}
 ```
 
-Le format à six chiffres est une proposition à valider. Les essais sont limités ; les codes ne sont jamais inclus dans les journaux.
+Un code a six chiffres. Cinq essais sont permis par code ; les codes ne sont jamais inclus dans les journaux.
 
 Transitions autorisées :
 
@@ -365,6 +373,8 @@ Les appels répétés avec la même opération doivent être sans effet supplém
 | UNAUTHENTICATED | 401 | Jeton manquant, invalide ou expiré, ou compte inexistant |
 | ACCESS_DENIED | 403 | Rôle insuffisant pour cette ressource |
 | ACCOUNT_INACTIVE | 403 | Compte suspendu |
+| DRIVER_APPLICATION_EXISTS | 409 | Candidature déjà en attente ou approuvée |
+| INVALID_APPLICATION_STATE | 409 | Candidature qui a déjà reçu une réponse |
 | DRIVER_NOT_APPROVED | 403 | Candidature non approuvée |
 | DRIVER_UNAVAILABLE | 409 | Livreur indisponible |
 | BOOK_UNAVAILABLE | 409 | Livre déjà réservé, emprunté ou retiré du catalogue |
@@ -395,8 +405,7 @@ Les appels répétés avec la même opération doivent être sans effet supplém
 
 ## 8. Points à valider
 
-- Format, validité et nombre de tentatives des codes de vérification.
-- Valeur initiale du prix minimum.
+- Durée de validité des codes de vérification.
 - Règles du mot de passe et du téléphone (section 2.2).
 
 Les routes et DTO constituent le contrat commun de développement. Ils pourront être ajustés lors de l'implémentation, à condition de mettre à jour ce document et la documentation Swagger/OpenAPI.

@@ -107,9 +107,11 @@ Les membres peuvent :
 
 ### Candidature
 
-Le candidat renseigne ses informations personnelles, son numéro de téléphone et son type de véhicule.
+Le candidat renseigne ses informations personnelles, son numéro de téléphone et son moyen de transport : moto ou scooter, ou voiture.
 
-L'administrateur consulte la candidature et décide de l'accepter ou de la refuser.
+L'administrateur consulte la candidature et décide de l'accepter ou de la refuser. Il peut donner le motif d'un refus.
+
+Après un refus, le membre peut refaire sa candidature. Un compte garde un seul profil livreur.
 
 ### Statuts de candidature
 

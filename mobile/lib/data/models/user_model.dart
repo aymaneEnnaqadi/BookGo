@@ -29,9 +29,6 @@ class UserModel {
     fullName: fullName,
     email: email,
     phone: phone,
-    roles: {
-      for (final role in UserRole.values)
-        if (roles.contains(role.name.toUpperCase())) role,
-    },
+    roles: UserRole.parse(roles),
   );
 }

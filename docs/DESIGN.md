@@ -104,7 +104,7 @@ Dessiner d'abord pour une largeur de **360 px**, puis vérifier à 412 px.
 
 - Chaque onglet a une icône et un libellé. L'onglet actif a une icône pleine sur un fond `Primary container`.
 - Les autres écrans s'ouvrent par-dessus, avec une flèche de retour et sans barre d'onglets.
-- Un livreur approuvé reste membre. Le profil propose la ligne « Passer à l'espace livreur » ou « Passer à l'espace membre » (proposition à valider).
+- Un livreur approuvé reste membre. Le profil propose la ligne « Passer à l'espace livreur » ou « Passer à l'espace membre ».
 
 ## 6. Composants
 
@@ -324,6 +324,4 @@ Les contrats d'API actuels ne fournissent pas certaines données utiles aux écr
 
 Restent aussi à décider :
 
-- le passage entre l'espace membre et l'espace livreur depuis le profil ;
-- le pas des boutons − et + du supplément (proposition : 1 MAD) ;
-- le format du code à six chiffres, déjà signalé dans `API-CONTRACTS.md`.
+- le pas des boutons − et + du supplément (proposition : 1 MAD).

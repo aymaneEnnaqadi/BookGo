@@ -37,6 +37,9 @@ class AccountRepository {
 
   Future<void> logout() => _session.end();
 
+  /// Leads to the login, which gives a token with the current roles.
+  Future<void> reconnect() => _session.end(keepEmail: true);
+
   Future<User> getProfile() async => (await _api.getProfile()).toDomain();
 
   Future<User> updateProfile({

@@ -82,14 +82,14 @@ PK composite : (user_id, role). Les inscriptions publiques donnent MEMBER ; ADMI
 |---|---|---|
 | id | UUID | PK |
 | user_id | UUID | FK users.id, UQ |
-| vehicle_type | VARCHAR(40) | Type de véhicule |
+| vehicle_type | VARCHAR(40) | MOTORCYCLE, CAR |
 | application_status | VARCHAR(20) | PENDING, APPROVED, REJECTED |
-| available | BOOLEAN | FALSE par défaut |
+| available | BOOLEAN | FALSE par défaut ; TRUE seulement si APPROVED |
 | rejection_reason | TEXT | NULL |
 | reviewed_by | UUID | FK users.id, NULL |
 | reviewed_at | TIMESTAMPTZ | NULL |
 
-Un seul profil livreur par compte. Seul un livreur APPROVED et un compte ACTIVE peuvent devenir disponibles et accepter une nouvelle mission. L'approbation et l'ajout du rôle DRIVER se font dans une même transaction locale.
+Un seul profil livreur par compte. Une nouvelle candidature après un refus réutilise la même ligne : elle repasse à PENDING et les colonnes de la décision sont vidées. Seul un livreur APPROVED et un compte ACTIVE peuvent devenir disponibles et accepter une nouvelle mission. L'approbation et l'ajout du rôle DRIVER se font dans une même transaction locale.
 
 ## 3. Book Service — books_db
 
@@ -290,7 +290,7 @@ Un seul paiement simulé par mission. Il est initialisé à PENDING au moment de
 | Colonne | Type | Règle |
 |---|---|---|
 | id | SMALLINT | PK, CHECK id = 1 |
-| minimum_price | NUMERIC(10,2) | >= 0 |
+| minimum_price | NUMERIC(10,2) | >= 0 ; 10.00 à l'initialisation |
 | updated_by | UUID | REF users.id, NULL pour initialisation technique |
 | updated_at | TIMESTAMPTZ | Date de modification |
 
@@ -392,8 +392,7 @@ Le script d'initialisation PostgreSQL crée les trois bases, leurs propriétaire
 
 ## 9. Points à valider avant implémentation
 
-- Prix minimum initial de démonstration en MAD.
-- Politique des codes : nombre maximal de tentatives, durée de validité et traitement des blocages.
+- Politique des codes : durée de validité et traitement des blocages, après les cinq essais permis.
 - Validation des flux de récupération après échec de communication, annulation et double demande.
 
 Ce document décrit les modèles logiques et contraintes proposés. Les migrations SQL effectives et les tests de concurrence seront réalisés pendant l'implémentation.

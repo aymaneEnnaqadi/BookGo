@@ -9,9 +9,14 @@ import 'package:bookgo/domain/models/app_exception.dart';
 import 'fakes.dart';
 
 /// Token of [salma], as the server would write it.
-final salmaToken = [
+final salmaToken = tokenWithRoles(['MEMBER']);
+
+/// After her driver application was approved.
+final salmaDriverToken = tokenWithRoles(['MEMBER', 'DRIVER']);
+
+String tokenWithRoles(List<String> roles) => [
   '{"alg":"HS256"}',
-  '{"sub":"${salma.id}","roles":["MEMBER"]}',
+  jsonEncode({'sub': salma.id, 'roles': roles}),
   'signature',
 ].map((part) => base64Url.encode(utf8.encode(part))).join('.');
 
