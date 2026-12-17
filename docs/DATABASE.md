@@ -234,13 +234,16 @@ pricing_config est une configuration singleton indépendante ; son montant est c
 
 | Colonne | Type | Règle |
 |---|---|---|
-| id | UUID | PK |
+| id | UUID | PK ; Idempotency-Key de la demande, réservée auprès de Book Service |
 | borrowing_id | UUID | REF borrowings.id |
 | type | VARCHAR(20) | OUTBOUND ou RETURN |
 | sender_id | UUID | REF users.id |
 | recipient_id | UUID | REF users.id |
 | payer_id | UUID | REF users.id, emprunteur |
 | driver_id | UUID | REF drivers.id, NULL avant affectation |
+| book_title | VARCHAR(200) | Copie du titre à la confirmation |
+| sender_name, recipient_name | VARCHAR(120) | Copies des noms à la confirmation |
+| driver_name | VARCHAR(120) | Copie du nom à l'affectation, NULL avant |
 | pickup_address | TEXT | Adresse confirmée de collecte |
 | destination_address | TEXT | Adresse confirmée de remise |
 | minimum_price | NUMERIC(10,2) | Minimum applicable à la confirmation ; >= 0 |
@@ -254,7 +257,7 @@ pricing_config est une configuration singleton indépendante ; son montant est c
 
 CHECK sender_id <> recipient_id et CHECK payer_id IN (sender_id, recipient_id). Le service valide l'identité de l'emprunteur, le type de mission et les participants auprès de Book Service.
 
-Le prix et les adresses confirmés sont conservés dans la mission. Chaque mission possède son propre montant.
+CHECK driver_id renseigné sauf pour PENDING et CANCELLED. Le prix et les adresses confirmés sont conservés dans la mission. Chaque mission possède son propre montant.
 
 Un index unique partiel sur (borrowing_id, type) excluant CANCELLED empêche deux missions non annulées du même type pour un emprunt, y compris une mission terminée ou échouée. Ce choix MVP autorise uniquement une nouvelle demande après annulation autorisée avant collecte et ne permet pas un remplacement automatique après échec.
 
@@ -271,7 +274,7 @@ Un index unique partiel sur (borrowing_id, type) excluant CANCELLED empêche deu
 | used_at | TIMESTAMPTZ | NULL tant que non utilisé |
 | blocked_at | TIMESTAMPTZ | NULL tant que non bloqué |
 
-UQ (delivery_id, operation). Deux codes distincts sont générés par mission affectée. Le membre autorisé peut récupérer son code déchiffré via un endpoint protégé, mais le livreur ne peut pas consulter le code attendu. La clé de chiffrement est conservée hors base et hors Git. La validation est atomique avec la transition de statut, limite les essais (maximum proposé : 5) et refuse les codes utilisés, bloqués ou liés à une mission clôturée. La procédure de déblocage nécessite un signalement ; aucun contournement de vérification.
+UQ (delivery_id, operation). Deux codes distincts sont générés par mission affectée. Le membre autorisé peut récupérer son code déchiffré via un endpoint protégé, mais le livreur ne peut pas consulter le code attendu. La clé de chiffrement (CODES_ENCRYPTION_KEY, AES-256-GCM) est conservée hors base et hors Git. Un code reste valable jusqu'à son usage ou la fin de la mission. La validation est atomique avec la transition de statut, limite les essais (maximum proposé : 5) et refuse les codes utilisés, bloqués ou liés à une mission clôturée. La procédure de déblocage nécessite un signalement ; aucun contournement de vérification.
 
 ### 4.4 payments
 
@@ -318,17 +321,17 @@ Si delivery_id est renseigné, la mission doit appartenir au même borrowing_id.
 | Colonne | Type | Règle |
 |---|---|---|
 | id | UUID | PK, identifiant d'opération idempotente |
-| delivery_id | UUID | FK deliveries.id, NULL si création non encore finalisée |
+| delivery_id | UUID | FK deliveries.id, obligatoire |
 | event_type | VARCHAR(40) | Type d'opération |
 | payload | JSONB | Identifiants et données minimales à synchroniser |
-| status | VARCHAR(20) | PENDING ou PROCESSED |
+| status | VARCHAR(20) | PENDING, PROCESSED ou FAILED (refus définitif) |
 | attempts | INTEGER | >= 0 |
 | next_retry_at | TIMESTAMPTZ | NULL après traitement |
 | processed_at | TIMESTAMPTZ | NULL avant confirmation du service distant |
 
-Types principaux : DELIVERY_CREATED, OUTBOUND_RECEIVED, RETURN_RECEIVED, DELIVERY_CANCELLED. Une opération est enregistrée dans la même transaction locale que le changement à synchroniser. Une tâche planifiée réessaie les opérations PENDING. Book Service valide l'identifiant de la mission courante et applique uniquement les transitions attendues ; un événement répété ne réexécute pas une opération déjà effectuée.
+Types principaux : DELIVERY_CREATED, OUTBOUND_RECEIVED, RETURN_RECEIVED, DELIVERY_CANCELLED. Une opération est enregistrée dans la même transaction locale que le changement à synchroniser. Elle est envoyée aussitôt après, puis une tâche planifiée réessaie les opérations PENDING, avec une attente de 10 secondes qui double jusqu'à 5 minutes. Les opérations d'une mission partent dans l'ordre. Book Service valide l'identifiant de la mission courante et applique uniquement les transitions attendues ; un événement répété ne réexécute pas une opération déjà effectuée.
 
-Les erreurs métier définitives sont journalisées et signalées pour examen, sans réessais incessants.
+Les erreurs métier définitives passent l'opération à FAILED ; elles sont journalisées et signalées pour examen, sans réessais incessants.
 
 ## 5. Relations entre microservices
 
@@ -374,9 +377,9 @@ La réception physique et la clôture financière simulée sont distinctes : le 
 | users_db | USER_ROLES PK composite (user_id, role) ; drivers(application_status, available) |
 | books_db | books(owner_id) ; books(status, category) ; recherche simple par titre et auteur |
 | books_db | borrowings(borrower_id, status) ; borrowings(owner_id, status) ; unique partiel actif sur book_id |
-| deliveries_db | deliveries(driver_id, status) ; deliveries(status) ; index partiel unique (borrowing_id, type) hors CANCELLED |
+| deliveries_db | deliveries(driver_id, status) ; deliveries(status) ; deliveries(sender_id) ; deliveries(recipient_id) ; index partiel unique (borrowing_id, type) hors CANCELLED |
 | deliveries_db | verification_codes(delivery_id, operation) UNIQUE ; payments(delivery_id) UNIQUE |
-| deliveries_db | incidents(status) ; pending_sync(status, next_retry_at) |
+| deliveries_db | incidents(status) ; pending_sync(status, next_retry_at) ; pending_sync(delivery_id) |
 
 Pour le catalogue initial, une recherche SQL insensible à la casse suffit. Aucun moteur de recherche externe n'est nécessaire.
 
@@ -392,7 +395,7 @@ Le script d'initialisation PostgreSQL crée les trois bases, leurs propriétaire
 
 ## 9. Points à valider avant implémentation
 
-- Politique des codes : durée de validité et traitement des blocages, après les cinq essais permis.
-- Validation des flux de récupération après échec de communication, annulation et double demande.
+- Traitement des codes bloqués, après les cinq essais permis.
+- Validation des flux de récupération après une annulation.
 
 Ce document décrit les modèles logiques et contraintes proposés. Les migrations SQL effectives et les tests de concurrence seront réalisés pendant l'implémentation.

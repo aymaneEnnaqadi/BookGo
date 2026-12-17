@@ -12,7 +12,7 @@ Chaque jalon livre une fonctionnalité complète, du backend à l'écran. On ter
 - [x] Jalon 3 — Livres
 - [x] Jalon 4 — Emprunts
 - [x] Jalon 5 — Livreurs
-- [ ] Jalon 6 — Demande de livraison et affectation
+- [ ] Jalon 6 — Demande de livraison et affectation (backend terminé, écrans mobiles à faire)
 - [ ] Jalon 7 — Collecte, remise et paiement
 - [ ] Jalon 8 — Retour, annulation et signalement
 - [ ] Jalon 9 — Administration web
@@ -166,16 +166,16 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 - [x] Décision prise : prix minimum initial de 10,00 MAD ; codes à six chiffres, 5 essais
 
 **Backend**
-- [ ] Migrations `V1`, `V2` et `V3` de delivery-service
-- [ ] Consultation et modification du prix minimum
-- [ ] Book Service : `reserve-delivery` et `sync`, idempotents
-- [ ] Création d'une mission avec `Idempotency-Key`, sous l'UUID réservé ; prix figés ; prix inférieur au minimum refusé
-- [ ] `pending_sync` écrit dans la transaction locale et tâche planifiée de reprise
-- [ ] Missions disponibles sans adresse précise, refus sans effet pour les autres livreurs
-- [ ] Acceptation par mise à jour conditionnelle ; `driver_id` contient `drivers.id`
-- [ ] Deux codes chiffrés générés à l'affectation ; chaque membre ne lit que le sien, jamais le livreur ni l'administrateur
-- [ ] Test de concurrence : deux livreurs acceptent, un seul obtient la mission
-- [ ] Test de reprise : Book Service arrêté puis relancé, sans doublon
+- [x] Migrations `V1`, `V2` et `V3` de delivery-service
+- [x] Consultation et modification du prix minimum
+- [x] Book Service : `reserve-delivery` et `sync`, idempotents
+- [x] Création d'une mission avec `Idempotency-Key`, sous l'UUID réservé ; prix figés ; prix inférieur au minimum refusé
+- [x] `pending_sync` écrit dans la transaction locale et tâche planifiée de reprise
+- [x] Missions disponibles sans adresse précise, refus sans effet pour les autres livreurs
+- [x] Acceptation par mise à jour conditionnelle ; `driver_id` contient `drivers.id`
+- [x] Deux codes chiffrés générés à l'affectation ; chaque membre ne lit que le sien, jamais le livreur ni l'administrateur
+- [x] Test de concurrence : deux livreurs acceptent, un seul obtient la mission
+- [x] Test de reprise : Book Service arrêté puis relancé, sans doublon
 
 **Mobile**
 - [ ] M07 — Demande de livraison, ouverte par « Organiser la livraison » de M06
@@ -184,8 +184,8 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 - [ ] L02 — Détail de la mission
 
 **Vérification**
-- [ ] TEST-04 : un prix inférieur au minimum est refusé
-- [ ] TEST-06 : une mission n'est affectée qu'à un seul livreur
+- [ ] TEST-04 : un prix inférieur au minimum est refusé — réussi par l'API avec le vrai backend ; reste à faire avec l'application mobile
+- [ ] TEST-06 : une mission n'est affectée qu'à un seul livreur — réussi par l'API avec le vrai backend ; reste à faire avec l'application mobile
 
 ## Jalon 7 — Collecte, remise et paiement
 

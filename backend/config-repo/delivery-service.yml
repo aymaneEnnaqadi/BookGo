@@ -6,3 +6,15 @@ spring:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/deliveries_db
     username: ${DELIVERIES_DB_USER}
     password: ${DELIVERIES_DB_PASSWORD}
+
+bookgo:
+  # To call /internal/** of the other services.
+  internal-api:
+    user: ${INTERNAL_API_USER}
+    password: ${INTERNAL_API_PASSWORD}
+  codes:
+    # Encrypts the pickup and delivery codes: 32 characters or more. Changing it makes the stored codes unreadable.
+    encryption-key: ${CODES_ENCRYPTION_KEY}
+  sync:
+    # Time between two tries to send to book-service what it could not receive.
+    interval: ${SYNC_INTERVAL:10s}

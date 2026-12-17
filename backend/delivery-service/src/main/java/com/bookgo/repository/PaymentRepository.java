@@ -1,0 +1,14 @@
+package com.bookgo.repository;
+
+import java.util.UUID;
+
+import com.bookgo.entity.Payment;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PaymentRepository extends JpaRepository<Payment, UUID> {
+
+	/** Every delivery has one, created with it. */
+	Payment findByDeliveryId(UUID deliveryId);
+
+}

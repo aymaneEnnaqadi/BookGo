@@ -4,6 +4,7 @@ import jakarta.servlet.DispatcherType;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -25,6 +26,14 @@ public class SecurityConfig {
 				.denyAll()
 				.requestMatchers("/api/v1/admin/**")
 				.hasRole("ADMIN")
+				.requestMatchers("/api/v1/deliveries/available", "/api/v1/deliveries/*/accept",
+						"/api/v1/deliveries/*/refuse")
+				.hasRole("DRIVER")
+				// An administrator reads one delivery. A driver is also a member.
+				.requestMatchers(HttpMethod.GET, "/api/v1/pricing", "/api/v1/deliveries/*")
+				.hasAnyRole("MEMBER", "ADMIN")
+				.requestMatchers("/api/v1/deliveries/**")
+				.hasRole("MEMBER")
 				.anyRequest()
 				.authenticated())
 			.oauth2ResourceServer((server) -> server.jwt(Customizer.withDefaults())

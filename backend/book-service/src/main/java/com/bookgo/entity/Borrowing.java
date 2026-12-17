@@ -87,6 +87,46 @@ public class Borrowing {
 		this.status = BorrowingStatus.CANCELLED;
 	}
 
+	/** Keeps the place of a delivery that delivery-service is about to create. */
+	public void linkDelivery(DeliveryType type, UUID deliveryId) {
+		switch (type) {
+			case OUTBOUND -> this.outboundDeliveryId = deliveryId;
+			case RETURN -> this.returnDeliveryId = deliveryId;
+		}
+	}
+
+	public void unlinkDelivery(DeliveryType type) {
+		linkDelivery(type, null);
+	}
+
+	/** The borrower has the book. */
+	public void receive(Instant receivedAt) {
+		this.status = BorrowingStatus.BORROWED;
+		this.borrowedAt = receivedAt;
+		this.book.lend();
+	}
+
+	public void startReturn() {
+		this.status = BorrowingStatus.RETURNING;
+	}
+
+	public void cancelReturn() {
+		this.status = BorrowingStatus.BORROWED;
+		unlinkDelivery(DeliveryType.RETURN);
+	}
+
+	/** The owner has the book again. */
+	public void complete(Instant receivedAt) {
+		this.status = BorrowingStatus.COMPLETED;
+		this.returnedAt = receivedAt;
+		this.book.release();
+	}
+
+	/** Null when there is none, or when it was cancelled. */
+	public UUID getDeliveryId(DeliveryType type) {
+		return (type == DeliveryType.OUTBOUND) ? this.outboundDeliveryId : this.returnDeliveryId;
+	}
+
 	public boolean isOwnedBy(UUID userId) {
 		return this.ownerId.equals(userId);
 	}
@@ -117,6 +157,10 @@ public class Borrowing {
 
 	public BorrowingStatus getStatus() {
 		return this.status;
+	}
+
+	public String getOwnerPickupAddress() {
+		return this.ownerPickupAddress;
 	}
 
 	public UUID getOutboundDeliveryId() {

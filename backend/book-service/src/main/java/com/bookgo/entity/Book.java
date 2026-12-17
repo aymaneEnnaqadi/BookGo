@@ -79,6 +79,11 @@ public class Book {
 		this.status = BookStatus.RESERVED;
 	}
 
+	/** The borrower has received it. */
+	public void lend() {
+		this.status = BookStatus.BORROWED;
+	}
+
 	public void release() {
 		this.status = BookStatus.AVAILABLE;
 	}

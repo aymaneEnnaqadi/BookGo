@@ -1,6 +1,7 @@
 package com.bookgo.mapper;
 
 import com.bookgo.dto.BorrowingDto;
+import com.bookgo.dto.ReservedDeliveryDto;
 import com.bookgo.entity.Book;
 import com.bookgo.entity.Borrowing;
 
@@ -16,6 +17,13 @@ public class BorrowingMapper {
 				borrowing.getBorrowerId(), borrowing.getBorrowerName(), borrowing.getStatus(),
 				borrowing.getCreatedAt(), borrowing.getAcceptedAt(), borrowing.getBorrowedAt(),
 				borrowing.getReturnedAt(), borrowing.getOutboundDeliveryId(), borrowing.getReturnDeliveryId());
+	}
+
+	public ReservedDeliveryDto toReservedDeliveryDto(Borrowing borrowing) {
+		Book book = borrowing.getBook();
+		return new ReservedDeliveryDto(borrowing.getId(), borrowing.getStatus(), book.getTitle(),
+				borrowing.getOwnerId(), book.getOwnerName(), borrowing.getOwnerPickupAddress(),
+				borrowing.getBorrowerId(), borrowing.getBorrowerName());
 	}
 
 }

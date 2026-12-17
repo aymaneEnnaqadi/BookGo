@@ -231,20 +231,20 @@ Réponse 201 :
 |---|---|
 | PricingDto | minimumPrice, currency ("MAD"), updatedAt |
 | DeliverySummaryDto | id, type, proposedPrice, currency, pickupCityOrArea, destinationCityOrArea, status |
-| DeliveryDto | id, borrowingId, type, senderId, recipientId, payerId, driverId?, pickupAddress, destinationAddress, minimumPrice, proposedPrice, currency, status, paymentStatus, assignedAt?, pickedUpAt?, deliveredAt?, completedAt? |
+| DeliveryDto | id, borrowingId, type, bookTitle, senderId, senderName, recipientId, recipientName, payerId, driverId?, driverName?, pickupAddress, destinationAddress, minimumPrice, proposedPrice, currency, status, paymentStatus, createdAt, assignedAt?, pickedUpAt?, deliveredAt?, completedAt? |
 | CodeDto | operation, code |
 | IncidentDto | id, borrowingId, deliveryId?, category, description, status, resolution?, createdAt |
 
-DeliverySummaryDto est utilisé avant affectation : aucun code, contact ou adresse précise. Les quartiers sont facultatifs dans le résumé : ils proviennent uniquement d'une zone générale identifiable sans divulguer l'adresse précise ; sinon ils sont omis. DeliveryDto complet est réservé aux participants autorisés et à l'administration. L'administration ne reçoit pas les codes secrets.
+DeliverySummaryDto est utilisé avant affectation : aucun code, contact ou adresse précise. Les quartiers sont facultatifs dans le résumé : ils proviennent uniquement d'une zone générale identifiable sans divulguer l'adresse précise ; sinon ils sont null. Le serveur ne renvoie qu'une ville marocaine de sa liste, reconnue à la fin de l'adresse (« Agdal, Rabat » donne « Rabat »). DeliveryDto complet est réservé aux participants autorisés et à l'administration. L'administration ne reçoit pas les codes secrets.
 
 ### 4.2 Endpoints tarifaires et missions
 
 | Méthode et route | Accès | Entrée | Réponse |
 |---|---|---|---|
-| GET /pricing | MEMBER | — | 200 PricingDto |
+| GET /pricing | MEMBER ou ADMIN | — | 200 PricingDto |
 | PUT /admin/pricing | ADMIN | minimumPrice | 200 PricingDto |
 | POST /deliveries | Emprunteur | borrowingId, type, borrowerAddress, proposedPrice ; Idempotency-Key UUID | 201 DeliveryDto |
-| GET /deliveries | MEMBER / DRIVER | status?, page, size | 200 page de DeliverySummaryDto |
+| GET /deliveries | MEMBER / DRIVER | scope=member/driver?, status? (répétable), page, size | 200 page de DeliverySummaryDto |
 | GET /deliveries/available | DRIVER disponible | page, size | 200 page de DeliverySummaryDto |
 | GET /deliveries/{id} | Participant, livreur éligible ou ADMIN | — | 200 DeliveryDto ; résumé pour un livreur éligible avant affectation |
 | PATCH /deliveries/{id}/accept | DRIVER disponible | — | 200 DeliveryDto |
@@ -260,11 +260,19 @@ DeliverySummaryDto est utilisé avant affectation : aucun code, contact ou adres
 
 Type : OUTBOUND ou RETURN. Pour OUTBOUND, l'adresse propriétaire confirmée par Book Service est l'adresse de collecte ; pour RETURN, elle est l'adresse de destination. borrowerAddress forme l'autre adresse. Les participants et le payeur sont dérivés de l'emprunt par le serveur.
 
-L'Idempotency-Key identifie la demande de création ; le client réutilise le même UUID si une réponse est perdue. Le workflow réutilise l'identifiant de mission réservé auprès de Book Service ; si la clé est associée à une demande différente ou à un autre acteur, l'opération est refusée.
+borrowerAddress est obligatoire, 300 caractères maximum. bookTitle et les noms sont ceux du moment de la confirmation ou de l'affectation.
+
+L'Idempotency-Key identifie la demande de création et devient l'id de la mission ; le client réutilise le même UUID si une réponse est perdue, et reçoit alors la même mission. S'il a perdu la clé alors que l'emprunt a déjà un outboundDeliveryId (ou returnDeliveryId) dont la mission donne 404, il reprend cet identifiant comme clé : la mission réservée est alors créée. Si la clé est associée à une demande différente ou à un autre acteur, l'opération est refusée avec 409 DELIVERY_ALREADY_EXISTS.
 
 Le prix proposé doit être >= au minimum actuel lors de la confirmation ; 400 PRICE_BELOW_MINIMUM en cas contraire. Le minimum et le prix proposé sont figés dans la mission. Le livreur ne peut pas modifier le prix. Le refus ne retire pas la mission des offres des autres livreurs.
 
-En cas de synchronisation temporairement indisponible, le client ne doit pas créer une seconde mission. Il réessaie la même demande ou relit l'emprunt et sa mission.
+En cas de synchronisation temporairement indisponible, le client ne doit pas créer une seconde mission. Il réessaie la même demande ou relit l'emprunt et sa mission. Si Book Service ne répond pas avant la création, la réponse est 503 SERVICE_UNAVAILABLE ; s'il ne répond pas après, la mission est créée (201) et le serveur lui envoie l'événement plus tard.
+
+GET /deliveries va du plus récent au plus ancien. scope=member (par défaut) donne les missions que l'utilisateur envoie ou reçoit ; scope=driver donne celles qu'il transporte. GET /deliveries/available commence par la plus ancienne et ne contient pas les missions dont le livreur est l'expéditeur ou le destinataire.
+
+Créer une mission, changer le prix minimum et accepter une mission vérifient l'état du compte auprès de User Service : 403 ACCOUNT_INACTIVE si le compte est suspendu. Accepter, refuser et voir les missions disponibles exigent le rôle DRIVER dans le jeton, puis un profil approuvé (403 DRIVER_NOT_APPROVED) et disponible (409 DRIVER_UNAVAILABLE).
+
+Un participant ne peut pas transporter son propre livre : 403 ACCESS_DENIED, car il pourrait lire l'un des deux codes. Le livreur affecté qui répète son acceptation reçoit la même mission ; un autre livreur reçoit 409 DELIVERY_ALREADY_ASSIGNED. Une mission masquée donne 404.
 
 ### 4.3 Exemple : confirmer une livraison
 
@@ -280,17 +288,21 @@ Idempotency-Key: 40000000-0000-4000-8000-000000000001
 }
 ```
 
-Réponse 201 (prix illustratif, non décidé définitivement) :
+Réponse 201 :
 
 ```json
 {
   "id":"40000000-0000-4000-8000-000000000001",
   "borrowingId":"30000000-0000-4000-8000-000000000001",
   "type":"OUTBOUND",
+  "bookTitle":"Atomic Habits",
   "senderId":"10000000-0000-4000-8000-000000000002",
+  "senderName":"Youssef Amrani",
   "recipientId":"10000000-0000-4000-8000-000000000001",
+  "recipientName":"Salma Bennani",
   "payerId":"10000000-0000-4000-8000-000000000001",
   "driverId":null,
+  "driverName":null,
   "pickupAddress":"Agdal, Rabat",
   "destinationAddress":"El Menzah, Rabat",
   "minimumPrice":"10.00",
@@ -311,7 +323,9 @@ Le livreur envoie POST /deliveries/{id}/verify-pickup ou verify-delivery :
 {"code":"123456"}
 ```
 
-Un code a six chiffres. Cinq essais sont permis par code ; les codes ne sont jamais inclus dans les journaux.
+PICKUP est le code de l'expéditeur et DELIVERY celui du destinataire. L'autre participant reçoit 403 ACCESS_DENIED et toute autre personne 404. Avant l'affectation ou après un échec, la réponse est 409 INVALID_DELIVERY_STATE ; après usage, 409 CODE_ALREADY_USED.
+
+Un code reste valable jusqu'à son usage ou la fin de la mission. Il a six chiffres. Cinq essais sont permis par code ; les codes ne sont jamais inclus dans les journaux.
 
 Transitions autorisées :
 
@@ -349,8 +363,8 @@ Les appels suivants ont lieu directement entre microservices, via Eureka et un c
 | User Service | GET /internal/users/{id} | id, displayName, active, roles ; contact seulement si nécessaire et autorisé |
 | User Service | GET /internal/drivers/{id}/eligibility | driverId, userId, approved, available, accountActive |
 | User Service | GET /internal/drivers/by-user/{userId}/eligibility | Même réponse ; recherche par compte |
-| Book Service | POST /internal/borrowings/{id}/reserve-delivery | deliveryId, type, borrowerId ; participants, adresse propriétaire, statut |
-| Book Service | POST /internal/borrowings/{id}/sync | operationId, deliveryId, type, eventType, occurredAt |
+| Book Service | POST /internal/borrowings/{id}/reserve-delivery | deliveryId, type, borrowerId ; borrowingId, status, bookTitle, ownerId, ownerName, ownerAddress, borrowerId, borrowerName |
+| Book Service | POST /internal/borrowings/{id}/sync | operationId, deliveryId, type, eventType, occurredAt ; 204 |
 | Delivery Service | GET /internal/deliveries/{id} | Référence, emprunt, type, statut et dernière preuve |
 | Delivery Service | POST /internal/deliveries/{id}/cancel | Motif ; résultat idempotent, si annulation autorisée |
 
@@ -359,6 +373,8 @@ Pour le contrôle d'éligibilité lors de l'acceptation, le service résout le p
 Événements de synchronisation : DELIVERY_CREATED, OUTBOUND_RECEIVED, RETURN_RECEIVED, DELIVERY_CANCELLED. Book Service vérifie l'identité de la mission réservée et la transition attendue avant de confirmer l'opération.
 
 Les appels répétés avec la même opération doivent être sans effet supplémentaire. Delivery Service conserve les opérations non synchronisées et procède à des réessais. Un conflit métier définitif est signalé plutôt que réessayé indéfiniment.
+
+reserve-delivery répété avec le même deliveryId donne la même réponse ; un autre deliveryId reçoit 409 DELIVERY_ALREADY_EXISTS. Un emprunt qui n'est pas au bon moment (ACCEPTED pour OUTBOUND, BORROWED pour RETURN) donne 409 INVALID_BORROWING_STATE.
 
 ## 6. Codes d'erreur métier principaux
 
@@ -405,7 +421,6 @@ Les appels répétés avec la même opération doivent être sans effet supplém
 
 ## 8. Points à valider
 
-- Durée de validité des codes de vérification.
 - Règles du mot de passe et du téléphone (section 2.2).
 
 Les routes et DTO constituent le contrat commun de développement. Ils pourront être ajustés lors de l'implémentation, à condition de mettre à jour ce document et la documentation Swagger/OpenAPI.

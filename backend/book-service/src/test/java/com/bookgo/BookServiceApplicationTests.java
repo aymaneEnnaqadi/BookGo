@@ -79,12 +79,15 @@ class BookServiceApplicationTests {
 	@Test
 	void memberReachesNeitherTheAdministrationNorTheInternalRoutes() {
 		String member = token(SECRET, Instant.now().plus(Duration.ofHours(3)));
-		for (String path : List.of("/api/v1/admin/unknown", "/internal/unknown")) {
-			ResponseEntity<String> response = get(path, member);
 
-			assertThat(response.getStatusCode().value()).isEqualTo(403);
-			assertThat(response.getBody()).contains("\"code\":\"ACCESS_DENIED\"");
-		}
+		ResponseEntity<String> administration = get("/api/v1/admin/unknown", member);
+		assertThat(administration.getStatusCode().value()).isEqualTo(403);
+		assertThat(administration.getBody()).contains("\"code\":\"ACCESS_DENIED\"");
+
+		// A user token proves nothing there.
+		ResponseEntity<String> internal = get("/internal/unknown", member);
+		assertThat(internal.getStatusCode().value()).isEqualTo(401);
+		assertThat(internal.getBody()).contains("\"code\":\"UNAUTHENTICATED\"");
 	}
 
 	@Test

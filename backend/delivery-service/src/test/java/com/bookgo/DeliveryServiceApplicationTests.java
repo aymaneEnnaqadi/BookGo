@@ -11,15 +11,11 @@ import java.util.List;
 import javax.crypto.spec.SecretKeySpec;
 
 import org.junit.jupiter.api.Test;
-import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
-import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -30,7 +26,7 @@ import org.springframework.web.client.RestClient;
 
 /** Starts the whole service on a real PostgreSQL, without a config server or Eureka. */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
-@Import(DeliveryServiceApplicationTests.Database.class)
+@Import(TestDatabase.class)
 class DeliveryServiceApplicationTests {
 
 	/** The same as in src/test/resources/application.yml. */
@@ -122,17 +118,6 @@ class DeliveryServiceApplicationTests {
 			.build()
 			.encode(JwtEncoderParameters.from(claims))
 			.getTokenValue();
-	}
-
-	@TestConfiguration(proxyBeanMethods = false)
-	static class Database {
-
-		@Bean
-		@ServiceConnection
-		PostgreSQLContainer postgres() {
-			return new PostgreSQLContainer("postgres:18.7");
-		}
-
 	}
 
 }

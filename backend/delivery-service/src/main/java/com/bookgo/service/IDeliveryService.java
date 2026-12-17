@@ -1,0 +1,34 @@
+package com.bookgo.service;
+
+import java.util.Set;
+import java.util.UUID;
+
+import com.bookgo.dto.DeliveryDto;
+import com.bookgo.dto.DeliveryRequest;
+import com.bookgo.dto.DeliverySummaryDto;
+import com.bookgo.dto.DeliveryView;
+import com.bookgo.dto.PageDto;
+import com.bookgo.entity.DeliveryScope;
+import com.bookgo.entity.DeliveryStatus;
+
+public interface IDeliveryService {
+
+	/** The delivery takes the id chosen by the client, so the same request sent twice gives one delivery. */
+	DeliveryDto create(UUID userId, UUID deliveryId, DeliveryRequest request);
+
+	/** The deliveries of the user, the newest first. A null status means all of them. */
+	PageDto<DeliverySummaryDto> search(UUID userId, DeliveryScope scope, Set<DeliveryStatus> statuses, int page,
+			int size);
+
+	/** Complete for its participants, its driver and an administrator, and a summary for a driver who can accept it. */
+	DeliveryView getDelivery(UUID userId, boolean isAdmin, boolean isDriver, UUID deliveryId);
+
+	PageDto<DeliverySummaryDto> findAvailable(UUID userId, int page, int size);
+
+	/** Only one driver can succeed. */
+	DeliveryDto accept(UUID userId, UUID deliveryId);
+
+	/** Changes nothing: the delivery stays available to the other drivers. */
+	void refuse(UUID userId, UUID deliveryId);
+
+}

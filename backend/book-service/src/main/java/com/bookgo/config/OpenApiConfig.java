@@ -18,7 +18,8 @@ public class OpenApiConfig {
 			.description("Livres, emprunts et couvertures")
 			.version("v1"))
 			.components(new Components()
-				.addSecuritySchemes("token", new SecurityScheme().type(Type.HTTP).scheme("bearer").bearerFormat("JWT")))
+				.addSecuritySchemes("token", new SecurityScheme().type(Type.HTTP).scheme("bearer").bearerFormat("JWT"))
+				.addSecuritySchemes("service", new SecurityScheme().type(Type.HTTP).scheme("basic")))
 			.addSecurityItem(new SecurityRequirement().addList("token"));
 	}
 

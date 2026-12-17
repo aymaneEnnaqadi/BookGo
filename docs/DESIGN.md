@@ -315,13 +315,8 @@ Ordre conseillé, qui suit le parcours principal : S01, M01, M02, M05, M06, M07,
 
 ## 11. Points à valider
 
-Les contrats d'API actuels ne fournissent pas certaines données utiles aux écrans :
+Le nom du livreur (M08) et le titre du livre (L03) sont dans DeliveryDto depuis le jalon 6.
 
-| Écran | Donnée manquante | Conséquence |
-|---|---|---|
-| M08 | Nom du livreur | L'écran peut seulement indiquer « Livreur affecté » |
-| L03 | Titre du livre | Le livreur ne peut pas vérifier quel livre il collecte |
-
-Restent aussi à décider :
+Reste à décider :
 
 - le pas des boutons − et + du supplément (proposition : 1 MAD).
