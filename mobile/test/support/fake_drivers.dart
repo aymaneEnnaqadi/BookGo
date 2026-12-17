@@ -12,6 +12,12 @@ const approvedDriver = DriverModel(
   applicationStatus: 'APPROVED',
 );
 
+const availableDriver = DriverModel(
+  vehicleType: 'MOTORCYCLE',
+  applicationStatus: 'APPROVED',
+  available: true,
+);
+
 const rejectedDriver = DriverModel(
   vehicleType: 'MOTORCYCLE',
   applicationStatus: 'REJECTED',
@@ -32,6 +38,7 @@ class FakeDriverApi implements DriverApi {
 
   Future<void> Function() beforeGet = () async {};
   Future<void> Function() beforeApply = () async {};
+  Future<void> Function() beforeSetAvailable = () async {};
 
   @override
   Future<DriverModel> getOwnProfile() async {
@@ -58,5 +65,12 @@ class FakeDriverApi implements DriverApi {
       vehicleType: vehicleType,
       applicationStatus: 'PENDING',
     );
+  }
+
+  @override
+  Future<DriverModel> setAvailable({required bool isAvailable}) async {
+    calls.add('setAvailable $isAvailable');
+    await beforeSetAvailable();
+    return driver = isAvailable ? availableDriver : approvedDriver;
   }
 }

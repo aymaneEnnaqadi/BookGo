@@ -42,6 +42,7 @@ void main() {
     expect(server.request.path, '/drivers/me');
     expect(profile.vehicleType, VehicleType.car);
     expect(profile.status, ApplicationStatus.rejected);
+    expect(profile.isAvailable, isFalse);
     expect(profile.rejectionReason, 'Numéro injoignable.');
   });
 
@@ -81,6 +82,15 @@ void main() {
     expect(server.request.data, {'vehicleType': 'MOTORCYCLE'});
     expect(profile.status, ApplicationStatus.pending);
     expect(profile.rejectionReason, isNull);
+  });
+
+  test('the availability kept by the server is returned', () async {
+    server.answer = {..._driver, 'available': true};
+
+    expect(await drivers.setAvailable(isAvailable: true), isTrue);
+    expect(server.request.method, 'PATCH');
+    expect(server.request.path, '/drivers/availability');
+    expect(server.request.data, {'available': true});
   });
 
   test('an application already sent is returned', () async {

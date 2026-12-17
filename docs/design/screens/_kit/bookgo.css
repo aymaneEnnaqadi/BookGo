@@ -152,3 +152,34 @@ body { display: flex; align-items: flex-start; gap: 40px; padding: 64px 40px 40p
 
 /* Sending: <button class="btn btn-primary" disabled><i class="spinner"></i>Envoi en cours</button> */
 .spinner { width: 20px; height: 20px; flex: none; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; }
+
+/* On or off (L01): <button class="switch-row" role="switch" aria-checked="true"><span class="grow">…</span><i class="switch"></i></button> */
+.switch-row { display: flex; align-items: center; gap: var(--spacing-inset); width: 100%; min-height: 56px; }
+.switch-row .grow { flex: 1; min-width: 0; }
+.switch { position: relative; width: 52px; height: 32px; flex: none; border: 2px solid var(--color-text-secondary); border-radius: 16px; }
+.switch::before { content: ''; position: absolute; top: 6px; left: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-text-secondary); }
+[aria-checked='true'] > .switch { border-color: var(--color-text-primary); background: var(--color-text-primary); }
+[aria-checked='true'] > .switch::before { top: 2px; left: 22px; width: 24px; height: 24px; background: var(--color-bg-app); }
+[disabled] > .switch { opacity: .4; }
+
+/* From one place to another (M07, M08, L02): <ol class="route"><li>…</li><li>…</li></ol> */
+.route { list-style: none; padding: 0; display: flex; flex-direction: column; }
+.route li { position: relative; padding: 0 0 var(--spacing-section) var(--spacing-group); }
+.route li:last-child { padding-bottom: 0; }
+.route li::before { content: ''; position: absolute; left: 4px; top: 6px; width: 12px; height: 12px; border: 2px solid var(--color-text-primary); border-radius: 50%; }
+.route li > .field > label { color: inherit; }
+.route li:last-child::before { background: var(--color-text-primary); }
+.route li:not(:last-child)::after { content: ''; position: absolute; left: 9px; top: 22px; bottom: -2px; width: 2px; background: var(--color-text-secondary); opacity: .4; }
+
+/* Amounts (M07): <div class="amount"><span>Prix minimum</span><span>10,00 MAD</span></div> */
+.amount { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-tight) var(--spacing-list); }
+.stepper { display: inline-flex; align-items: center; gap: var(--spacing-tight); }
+.stepper .iconbtn { border-radius: 50%; background: var(--color-bg-surface); }
+.stepper .iconbtn[disabled] { color: var(--color-text-secondary); opacity: .4; }
+.stepper output { min-width: 88px; text-align: center; white-space: nowrap; }
+
+/* Mission in a list (L01): the whole card opens it */
+.mission { display: flex; align-items: center; gap: var(--spacing-list); }
+.mission > .grow { flex: 1; min-width: 0; }
+.zones { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--spacing-icon); }
+.zones .icon { font-size: 18px; width: 18px; height: 18px; color: var(--color-text-secondary); }

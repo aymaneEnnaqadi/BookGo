@@ -7,13 +7,93 @@
 </head>
 <body>
 
-<!-- Jalon 5 : état vide seulement. La disponibilité et les missions arrivent au jalon 6. -->
+<section class="screen" data-state="normal">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Missions</h1>
+    <div class="tight"><button class="switch-row" role="switch" aria-checked="true"><span class="grow tight"><span class="title">Disponible</span><span class="supporting">Vous voyez les missions proposées.</span></span><i class="switch"></i></button></div>
+    <section class="section"><h2 class="title">Missions proposées</h2><a class="card mission" href="#"><div class="grow tight"><p class="title">15,00&nbsp;MAD</p><p class="body zones"><span>Fès</span><i class="icon i-arrow_forward_rounded" aria-label="vers"></i><span>Rabat</span></p><p class="supporting">Livraison</p></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a><a class="card mission" href="#"><div class="grow tight"><p class="title">10,00&nbsp;MAD</p><p class="body zones"><span>Casablanca</span><i class="icon i-arrow_forward_rounded" aria-label="vers"></i><span>Mohammédia</span></p><p class="supporting">Retour</p></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a><a class="card mission" href="#"><div class="grow tight"><p class="title">22,00&nbsp;MAD</p><p class="body">Vers Béni Mellal</p><p class="supporting">Livraison</p></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a><a class="card mission" href="#"><div class="grow tight"><p class="title">12,00&nbsp;MAD</p><p class="supporting">Livraison</p></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a></section>
+  </main>
+  <nav class="tabs"><a class="tab" aria-current="page" href="#"><i class="icon i-local_shipping_rounded" aria-hidden="true"></i>Missions</a><a class="tab" href="#"><i class="icon i-history_outlined" aria-hidden="true"></i>Historique</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="mission-en-cours">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Missions</h1>
+    <div class="tight"><button class="switch-row" role="switch" aria-checked="true"><span class="grow tight"><span class="title">Disponible</span><span class="supporting">Vous voyez les missions proposées.</span></span><i class="switch"></i></button></div>
+    <section class="section"><h2 class="title">À faire maintenant</h2><a class="card mission" href="#"><div class="grow tight"><p class="title">18,00&nbsp;MAD</p><p class="body zones"><span>Meknès</span><i class="icon i-arrow_forward_rounded" aria-label="vers"></i><span>Fès</span></p><span class="status s-progress">Livreur affecté</span></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a></section>
+    <section class="section"><h2 class="title">Missions proposées</h2><a class="card mission" href="#"><div class="grow tight"><p class="title">15,00&nbsp;MAD</p><p class="body zones"><span>Fès</span><i class="icon i-arrow_forward_rounded" aria-label="vers"></i><span>Rabat</span></p><p class="supporting">Livraison</p></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a><a class="card mission" href="#"><div class="grow tight"><p class="title">10,00&nbsp;MAD</p><p class="body zones"><span>Casablanca</span><i class="icon i-arrow_forward_rounded" aria-label="vers"></i><span>Mohammédia</span></p><p class="supporting">Retour</p></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a><a class="card mission" href="#"><div class="grow tight"><p class="title">22,00&nbsp;MAD</p><p class="body">Vers Béni Mellal</p><p class="supporting">Livraison</p></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a><a class="card mission" href="#"><div class="grow tight"><p class="title">12,00&nbsp;MAD</p><p class="supporting">Livraison</p></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a></section>
+  </main>
+  <nav class="tabs"><a class="tab" aria-current="page" href="#"><i class="icon i-local_shipping_rounded" aria-hidden="true"></i>Missions</a><a class="tab" href="#"><i class="icon i-history_outlined" aria-hidden="true"></i>Historique</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="indisponible">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Missions</h1>
+    <div class="tight"><button class="switch-row" role="switch" aria-checked="false"><span class="grow tight"><span class="title">Disponible</span><span class="supporting">Aucune mission ne vous est proposée.</span></span><i class="switch"></i></button></div>
+    <div class="center"><div class="tight"><h2 class="title">Vous êtes indisponible</h2><p class="supporting">Passez disponible pour voir les missions.</p></div></div>
+  </main>
+  <nav class="tabs"><a class="tab" aria-current="page" href="#"><i class="icon i-local_shipping_rounded" aria-hidden="true"></i>Missions</a><a class="tab" href="#"><i class="icon i-history_outlined" aria-hidden="true"></i>Historique</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="indisponible-mission-en-cours">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Missions</h1>
+    <div class="tight"><button class="switch-row" role="switch" aria-checked="false"><span class="grow tight"><span class="title">Disponible</span><span class="supporting">Aucune mission ne vous est proposée.</span></span><i class="switch"></i></button></div>
+    <section class="section"><h2 class="title">À faire maintenant</h2><a class="card mission" href="#"><div class="grow tight"><p class="title">18,00&nbsp;MAD</p><p class="body zones"><span>Meknès</span><i class="icon i-arrow_forward_rounded" aria-label="vers"></i><span>Fès</span></p><span class="status s-progress">Livreur affecté</span></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a></section>
+    <div class="center"><div class="tight"><h2 class="title">Vous êtes indisponible</h2><p class="supporting">Passez disponible pour voir les missions.</p></div></div>
+  </main>
+  <nav class="tabs"><a class="tab" aria-current="page" href="#"><i class="icon i-local_shipping_rounded" aria-hidden="true"></i>Missions</a><a class="tab" href="#"><i class="icon i-history_outlined" aria-hidden="true"></i>Historique</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
 
 <section class="screen" data-state="vide">
   <div class="statusbar"></div>
   <main class="content">
     <h1 class="headline">Missions</h1>
-    <div class="center"><div class="tight"><h2 class="title">Aucune mission</h2><p class="supporting">Les livraisons à faire s’afficheront ici.</p></div></div>
+    <div class="tight"><button class="switch-row" role="switch" aria-checked="true"><span class="grow tight"><span class="title">Disponible</span><span class="supporting">Vous voyez les missions proposées.</span></span><i class="switch"></i></button></div>
+    <div class="center"><div class="tight"><h2 class="title">Aucune mission pour le moment</h2><p class="supporting">Les livraisons à faire s’afficheront ici.</p></div><button class="btn btn-secondary">Actualiser</button></div>
+  </main>
+  <nav class="tabs"><a class="tab" aria-current="page" href="#"><i class="icon i-local_shipping_rounded" aria-hidden="true"></i>Missions</a><a class="tab" href="#"><i class="icon i-history_outlined" aria-hidden="true"></i>Historique</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="changement-en-cours">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Missions</h1>
+    <div class="tight"><button class="switch-row" role="switch" aria-checked="true" disabled><span class="grow tight"><span class="title">Disponible</span><span class="supporting">Vous voyez les missions proposées.</span></span><i class="switch"></i></button></div>
+    <section class="section"><h2 class="title">Missions proposées</h2><a class="card mission" href="#"><div class="grow tight"><p class="title">15,00&nbsp;MAD</p><p class="body zones"><span>Fès</span><i class="icon i-arrow_forward_rounded" aria-label="vers"></i><span>Rabat</span></p><p class="supporting">Livraison</p></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a><a class="card mission" href="#"><div class="grow tight"><p class="title">10,00&nbsp;MAD</p><p class="body zones"><span>Casablanca</span><i class="icon i-arrow_forward_rounded" aria-label="vers"></i><span>Mohammédia</span></p><p class="supporting">Retour</p></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a><a class="card mission" href="#"><div class="grow tight"><p class="title">22,00&nbsp;MAD</p><p class="body">Vers Béni Mellal</p><p class="supporting">Livraison</p></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a><a class="card mission" href="#"><div class="grow tight"><p class="title">12,00&nbsp;MAD</p><p class="supporting">Livraison</p></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a></section>
+  </main>
+  <nav class="tabs"><a class="tab" aria-current="page" href="#"><i class="icon i-local_shipping_rounded" aria-hidden="true"></i>Missions</a><a class="tab" href="#"><i class="icon i-history_outlined" aria-hidden="true"></i>Historique</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="erreur-disponibilite">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Missions</h1>
+    <div class="tight"><button class="switch-row" role="switch" aria-checked="false"><span class="grow tight"><span class="title">Disponible</span><span class="supporting">Aucune mission ne vous est proposée.</span></span><i class="switch"></i></button><p class="error" role="alert" style="margin-bottom:12px"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Votre disponibilité n’a pas changé. Vérifiez votre réseau, puis réessayez.</span></p></div>
+    <div class="center"><div class="tight"><h2 class="title">Vous êtes indisponible</h2><p class="supporting">Passez disponible pour voir les missions.</p></div></div>
+  </main>
+  <nav class="tabs"><a class="tab" aria-current="page" href="#"><i class="icon i-local_shipping_rounded" aria-hidden="true"></i>Missions</a><a class="tab" href="#"><i class="icon i-history_outlined" aria-hidden="true"></i>Historique</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="chargement">
+  <div class="statusbar"></div>
+  <main class="content" aria-busy="true">
+    <h1 class="headline">Missions</h1>
+    <span class="skel" style="width:100%;height:56px"></span>
+    <div class="stack"><span class="skel" style="width:60%;height:28px"></span><span class="skel" style="height:108px;border-radius:12px"></span><span class="skel" style="height:108px;border-radius:12px"></span><span class="skel" style="height:108px;border-radius:12px"></span></div>
+  </main>
+  <nav class="tabs"><a class="tab" aria-current="page" href="#"><i class="icon i-local_shipping_rounded" aria-hidden="true"></i>Missions</a><a class="tab" href="#"><i class="icon i-history_outlined" aria-hidden="true"></i>Historique</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="erreur">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Missions</h1>
+    <div class="center"><div class="tight"><h2 class="title">Connexion impossible</h2><p class="supporting">Vérifiez votre réseau, puis réessayez.</p></div><button class="btn btn-secondary">Réessayer</button></div>
   </main>
   <nav class="tabs"><a class="tab" aria-current="page" href="#"><i class="icon i-local_shipping_rounded" aria-hidden="true"></i>Missions</a><a class="tab" href="#"><i class="icon i-history_outlined" aria-hidden="true"></i>Historique</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
 </section>

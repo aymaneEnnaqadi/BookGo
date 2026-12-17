@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../data/repositories/book_repository.dart';
@@ -56,22 +54,12 @@ class BorrowingListViewModel extends PagedListViewModel<Borrowing> {
   get changes => [borrowingChangesProvider, bookChangesProvider];
 
   @override
-  Future<PagedList<Borrowing>> build() async {
+  bool get reloadsOnReturn => true;
+
+  @override
+  Future<PagedList<Borrowing>> build() {
     _filter = ref.watch(borrowingFilterProvider);
-    // The list is paused while the user is on another screen. Other members
-    // may have answered in the meantime.
-    var isLoaded = false;
-    ref.onResume(
-      () => scheduleMicrotask(() {
-        // Opening the screen for the first time also resumes the list.
-        if (isLoaded && ref.mounted) ref.invalidateSelf();
-      }),
-    );
-    try {
-      return await super.build();
-    } finally {
-      isLoaded = true;
-    }
+    return super.build();
   }
 
   @override

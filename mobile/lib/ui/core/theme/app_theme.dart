@@ -123,6 +123,19 @@ ThemeData buildAppTheme() {
         (states) => AppTextStyles.label.copyWith(color: _tabColor(states)),
       ),
     ),
+    switchTheme: SwitchThemeData(
+      trackColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? _switchColor(states)
+            : AppColors.bgApp,
+      ),
+      thumbColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? AppColors.bgApp
+            : _switchColor(states),
+      ),
+      trackOutlineColor: WidgetStateProperty.resolveWith(_switchColor),
+    ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: AppColors.textPrimary,
       contentTextStyle: AppTextStyles.supporting.copyWith(
@@ -131,6 +144,15 @@ ThemeData buildAppTheme() {
       behavior: SnackBarBehavior.floating,
     ),
   );
+}
+
+Color _switchColor(Set<WidgetState> states) {
+  final color = states.contains(WidgetState.selected)
+      ? AppColors.textPrimary
+      : AppColors.textSecondary;
+  return states.contains(WidgetState.disabled)
+      ? color.withValues(alpha: 0.4)
+      : color;
 }
 
 Color _tabColor(Set<WidgetState> states) =>

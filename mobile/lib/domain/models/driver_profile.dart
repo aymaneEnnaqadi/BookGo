@@ -24,11 +24,15 @@ class DriverProfile {
   const DriverProfile({
     required this.vehicleType,
     required this.status,
+    required this.isAvailable,
     required this.rejectionReason,
   });
 
   final VehicleType vehicleType;
   final ApplicationStatus status;
+
+  /// The driver wants to receive missions.
+  final bool isAvailable;
 
   /// Null unless an administrator gave one.
   final String? rejectionReason;

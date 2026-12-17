@@ -7,7 +7,7 @@ import '../widgets/error_line.dart';
 import '../widgets/load_error.dart';
 import 'paged_list_view_model.dart';
 
-/// Common layout of M01, M03 and M05: a title, then a list that loads while the
+/// Common layout of M01, M03, M05 and L01: a title, then a list that loads while the
 /// user scrolls.
 class PagedListPage<T> extends StatelessWidget {
   const PagedListPage({
@@ -20,6 +20,7 @@ class PagedListPage<T> extends StatelessWidget {
     required this.empty,
     required this.rowCount,
     required this.rowBuilder,
+    this.rowGap = AppSpacing.section,
     this.bottom,
   });
 
@@ -33,6 +34,9 @@ class PagedListPage<T> extends StatelessWidget {
   final Widget empty;
   final int Function(PagedList<T> list) rowCount;
   final Widget Function(PagedList<T> list, int index) rowBuilder;
+
+  /// Space between two rows.
+  final double rowGap;
 
   /// Button above the tab bar.
   final Widget? bottom;
@@ -88,7 +92,7 @@ class PagedListPage<T> extends StatelessWidget {
                         : SliverList.separated(
                             itemCount: rowCount(list) + 1,
                             separatorBuilder: (_, _) =>
-                                const SizedBox(height: AppSpacing.section),
+                                SizedBox(height: rowGap),
                             itemBuilder: (_, index) => index < rowCount(list)
                                 ? rowBuilder(list, index)
                                 : _ListEnd(

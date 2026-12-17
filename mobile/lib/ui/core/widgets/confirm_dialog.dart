@@ -13,7 +13,60 @@ Future<bool> confirm(
 }) async {
   final isConfirmed = await showDialog<bool>(
     context: context,
-    builder: (context) => Dialog(
+    builder: (context) => _MessageDialog(
+      title: title,
+      message: message,
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, true),
+          style: TextButton.styleFrom(foregroundColor: AppColors.statusError),
+          child: Text(action, textAlign: TextAlign.center),
+        ),
+        OutlinedButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(cancel, textAlign: TextAlign.center),
+        ),
+      ],
+    ),
+  );
+  return isConfirmed ?? false;
+}
+
+/// Says that an action is not possible any more. Completes when the user has
+/// closed the message.
+Future<void> showNotice(
+  BuildContext context, {
+  required String title,
+  required String message,
+  required String action,
+}) => showDialog<void>(
+  context: context,
+  builder: (context) => _MessageDialog(
+    title: title,
+    message: message,
+    actions: [
+      OutlinedButton(
+        onPressed: () => Navigator.pop(context),
+        child: Text(action, textAlign: TextAlign.center),
+      ),
+    ],
+  ),
+);
+
+class _MessageDialog extends StatelessWidget {
+  const _MessageDialog({
+    required this.title,
+    required this.message,
+    required this.actions,
+  });
+
+  final String title;
+  final String message;
+  final List<Widget> actions;
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
       insetPadding: const EdgeInsets.all(AppSpacing.section),
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.section),
@@ -25,22 +78,14 @@ Future<bool> confirm(
             const SizedBox(height: AppSpacing.inset),
             Text(message, style: AppTextStyles.body),
             const SizedBox(height: AppSpacing.inset),
-            TextButton(
-              onPressed: () => Navigator.pop(context, true),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.statusError,
-              ),
-              child: Text(action, textAlign: TextAlign.center),
-            ),
-            const SizedBox(height: AppSpacing.list),
-            OutlinedButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: Text(cancel, textAlign: TextAlign.center),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.list,
+              children: actions,
             ),
           ],
         ),
       ),
-    ),
-  );
-  return isConfirmed ?? false;
+    );
+  }
 }

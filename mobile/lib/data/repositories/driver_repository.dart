@@ -35,4 +35,8 @@ class DriverRepository {
       return (await _api.getOwnProfile()).toDomain();
     }
   }
+
+  /// Starts or stops receiving missions. Returns what the server kept.
+  Future<bool> setAvailable({required bool isAvailable}) async =>
+      (await _api.setAvailable(isAvailable: isAvailable)).available;
 }

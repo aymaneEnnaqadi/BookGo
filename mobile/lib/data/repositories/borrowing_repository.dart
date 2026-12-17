@@ -9,13 +9,13 @@ import 'book_repository.dart';
 final borrowingRepositoryProvider = Provider<BorrowingRepository>(
   (ref) => BorrowingRepository(
     ref.watch(borrowingApiProvider),
-    onChanged: ref.read(borrowingChangesProvider.notifier)._add,
+    onChanged: ref.read(borrowingChangesProvider.notifier).announce,
     onBooksChanged: ref.read(bookChangesProvider.notifier).announce,
   ),
 );
 
-/// Changes when the user changes a borrowing, or learns that another member
-/// did. The screens that show borrowings listen to it, to load them again.
+/// Changes when the user changes a borrowing or organizes its delivery, or
+/// learns that another member did. The screens that show borrowings listen to it, to load them again.
 final borrowingChangesProvider = NotifierProvider<BorrowingChanges, int>(
   BorrowingChanges.new,
 );
@@ -24,7 +24,7 @@ class BorrowingChanges extends Notifier<int> {
   @override
   int build() => 0;
 
-  void _add() => state++;
+  void announce() => state++;
 }
 
 /// Every method throws an `AppException` on failure.

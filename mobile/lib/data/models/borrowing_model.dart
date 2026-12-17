@@ -75,7 +75,7 @@ class BorrowingModel {
     acceptedAt: _local(acceptedAt),
     borrowedAt: _local(borrowedAt),
     returnedAt: _local(returnedAt),
-    hasDelivery: outboundDeliveryId != null,
+    outboundDeliveryId: outboundDeliveryId,
   );
 
   static DateTime? _local(String? date) =>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>M08 — Suivi de livraison</title>
+<link rel="stylesheet" href="_kit/bookgo.css">
+</head>
+<body>
+
+<!-- « Annuler la livraison » et « Signaler un problème » arrivent au jalon 8. Les états à partir de la collecte arrivent au jalon 7. -->
+
+<section class="screen" data-state="emprunteur-en-attente">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Livraison depuis Youssef Amrani</p></div><span class="status s-pending">En attente d’un livreur</span></div>
+    <div class="card tight"><h2 class="title">Un livreur doit accepter</h2><p class="body">Votre code de livraison s’affichera ici ensuite.</p></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Livraison demandée</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="now"><div class="tight"><p>En attente d’un livreur</p></div></li><li><div class="tight"><p>Livre collecté</p></div></li><li><div class="tight"><p>Transport en cours</p></div></li><li><div class="tight"><p>Livre livré</p></div></li><li><div class="tight"><p>Mission terminée</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez Youssef Amrani</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li><li><div class="tight"><p class="supporting">Remise chez vous</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, à payer en espèces au livreur</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-danger">Annuler la livraison</button></div>
+</section>
+
+<section class="screen" data-state="proprietaire-en-attente">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Livraison vers Karim Alaoui</p></div><span class="status s-pending">En attente d’un livreur</span></div>
+    <div class="card tight"><h2 class="title">Un livreur doit accepter</h2><p class="body">Votre code de collecte s’affichera ici ensuite. Gardez le livre jusque-là.</p></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Livraison demandée</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="now"><div class="tight"><p>En attente d’un livreur</p></div></li><li><div class="tight"><p>Livre collecté</p></div></li><li><div class="tight"><p>Transport en cours</p></div></li><li><div class="tight"><p>Livre livré</p></div></li><li><div class="tight"><p>Mission terminée</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez vous</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li><li><div class="tight"><p class="supporting">Remise chez Karim Alaoui</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, à payer par Karim Alaoui</dd></div>
+    </dl>
+  </main>
+</section>
+
+<section class="screen" data-state="proprietaire-livreur-affecte">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Livraison vers Karim Alaoui</p></div><span class="status s-progress">Livreur affecté</span></div>
+    <div class="card"><div class="stack"><h2 class="label">Votre code de collecte</h2><p class="code" aria-label="4 8 2 9 1 5">482&nbsp;915</p><p class="body">Donnez ce code au livreur uniquement quand vous lui remettez le livre.</p></div></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Livraison demandée</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="now"><div class="tight"><p>Livreur affecté</p><p class="supporting">17 décembre, 10:40</p></div></li><li><div class="tight"><p>Livre collecté</p></div></li><li><div class="tight"><p>Transport en cours</p></div></li><li><div class="tight"><p>Livre livré</p></div></li><li><div class="tight"><p>Mission terminée</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez vous</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li><li><div class="tight"><p class="supporting">Remise chez Karim Alaoui</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Livreur</dt><dd class="body" style="margin:0">Nadia Tazi</dd></div>
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, à payer par Karim Alaoui</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-secondary">Signaler un problème</button></div>
+</section>
+
+<section class="screen" data-state="emprunteur-livreur-affecte">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Livraison depuis Youssef Amrani</p></div><span class="status s-progress">Livreur affecté</span></div>
+    <div class="card"><div class="stack"><h2 class="label">Votre code de livraison</h2><p class="code" aria-label="7 3 0 2 6 4">730&nbsp;264</p><p class="body">Donnez ce code au livreur uniquement quand vous recevez le livre.</p></div></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Livraison demandée</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="now"><div class="tight"><p>Livreur affecté</p><p class="supporting">17 décembre, 10:40</p></div></li><li><div class="tight"><p>Livre collecté</p></div></li><li><div class="tight"><p>Transport en cours</p></div></li><li><div class="tight"><p>Livre livré</p></div></li><li><div class="tight"><p>Mission terminée</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez Youssef Amrani</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li><li><div class="tight"><p class="supporting">Remise chez vous</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Livreur</dt><dd class="body" style="margin:0">Nadia Tazi</dd></div>
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, à payer en espèces au livreur</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-secondary">Signaler un problème</button></div>
+</section>
+
+<section class="screen" data-state="code-indisponible">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Livraison depuis Youssef Amrani</p></div><span class="status s-progress">Livreur affecté</span></div>
+    <div class="card"><div class="stack"><h2 class="label">Votre code de livraison</h2><p class="body">Le code n’a pas pu être chargé. Vérifiez votre réseau.</p><button class="btn btn-secondary">Réessayer</button></div></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Livraison demandée</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="now"><div class="tight"><p>Livreur affecté</p><p class="supporting">17 décembre, 10:40</p></div></li><li><div class="tight"><p>Livre collecté</p></div></li><li><div class="tight"><p>Transport en cours</p></div></li><li><div class="tight"><p>Livre livré</p></div></li><li><div class="tight"><p>Mission terminée</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez Youssef Amrani</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li><li><div class="tight"><p class="supporting">Remise chez vous</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Livreur</dt><dd class="body" style="margin:0">Nadia Tazi</dd></div>
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, à payer en espèces au livreur</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-secondary">Signaler un problème</button></div>
+</section>
+
+<section class="screen" data-state="proprietaire-transport">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Livraison vers Karim Alaoui</p></div><span class="status s-progress">Transport en cours</span></div>
+    <div class="card tight"><h2 class="title">Vous avez remis le livre</h2><p class="body">Nadia Tazi le transporte jusqu’à Karim Alaoui.</p></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Livraison demandée</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="done"><div class="tight"><p>Livreur affecté</p><p class="supporting">17 décembre, 10:40</p></div></li><li class="done"><div class="tight"><p>Livre collecté</p><p class="supporting">17 décembre, 14:05</p></div></li><li class="now"><div class="tight"><p>Transport en cours</p></div></li><li><div class="tight"><p>Livre livré</p></div></li><li><div class="tight"><p>Mission terminée</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez vous</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li><li><div class="tight"><p class="supporting">Remise chez Karim Alaoui</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Livreur</dt><dd class="body" style="margin:0">Nadia Tazi</dd></div>
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, à payer par Karim Alaoui</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-secondary">Signaler un problème</button></div>
+</section>
+
+<section class="screen" data-state="emprunteur-transport">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Livraison depuis Youssef Amrani</p></div><span class="status s-progress">Transport en cours</span></div>
+    <div class="card"><div class="stack"><h2 class="label">Votre code de livraison</h2><p class="code" aria-label="7 3 0 2 6 4">730&nbsp;264</p><p class="body">Donnez ce code au livreur uniquement quand vous recevez le livre.</p></div></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Livraison demandée</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="done"><div class="tight"><p>Livreur affecté</p><p class="supporting">17 décembre, 10:40</p></div></li><li class="done"><div class="tight"><p>Livre collecté</p><p class="supporting">17 décembre, 14:05</p></div></li><li class="now"><div class="tight"><p>Transport en cours</p></div></li><li><div class="tight"><p>Livre livré</p></div></li><li><div class="tight"><p>Mission terminée</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez Youssef Amrani</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li><li><div class="tight"><p class="supporting">Remise chez vous</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Livreur</dt><dd class="body" style="margin:0">Nadia Tazi</dd></div>
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, à payer en espèces au livreur</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-secondary">Signaler un problème</button></div>
+</section>
+
+<section class="screen" data-state="emprunteur-livre-recu">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Livraison depuis Youssef Amrani</p></div><span class="status s-progress">Livre livré</span></div>
+    <div class="card tight"><h2 class="title">Payez 15,00&nbsp;MAD au livreur</h2><p class="body">En espèces. La mission se termine quand le livreur enregistre votre paiement.</p></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Livraison demandée</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="done"><div class="tight"><p>Livreur affecté</p><p class="supporting">17 décembre, 10:40</p></div></li><li class="done"><div class="tight"><p>Livre collecté</p><p class="supporting">17 décembre, 14:05</p></div></li><li class="done"><div class="tight"><p>Transport en cours</p></div></li><li class="now"><div class="tight"><p>Livre livré</p><p class="supporting">17 décembre, 16:20</p></div></li><li><div class="tight"><p>Mission terminée</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez Youssef Amrani</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li><li><div class="tight"><p class="supporting">Remise chez vous</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Livreur</dt><dd class="body" style="margin:0">Nadia Tazi</dd></div>
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, à payer en espèces au livreur</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-secondary">Signaler un problème</button></div>
+</section>
+
+<section class="screen" data-state="terminee">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Livraison depuis Youssef Amrani</p></div><span class="status s-success">Mission terminée</span></div>
+    <div class="card tight"><h2 class="title">Le livre est chez vous</h2><p class="body">Bonne lecture&nbsp;!</p></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Livraison demandée</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="done"><div class="tight"><p>Livreur affecté</p><p class="supporting">17 décembre, 10:40</p></div></li><li class="done"><div class="tight"><p>Livre collecté</p><p class="supporting">17 décembre, 14:05</p></div></li><li class="done"><div class="tight"><p>Transport en cours</p></div></li><li class="done"><div class="tight"><p>Livre livré</p><p class="supporting">17 décembre, 16:20</p></div></li><li class="done"><div class="tight"><p>Mission terminée</p><p class="supporting">17 décembre, 16:22</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez Youssef Amrani</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li><li><div class="tight"><p class="supporting">Remise chez vous</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Livreur</dt><dd class="body" style="margin:0">Nadia Tazi</dd></div>
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, payés</dd></div>
+    </dl>
+  </main>
+</section>
+
+<section class="screen" data-state="echec">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Livraison depuis Youssef Amrani</p></div><span class="status s-error">Échec de livraison</span></div>
+    <div class="card tight"><h2 class="title">La livraison a échoué</h2><p class="body">Le livre reste réservé. Signalez le problème pour que l’équipe BookGo vous aide.</p></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Livraison demandée</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="done"><div class="tight"><p>Livreur affecté</p><p class="supporting">17 décembre, 10:40</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez Youssef Amrani</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li><li><div class="tight"><p class="supporting">Remise chez vous</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Livreur</dt><dd class="body" style="margin:0">Nadia Tazi</dd></div>
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, non payés</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-secondary">Signaler un problème</button></div>
+</section>
+
+<section class="screen" data-state="annulee">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Livraison depuis Youssef Amrani</p></div><span class="status s-neutral">Mission annulée</span></div>
+    <div class="card tight"><h2 class="title">Livraison annulée</h2><p class="body">Vous pouvez en organiser une autre depuis l’emprunt.</p></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Livraison demandée</p><p class="supporting">17 décembre, 10:12</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez Youssef Amrani</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li><li><div class="tight"><p class="supporting">Remise chez vous</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, non payés</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-secondary">Voir l’emprunt</button></div>
+</section>
+
+<section class="screen" data-state="annulation">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><div class="tight"><h1 class="title">La Boîte à merveilles</h1><p class="supporting">Livraison depuis Youssef Amrani</p></div><span class="status s-pending">En attente d’un livreur</span></div>
+    <div class="card tight"><h2 class="title">Un livreur doit accepter</h2><p class="body">Votre code de livraison s’affichera ici ensuite.</p></div>
+    <section class="section"><h2 class="title">Progression</h2><ol class="steps"><li class="done"><div class="tight"><p>Livraison demandée</p><p class="supporting">17 décembre, 10:12</p></div></li><li class="now"><div class="tight"><p>En attente d’un livreur</p></div></li><li><div class="tight"><p>Livre collecté</p></div></li><li><div class="tight"><p>Transport en cours</p></div></li><li><div class="tight"><p>Livre livré</p></div></li><li><div class="tight"><p>Mission terminée</p></div></li></ol></section>
+    <section class="section"><h2 class="title">Trajet</h2><ol class="route"><li><div class="tight"><p class="supporting">Collecte chez Youssef Amrani</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li><li><div class="tight"><p class="supporting">Remise chez vous</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li></ol></section>
+    <dl class="stack">
+      <div><dt class="supporting">Prix du transport</dt><dd class="body" style="margin:0">15,00&nbsp;MAD, à payer en espèces au livreur</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-danger">Annuler la livraison</button></div>
+  <div class="scrim centered"><div class="dialog" role="dialog" aria-label="Annuler cette livraison">
+    <h2 class="title">Annuler cette livraison&nbsp;?</h2>
+    <p class="body">L’emprunt reste accepté. Vous pourrez organiser une autre livraison.</p>
+    <div class="stack"><button class="btn btn-danger">Annuler la livraison</button><button class="btn btn-secondary">Garder la livraison</button></div>
+  </div></div>
+</section>
+
+<section class="screen" data-state="chargement">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0" aria-busy="true">
+    <div class="stack"><span class="skel" style="width:75%;height:28px"></span><span class="skel" style="width:55%;height:20px"></span><span class="skel" style="width:45%;height:20px"></span></div>
+    <span class="skel" style="height:148px;border-radius:12px"></span>
+    <div class="stack"><span class="skel" style="width:40%;height:28px"></span><span class="skel" style="width:60%;height:44px"></span><span class="skel" style="width:55%;height:24px"></span><span class="skel" style="width:50%;height:24px"></span></div>
+  </main>
+</section>
+
+<section class="screen" data-state="erreur">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="center"><div class="tight"><h2 class="title">Connexion impossible</h2><p class="supporting">Vérifiez votre réseau, puis réessayez.</p></div><button class="btn btn-secondary">Réessayer</button></div>
+  </main>
+</section>
+
+<section class="screen" data-state="introuvable">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="center"><div class="tight"><h2 class="title">Livraison introuvable</h2><p class="supporting">Elle n’existe pas, ou elle concerne d’autres membres.</p></div><button class="btn btn-secondary">Voir mes emprunts</button></div>
+  </main>
+</section>
+
+</body>
+</html>

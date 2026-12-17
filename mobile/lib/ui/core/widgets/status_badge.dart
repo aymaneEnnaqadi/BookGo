@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../domain/models/book.dart';
 import '../../../domain/models/borrowing.dart';
+import '../../../domain/models/delivery.dart';
 import '../../../domain/models/driver_profile.dart';
 import '../theme/app_tokens.dart';
 
@@ -28,6 +29,19 @@ class StatusBadge extends StatelessWidget {
         BorrowingStatus.completed => AppColors.statusSuccess,
         BorrowingStatus.rejected => AppColors.statusError,
         BorrowingStatus.cancelled => AppColors.textSecondary,
+      };
+
+  StatusBadge.delivery(DeliveryStatus status, {super.key})
+    : label = status.label,
+      color = switch (status) {
+        DeliveryStatus.pending => AppColors.statusPending,
+        DeliveryStatus.assigned ||
+        DeliveryStatus.pickedUp ||
+        DeliveryStatus.inTransit ||
+        DeliveryStatus.delivered => AppColors.statusProgress,
+        DeliveryStatus.completed => AppColors.statusSuccess,
+        DeliveryStatus.cancelled => AppColors.textSecondary,
+        DeliveryStatus.failed => AppColors.statusError,
       };
 
   StatusBadge.application(ApplicationStatus status, {super.key})

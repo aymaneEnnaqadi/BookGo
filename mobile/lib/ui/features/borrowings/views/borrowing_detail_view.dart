@@ -12,6 +12,7 @@ import '../../../core/widgets/auto_direction_text.dart';
 import '../../../core/widgets/book_cover.dart';
 import '../../../core/widgets/bottom_actions.dart';
 import '../../../core/widgets/confirm_dialog.dart';
+import '../../../core/widgets/info_card.dart';
 import '../../../core/widgets/info_line.dart';
 import '../../../core/widgets/load_error.dart';
 import '../../../core/widgets/message_block.dart';
@@ -29,7 +30,7 @@ const _padding = EdgeInsets.fromLTRB(
   AppSpacing.inset,
 );
 
-/// M06 - Détail de l'emprunt. "Organiser la livraison" comes with milestone 6.
+/// M06 - Détail de l'emprunt.
 class BorrowingDetailView extends ConsumerWidget {
   const BorrowingDetailView({super.key, required this.id});
 
@@ -163,6 +164,13 @@ class _NextStep extends StatelessWidget {
                 'Votre demande reste en attente. Elle pourra être acceptée '
                     'quand le livre sera de nouveau disponible.',
               ),
+      BorrowingStatus.accepted when borrowing.hasDelivery => (
+        'La livraison est organisée',
+        isOwner
+            ? 'Suivez-la pour voir votre code de collecte et le livreur '
+                  'affecté.'
+            : 'Suivez-la pour voir votre code de livraison et sa progression.',
+      ),
       BorrowingStatus.accepted =>
         isOwner
             ? (
@@ -198,19 +206,9 @@ class _NextStep extends StatelessWidget {
     final content = _content;
     if (content == null) return const SizedBox.shrink();
     final (title, message) = content;
-    return Card(
-      margin: const EdgeInsets.only(top: AppSpacing.section),
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.inset),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.tight,
-          children: [
-            if (title != null) Text(title, style: AppTextStyles.title),
-            Text(message, style: AppTextStyles.body),
-          ],
-        ),
-      ),
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.section),
+      child: InfoCard(title: title, message: message),
     );
   }
 }
@@ -315,13 +313,27 @@ class _Actions extends ConsumerWidget {
           onPressed: isSending ? null : () => _reject(context, ref),
           child: label('Refuser'),
         ),
-      ] else if (borrowing.isPending || borrowing.canBeReleased)
+      ] else if (borrowing.isPending || borrowing.canBeReleased) ...[
+        if (!isOwner && borrowing.canBeReleased)
+          FilledButton(
+            onPressed: isSending
+                ? null
+                : () => context.go(AppRoutes.organizeDelivery(borrowing.id)),
+            child: const Text('Organiser la livraison'),
+          ),
         TextButton(
           onPressed: isSending ? null : () => _cancel(context, ref),
           style: TextButton.styleFrom(foregroundColor: AppColors.statusError),
           child: label(
             borrowing.isPending ? 'Annuler la demande' : "Annuler l'emprunt",
           ),
+        ),
+      ] else if (borrowing.status == BorrowingStatus.accepted)
+        FilledButton(
+          onPressed: () => context.go(
+            AppRoutes.delivery(borrowing.id, borrowing.outboundDeliveryId!),
+          ),
+          child: const Text('Suivre la livraison'),
         )
       else if (!isOwner && borrowing.status == BorrowingStatus.rejected)
         OutlinedButton(

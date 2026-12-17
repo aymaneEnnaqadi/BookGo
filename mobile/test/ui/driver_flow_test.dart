@@ -144,7 +144,7 @@ void main() {
     await openTab(tester, 'Profil');
     expect(find.text('Devenir livreur'), findsNothing);
     await tap(tester, "Passer à l'espace livreur");
-    expect(find.text('Aucune mission'), findsOneWidget);
+    expect(find.text('Vous êtes indisponible'), findsOneWidget);
     expect(find.text('Bibliothèque'), findsNothing);
 
     await openTab(tester, 'Historique');

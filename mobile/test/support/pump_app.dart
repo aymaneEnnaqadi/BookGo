@@ -2,6 +2,7 @@ import 'package:bookgo/data/repositories/session_repository.dart';
 import 'package:bookgo/data/services/account_api.dart';
 import 'package:bookgo/data/services/book_api.dart';
 import 'package:bookgo/data/services/borrowing_api.dart';
+import 'package:bookgo/data/services/delivery_api.dart';
 import 'package:bookgo/data/services/driver_api.dart';
 import 'package:bookgo/data/services/photo_picker.dart';
 import 'package:bookgo/data/services/token_storage.dart';
@@ -12,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_books.dart';
 import 'fake_borrowings.dart';
+import 'fake_deliveries.dart';
 import 'fake_drivers.dart';
 import 'fakes.dart';
 
@@ -22,6 +24,7 @@ Future<ProviderContainer> pumpApp(
   FakeBookApi? books,
   FakeBorrowingApi? borrowings,
   FakeDriverApi? drivers,
+  FakeDeliveryApi? deliveries,
   FakePhotoPicker? photos,
   FakeTokenStorage? storage,
   Size size = const Size(360, 780),
@@ -33,6 +36,7 @@ Future<ProviderContainer> pumpApp(
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearAllTestValues);
 
+  borrowings ??= deliveries?.borrowings;
   final bookApi = books ?? borrowings?.books ?? FakeBookApi();
   final container = ProviderContainer(
     overrides: [
@@ -41,7 +45,10 @@ Future<ProviderContainer> pumpApp(
       borrowingApiProvider.overrideWithValue(
         borrowings ?? FakeBorrowingApi(bookApi),
       ),
-      driverApiProvider.overrideWithValue(drivers ?? FakeDriverApi()),
+      driverApiProvider.overrideWithValue(
+        drivers ?? deliveries?.drivers ?? FakeDriverApi(),
+      ),
+      deliveryApiProvider.overrideWithValue(deliveries ?? FakeDeliveryApi()),
       photoPickerProvider.overrideWithValue(photos ?? FakePhotoPicker()),
       tokenStorageProvider.overrideWithValue(storage ?? FakeTokenStorage()),
     ],

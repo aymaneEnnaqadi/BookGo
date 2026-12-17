@@ -86,6 +86,5 @@ void main() {
     isDriver: true,
     route: AppRoutes.driverSpaceProfile,
   );
-  _golden('L01-vide', isDriver: true, route: AppRoutes.missions);
   _golden('L04-vide', isDriver: true, route: AppRoutes.missionHistory);
 }

@@ -181,6 +181,30 @@ class FakeBorrowingApi implements BorrowingApi {
     orElse: () => throw borrowingNotFound,
   );
 
+  /// Delivery Service has reserved a delivery for the borrowing.
+  void link(String id, String deliveryId) {
+    final old = _find(id);
+    borrowings = [
+      for (final borrowing in borrowings)
+        borrowing.id != id
+            ? borrowing
+            : borrowingModel(
+                id: id,
+                bookId: old.bookId,
+                bookTitle: old.bookTitle,
+                bookAuthor: old.bookAuthor,
+                bookCoverUrl: old.bookCoverUrl,
+                bookStatus: old.bookStatus,
+                ownerId: old.ownerId,
+                ownerName: old.ownerName,
+                borrowerName: old.borrowerName,
+                status: old.status,
+                acceptedAt: old.acceptedAt,
+                outboundDeliveryId: deliveryId,
+              ),
+    ];
+  }
+
   /// Changes a borrowing, also in place of another member.
   void answer(String id, String status, {String? bookStatus}) {
     final old = _find(id);

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>L02 — Détail de la mission</title>
+<link rel="stylesheet" href="_kit/bookgo.css">
+</head>
+<body>
+
+<!-- Au jalon 7, L03 remplace l’état « acceptee ». -->
+
+<section class="screen" data-state="normal">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><p class="label">Livraison</p><h1 class="headline">15,00&nbsp;MAD</h1><p class="supporting">À encaisser en espèces à la remise</p></div>
+    <ol class="route"><li><div class="tight"><p class="supporting">Collecte</p><p class="title">Fès</p></div></li><li><div class="tight"><p class="supporting">Remise</p><p class="title">Rabat</p></div></li></ol>
+    <div class="card tight"><h2 class="title">Adresses masquées</h2><p class="body">Les adresses précises, les noms et le livre s’affichent dès que vous acceptez.</p></div>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Accepter la mission</button><button class="btn btn-secondary">Refuser</button></div>
+</section>
+
+<section class="screen" data-state="zones-inconnues">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><p class="label">Livraison</p><h1 class="headline">15,00&nbsp;MAD</h1><p class="supporting">À encaisser en espèces à la remise</p></div>
+    <div class="card tight"><h2 class="title">Adresses masquées</h2><p class="body">Les adresses précises, les noms et le livre s’affichent dès que vous acceptez.</p></div>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Accepter la mission</button><button class="btn btn-secondary">Refuser</button></div>
+</section>
+
+<section class="screen" data-state="une-zone-connue">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><p class="label">Livraison</p><h1 class="headline">15,00&nbsp;MAD</h1><p class="supporting">À encaisser en espèces à la remise</p></div>
+    <ol class="route"><li><div class="tight"><p class="supporting">Collecte</p><p class="body">Ville non précisée</p></div></li><li><div class="tight"><p class="supporting">Remise</p><p class="title">Rabat</p></div></li></ol>
+    <div class="card tight"><h2 class="title">Adresses masquées</h2><p class="body">Les adresses précises, les noms et le livre s’affichent dès que vous acceptez.</p></div>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Accepter la mission</button><button class="btn btn-secondary">Refuser</button></div>
+</section>
+
+<section class="screen" data-state="envoi">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><p class="label">Livraison</p><h1 class="headline">15,00&nbsp;MAD</h1><p class="supporting">À encaisser en espèces à la remise</p></div>
+    <ol class="route"><li><div class="tight"><p class="supporting">Collecte</p><p class="title">Fès</p></div></li><li><div class="tight"><p class="supporting">Remise</p><p class="title">Rabat</p></div></li></ol>
+    <div class="card tight"><h2 class="title">Adresses masquées</h2><p class="body">Les adresses précises, les noms et le livre s’affichent dès que vous acceptez.</p></div>
+  </main>
+  <div class="bottom"><button class="btn btn-primary" disabled><i class="spinner"></i>Envoi en cours</button><button class="btn btn-secondary" disabled>Refuser</button></div>
+</section>
+
+<section class="screen" data-state="erreur-envoi">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><p class="label">Livraison</p><h1 class="headline">15,00&nbsp;MAD</h1><p class="supporting">À encaisser en espèces à la remise</p></div>
+    <ol class="route"><li><div class="tight"><p class="supporting">Collecte</p><p class="title">Fès</p></div></li><li><div class="tight"><p class="supporting">Remise</p><p class="title">Rabat</p></div></li></ol>
+    <div class="card tight"><h2 class="title">Adresses masquées</h2><p class="body">Les adresses précises, les noms et le livre s’affichent dès que vous acceptez.</p></div>
+  </main>
+  <div class="bottom"><p class="error" role="alert" style="margin-bottom:12px"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Connexion impossible. La mission n’est pas encore à vous. Réessayez.</span></p><button class="btn btn-primary">Accepter la mission</button><button class="btn btn-secondary">Refuser</button></div>
+</section>
+
+<section class="screen" data-state="deja-prise">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><p class="label">Livraison</p><h1 class="headline">15,00&nbsp;MAD</h1><p class="supporting">À encaisser en espèces à la remise</p></div>
+    <ol class="route"><li><div class="tight"><p class="supporting">Collecte</p><p class="title">Fès</p></div></li><li><div class="tight"><p class="supporting">Remise</p><p class="title">Rabat</p></div></li></ol>
+    <div class="card tight"><h2 class="title">Adresses masquées</h2><p class="body">Les adresses précises, les noms et le livre s’affichent dès que vous acceptez.</p></div>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Accepter la mission</button><button class="btn btn-secondary">Refuser</button></div>
+  <div class="scrim centered"><div class="dialog" role="dialog" aria-label="Mission déjà prise">
+    <h2 class="title">Mission déjà prise</h2>
+    <p class="body">Un autre livreur l’a acceptée avant vous. Choisissez-en une autre.</p>
+    <div class="stack"><button class="btn btn-secondary">Voir les missions</button></div>
+  </div></div>
+</section>
+
+<section class="screen" data-state="indisponible">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><p class="label">Livraison</p><h1 class="headline">15,00&nbsp;MAD</h1><p class="supporting">À encaisser en espèces à la remise</p></div>
+    <ol class="route"><li><div class="tight"><p class="supporting">Collecte</p><p class="title">Fès</p></div></li><li><div class="tight"><p class="supporting">Remise</p><p class="title">Rabat</p></div></li></ol>
+    <div class="card tight"><h2 class="title">Adresses masquées</h2><p class="body">Les adresses précises, les noms et le livre s’affichent dès que vous acceptez.</p></div>
+  </main>
+  <div class="bottom"><p class="error" role="alert" style="margin-bottom:12px"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Vous êtes indisponible. Passez disponible pour accepter une mission.</span></p><button class="btn btn-secondary">Voir les missions</button></div>
+</section>
+
+<section class="screen" data-state="acceptee">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="stack"><h1 class="headline">Mission acceptée</h1><span class="status s-progress">Livreur affecté</span></div>
+    <ol class="route"><li><div class="tight"><p class="supporting">Collecte</p><p class="title">Youssef Amrani</p><p class="body">12, rue Ibn Batouta, Fès</p></div></li><li><div class="tight"><p class="supporting">Remise</p><p class="title">Karim Alaoui</p><p class="body">14, avenue Al Massira, Agdal, Rabat</p></div></li></ol>
+    <dl class="stack">
+      <div><dt class="supporting">Livre</dt><dd class="body" style="margin:0">La Boîte à merveilles</dd></div>
+      <div><dt class="supporting">À encaisser à la remise</dt><dd class="body" style="margin:0">15,00&nbsp;MAD</dd></div>
+    </dl>
+  </main>
+  <div class="bottom"><button class="btn btn-secondary">Voir les missions</button></div>
+</section>
+
+<section class="screen" data-state="chargement">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0" aria-busy="true">
+    <div class="stack"><span class="skel" style="width:30%;height:20px"></span><span class="skel" style="width:50%;height:36px"></span><span class="skel" style="width:70%;height:20px"></span></div>
+    <div class="stack"><span class="skel" style="width:50%;height:48px"></span><span class="skel" style="width:50%;height:48px"></span></div>
+    <span class="skel" style="height:108px;border-radius:12px"></span>
+  </main>
+</section>
+
+<section class="screen" data-state="erreur">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="center"><div class="tight"><h2 class="title">Connexion impossible</h2><p class="supporting">Vérifiez votre réseau, puis réessayez.</p></div><button class="btn btn-secondary">Réessayer</button></div>
+  </main>
+</section>
+
+<section class="screen" data-state="introuvable">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="center"><div class="tight"><h2 class="title">Mission indisponible</h2><p class="supporting">Elle a été prise par un autre livreur, ou annulée.</p></div><button class="btn btn-secondary">Voir les missions</button></div>
+  </main>
+</section>
+
+</body>
+</html>

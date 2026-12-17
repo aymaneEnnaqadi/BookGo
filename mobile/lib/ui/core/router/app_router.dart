@@ -13,7 +13,11 @@ import '../../features/borrowings/views/borrowing_detail_view.dart';
 import '../../features/borrowings/views/borrowing_list_view.dart';
 import '../../features/driver_application/views/driver_application_view.dart';
 import '../../features/driver_application/views/driver_form_view.dart';
-import '../../features/missions/views/empty_missions_view.dart';
+import '../../features/deliveries/views/delivery_request_view.dart';
+import '../../features/deliveries/views/delivery_tracking_view.dart';
+import '../../features/missions/views/empty_history_view.dart';
+import '../../features/missions/views/mission_detail_view.dart';
+import '../../features/missions/views/mission_list_view.dart';
 import '../../features/profile/views/edit_profile_view.dart';
 import '../../features/profile/views/profile_view.dart';
 import '../widgets/space_tabs.dart';
@@ -49,6 +53,17 @@ abstract final class AppRoutes {
   static String borrowing(String id) => '$activity/borrowings/$id';
   static String borrowedBook(String borrowingId, String bookId) =>
       '${borrowing(borrowingId)}/books/$bookId';
+
+  /// M07.
+  static String organizeDelivery(String borrowingId) =>
+      '${borrowing(borrowingId)}/organize-delivery';
+
+  /// M08.
+  static String delivery(String borrowingId, String id) =>
+      '${borrowing(borrowingId)}/deliveries/$id';
+
+  /// L02.
+  static String mission(String id) => '$missions/$id';
   static String editLibraryBook(String id) => '${libraryBook(id)}/edit';
 }
 
@@ -137,7 +152,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               'borrowings/:borrowingId',
               (state) =>
                   BorrowingDetailView(id: state.pathParameters['borrowingId']!),
-              routes: [bookPages()],
+              routes: [
+                bookPages(),
+                page(
+                  'organize-delivery',
+                  (state) => DeliveryRequestView(
+                    borrowingId: state.pathParameters['borrowingId']!,
+                  ),
+                ),
+                page(
+                  'deliveries/:id',
+                  (state) => DeliveryTrackingView(
+                    borrowingId: state.pathParameters['borrowingId']!,
+                    id: state.pathParameters['id']!,
+                  ),
+                ),
+              ],
             ),
           ]),
           tab(AppRoutes.profile, const ProfileView(), [
@@ -156,8 +186,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => SpaceTabs.driver(shell: shell),
         branches: [
-          tab(AppRoutes.missions, const EmptyMissionsView.available()),
-          tab(AppRoutes.missionHistory, const EmptyMissionsView.history()),
+          tab(AppRoutes.missions, const MissionListView(), [
+            page(
+              ':id',
+              (state) => MissionDetailView(id: state.pathParameters['id']!),
+            ),
+          ]),
+          tab(AppRoutes.missionHistory, const EmptyHistoryView()),
           tab(
             AppRoutes.driverSpaceProfile,
             const ProfileView(isInDriverSpace: true),

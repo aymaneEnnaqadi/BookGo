@@ -23,7 +23,11 @@ const _accepted = '2026-12-15T12:00:00Z';
 BorrowingModel _boite({String status = 'PENDING'}) =>
     borrowingModel(id: 'boite', bookCoverUrl: 'boite', status: status);
 
-BorrowingModel _bread({String status = 'ACCEPTED'}) => borrowingModel(
+BorrowingModel _bread({
+  String status = 'ACCEPTED',
+  String? outboundDeliveryId,
+}) => borrowingModel(
+  outboundDeliveryId: outboundDeliveryId,
   id: 'bread',
   bookTitle: 'الخبز الحافي',
   bookAuthor: 'محمد شكري',
@@ -40,6 +44,7 @@ BorrowingModel _habits({
   String? acceptedAt,
   String? borrowedAt,
   String? returnedAt,
+  String? outboundDeliveryId,
 }) => receivedModel(
   id: 'habits',
   bookCoverUrl: 'habits',
@@ -49,6 +54,7 @@ BorrowingModel _habits({
   acceptedAt: acceptedAt,
   borrowedAt: borrowedAt,
   returnedAt: returnedAt,
+  outboundDeliveryId: outboundDeliveryId,
 );
 
 void _golden(
@@ -201,6 +207,21 @@ void main() {
         acceptedAt: _accepted,
       ),
     ],
+  );
+  _golden(
+    'M06-proprietaire-livraison',
+    borrowings: [
+      _habits(
+        bookStatus: 'RESERVED',
+        status: 'ACCEPTED',
+        acceptedAt: _accepted,
+        outboundDeliveryId: 'd',
+      ),
+    ],
+  );
+  _golden(
+    'M06-emprunteur-livraison',
+    borrowings: [_bread(outboundDeliveryId: 'd')],
   );
   _golden('M06-emprunteur-en-attente', borrowings: [_boite()]);
   _golden(

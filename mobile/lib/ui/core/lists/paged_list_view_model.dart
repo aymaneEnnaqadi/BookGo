@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
@@ -36,17 +38,53 @@ abstract class PagedListViewModel<T> extends AsyncNotifier<PagedList<T>> {
   @protected
   List<ProviderListenable<Object?>> get changes;
 
+  /// Whether other members can change the list while the user is on another
+  /// screen. It is then loaded again when the user comes back.
+  @protected
+  bool get reloadsOnReturn => false;
+
   @override
   Future<PagedList<T>> build() async {
     for (final change in changes) {
       ref.listen(change, (_, _) => ref.invalidateSelf());
     }
-    return _add(const [], await fetch(0), page: 0);
+    var isLoaded = false;
+    if (reloadsOnReturn) {
+      // The list is paused while the user is on another screen.
+      ref.onResume(
+        () => scheduleMicrotask(() {
+          // Opening the screen for the first time also resumes the list.
+          if (isLoaded && ref.mounted) reload();
+        }),
+      );
+    }
+    try {
+      return await load();
+    } finally {
+      isLoaded = true;
+    }
   }
+
+  /// Loads the beginning of the list.
+  @protected
+  Future<PagedList<T>> load() async {
+    var list = _add(const [], await fetch(0), page: 0);
+    // [fetch] can leave items out, and a list that does not fill the screen
+    // cannot be scrolled to load the rest.
+    while (list.items.length < ResultPage.size ~/ 2 && list.nextPage != null) {
+      final page = list.nextPage!;
+      list = _add(list.items, await fetch(page), page: page);
+    }
+    return list;
+  }
+
+  /// Starts loading everything the screen shows again.
+  @protected
+  void reload() => ref.invalidateSelf();
 
   /// Loads the first page again. Completes when it is there, or has failed.
   Future<void> refresh() async {
-    ref.invalidateSelf();
+    reload();
     try {
       await future;
     } on Exception {

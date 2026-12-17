@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_books.dart';
 import 'fake_borrowings.dart';
+import 'fake_deliveries.dart';
 import 'fake_drivers.dart';
 import 'fakes.dart';
 import 'pump_app.dart';
@@ -40,6 +41,7 @@ void golden(
   FakeBookApi Function()? books,
   FakeBorrowingApi Function()? borrowings,
   FakeDriverApi Function()? drivers,
+  FakeDeliveryApi Function()? deliveries,
   FakePhotoPicker Function()? photos,
   GoldenSteps? steps,
   bool isAnimated = false,
@@ -52,6 +54,7 @@ void golden(
         books: books?.call(),
         borrowings: borrowings?.call(),
         drivers: drivers?.call(),
+        deliveries: deliveries?.call(),
         photos: photos?.call(),
         storage: FakeTokenStorage(
           token: isDriver

@@ -194,7 +194,8 @@ void main() {
     ];
     container.read(appRouterProvider).go(AppRoutes.borrowing('x'));
     await tester.pumpAndSettle();
-    expect(find.text('Demande acceptée'), findsOneWidget);
+    expect(find.text('La livraison est organisée'), findsOneWidget);
+    expect(find.text('Suivre la livraison'), findsOneWidget);
     expect(find.text("Annuler l'emprunt"), findsNothing);
   });
 
@@ -299,5 +300,6 @@ void main() {
   test('dates are written in French', () {
     expect(formatDate(DateTime(2026, 12, 14)), '14 décembre 2026');
     expect(formatDate(DateTime(2027, 8)), '1er août 2027');
+    expect(formatDayAndTime(DateTime(2026, 12, 17, 9, 5)), '17 décembre, 9:05');
   });
 }

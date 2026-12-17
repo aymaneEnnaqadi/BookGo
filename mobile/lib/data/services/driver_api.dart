@@ -27,4 +27,13 @@ class DriverApi {
         );
         return DriverModel.fromJson(response.data!);
       });
+
+  Future<DriverModel> setAvailable({required bool isAvailable}) =>
+      guardApiCall(() async {
+        final response = await _dio.patch<Map<String, dynamic>>(
+          '/drivers/availability',
+          data: {'available': isAvailable},
+        );
+        return DriverModel.fromJson(response.data!);
+      });
 }

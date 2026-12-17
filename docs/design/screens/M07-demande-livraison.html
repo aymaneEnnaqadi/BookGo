@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>M07 — Demande de livraison</title>
+<link rel="stylesheet" href="_kit/bookgo.css">
+</head>
+<body>
+
+<!-- Le retour (état « retour ») arrive au jalon 8 avec le même écran. -->
+
+<section class="screen" data-state="normal">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Organiser la livraison</h1><p class="supporting">La Boîte à merveilles</p></div>
+    <ol class="route"><li><div class="tight"><p class="supporting">Chez Youssef Amrani</p><p class="body">Adresse déjà confirmée. Elle s’affichera après votre confirmation.</p></div></li><li><div class="field"><label for="a-normal">Votre adresse</label><div class="input"><textarea id="a-normal" rows="2" placeholder="Numéro, rue, quartier, ville"></textarea></div><p class="supporting">Finissez par la ville. Youssef Amrani et le livreur affecté verront cette adresse.</p></div></li></ol>
+    <section class="section">
+      <h2 class="title">Prix du transport</h2>
+      <div class="amount"><span class="body">Prix minimum</span><span class="body">10,00&nbsp;MAD</span></div>
+      <div class="amount"><span class="body">Supplément</span><span class="stepper"><button class="iconbtn" aria-label="Enlever 1 MAD" disabled><i class="icon i-remove_rounded" aria-hidden="true"></i></button><output class="body">0,00&nbsp;MAD</output><button class="iconbtn" aria-label="Ajouter 1 MAD"><i class="icon i-add_rounded" aria-hidden="true"></i></button></span></div>
+      <div class="amount"><span class="label">Total</span><span class="headline">10,00&nbsp;MAD</span></div>
+      <p class="supporting">Le supplément est facultatif et revient au livreur. Vous payez le total en espèces à la remise.</p>
+    </section>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Confirmer pour 10,00&nbsp;MAD</button><p class="supporting" style="text-align:center">Le prix ne changera plus ensuite.</p></div>
+</section>
+
+<section class="screen" data-state="rempli">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Organiser la livraison</h1><p class="supporting">La Boîte à merveilles</p></div>
+    <ol class="route"><li><div class="tight"><p class="supporting">Chez Youssef Amrani</p><p class="body">Adresse déjà confirmée. Elle s’affichera après votre confirmation.</p></div></li><li><div class="field"><label for="a-rempli">Votre adresse</label><div class="input"><textarea id="a-rempli" rows="2" placeholder="Numéro, rue, quartier, ville">14, avenue Al Massira, Agdal, Rabat</textarea></div><p class="supporting">Finissez par la ville. Youssef Amrani et le livreur affecté verront cette adresse.</p></div></li></ol>
+    <section class="section">
+      <h2 class="title">Prix du transport</h2>
+      <div class="amount"><span class="body">Prix minimum</span><span class="body">10,00&nbsp;MAD</span></div>
+      <div class="amount"><span class="body">Supplément</span><span class="stepper"><button class="iconbtn" aria-label="Enlever 1 MAD"><i class="icon i-remove_rounded" aria-hidden="true"></i></button><output class="body">5,00&nbsp;MAD</output><button class="iconbtn" aria-label="Ajouter 1 MAD"><i class="icon i-add_rounded" aria-hidden="true"></i></button></span></div>
+      <div class="amount"><span class="label">Total</span><span class="headline">15,00&nbsp;MAD</span></div>
+      <p class="supporting">Le supplément est facultatif et revient au livreur. Vous payez le total en espèces à la remise.</p>
+    </section>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Confirmer pour 15,00&nbsp;MAD</button><p class="supporting" style="text-align:center">Le prix ne changera plus ensuite.</p></div>
+</section>
+
+<section class="screen" data-state="adresse-manquante">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Organiser la livraison</h1><p class="supporting">La Boîte à merveilles</p></div>
+    <ol class="route"><li><div class="tight"><p class="supporting">Chez Youssef Amrani</p><p class="body">Adresse déjà confirmée. Elle s’affichera après votre confirmation.</p></div></li><li><div class="field"><label for="a-adresse-manquante">Votre adresse</label><div class="input invalid"><textarea id="a-adresse-manquante" rows="2" placeholder="Numéro, rue, quartier, ville"></textarea></div><p class="error" role="alert" style="margin-bottom:12px"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Indiquez votre adresse, avec la ville.</span></p></div></li></ol>
+    <section class="section">
+      <h2 class="title">Prix du transport</h2>
+      <div class="amount"><span class="body">Prix minimum</span><span class="body">10,00&nbsp;MAD</span></div>
+      <div class="amount"><span class="body">Supplément</span><span class="stepper"><button class="iconbtn" aria-label="Enlever 1 MAD"><i class="icon i-remove_rounded" aria-hidden="true"></i></button><output class="body">5,00&nbsp;MAD</output><button class="iconbtn" aria-label="Ajouter 1 MAD"><i class="icon i-add_rounded" aria-hidden="true"></i></button></span></div>
+      <div class="amount"><span class="label">Total</span><span class="headline">15,00&nbsp;MAD</span></div>
+      <p class="supporting">Le supplément est facultatif et revient au livreur. Vous payez le total en espèces à la remise.</p>
+    </section>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Confirmer pour 15,00&nbsp;MAD</button><p class="supporting" style="text-align:center">Le prix ne changera plus ensuite.</p></div>
+</section>
+
+<section class="screen" data-state="envoi">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Organiser la livraison</h1><p class="supporting">La Boîte à merveilles</p></div>
+    <ol class="route"><li><div class="tight"><p class="supporting">Chez Youssef Amrani</p><p class="body">Adresse déjà confirmée. Elle s’affichera après votre confirmation.</p></div></li><li><div class="field"><label for="a-envoi">Votre adresse</label><div class="input"><textarea id="a-envoi" rows="2" placeholder="Numéro, rue, quartier, ville">14, avenue Al Massira, Agdal, Rabat</textarea></div><p class="supporting">Finissez par la ville. Youssef Amrani et le livreur affecté verront cette adresse.</p></div></li></ol>
+    <section class="section">
+      <h2 class="title">Prix du transport</h2>
+      <div class="amount"><span class="body">Prix minimum</span><span class="body">10,00&nbsp;MAD</span></div>
+      <div class="amount"><span class="body">Supplément</span><span class="stepper"><button class="iconbtn" aria-label="Enlever 1 MAD"><i class="icon i-remove_rounded" aria-hidden="true"></i></button><output class="body">5,00&nbsp;MAD</output><button class="iconbtn" aria-label="Ajouter 1 MAD"><i class="icon i-add_rounded" aria-hidden="true"></i></button></span></div>
+      <div class="amount"><span class="label">Total</span><span class="headline">15,00&nbsp;MAD</span></div>
+      <p class="supporting">Le supplément est facultatif et revient au livreur. Vous payez le total en espèces à la remise.</p>
+    </section>
+  </main>
+  <div class="bottom"><button class="btn btn-primary" disabled><i class="spinner"></i>Envoi en cours</button></div>
+</section>
+
+<section class="screen" data-state="erreur-envoi">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Organiser la livraison</h1><p class="supporting">La Boîte à merveilles</p></div>
+    <ol class="route"><li><div class="tight"><p class="supporting">Chez Youssef Amrani</p><p class="body">Adresse déjà confirmée. Elle s’affichera après votre confirmation.</p></div></li><li><div class="field"><label for="a-erreur-envoi">Votre adresse</label><div class="input"><textarea id="a-erreur-envoi" rows="2" placeholder="Numéro, rue, quartier, ville">14, avenue Al Massira, Agdal, Rabat</textarea></div><p class="supporting">Finissez par la ville. Youssef Amrani et le livreur affecté verront cette adresse.</p></div></li></ol>
+    <section class="section">
+      <h2 class="title">Prix du transport</h2>
+      <div class="amount"><span class="body">Prix minimum</span><span class="body">10,00&nbsp;MAD</span></div>
+      <div class="amount"><span class="body">Supplément</span><span class="stepper"><button class="iconbtn" aria-label="Enlever 1 MAD"><i class="icon i-remove_rounded" aria-hidden="true"></i></button><output class="body">5,00&nbsp;MAD</output><button class="iconbtn" aria-label="Ajouter 1 MAD"><i class="icon i-add_rounded" aria-hidden="true"></i></button></span></div>
+      <div class="amount"><span class="label">Total</span><span class="headline">15,00&nbsp;MAD</span></div>
+      <p class="supporting">Le supplément est facultatif et revient au livreur. Vous payez le total en espèces à la remise.</p>
+    </section>
+  </main>
+  <div class="bottom"><p class="error" role="alert" style="margin-bottom:12px"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Connexion impossible. Réessayez sans risque&nbsp;: une seule livraison sera créée.</span></p><button class="btn btn-primary">Réessayer</button></div>
+</section>
+
+<section class="screen" data-state="prix-minimum-change">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Organiser la livraison</h1><p class="supporting">La Boîte à merveilles</p></div>
+    <ol class="route"><li><div class="tight"><p class="supporting">Chez Youssef Amrani</p><p class="body">Adresse déjà confirmée. Elle s’affichera après votre confirmation.</p></div></li><li><div class="field"><label for="a-prix-minimum-change">Votre adresse</label><div class="input"><textarea id="a-prix-minimum-change" rows="2" placeholder="Numéro, rue, quartier, ville">14, avenue Al Massira, Agdal, Rabat</textarea></div><p class="supporting">Finissez par la ville. Youssef Amrani et le livreur affecté verront cette adresse.</p></div></li></ol>
+    <section class="section">
+      <h2 class="title">Prix du transport</h2>
+      <div class="amount"><span class="body">Prix minimum</span><span class="body">16,00&nbsp;MAD</span></div>
+      <div class="amount"><span class="body">Supplément</span><span class="stepper"><button class="iconbtn" aria-label="Enlever 1 MAD" disabled><i class="icon i-remove_rounded" aria-hidden="true"></i></button><output class="body">0,00&nbsp;MAD</output><button class="iconbtn" aria-label="Ajouter 1 MAD"><i class="icon i-add_rounded" aria-hidden="true"></i></button></span></div>
+      <div class="amount"><span class="label">Total</span><span class="headline">16,00&nbsp;MAD</span></div>
+      <p class="supporting">Le supplément est facultatif et revient au livreur. Vous payez le total en espèces à la remise.</p>
+    </section>
+  </main>
+  <div class="bottom"><p class="error" role="alert" style="margin-bottom:12px"><i class="icon i-error_rounded" aria-hidden="true"></i><span>Le prix minimum vient de passer à 16,00&nbsp;MAD. Vérifiez le nouveau total avant de confirmer.</span></p><button class="btn btn-primary">Confirmer pour 16,00&nbsp;MAD</button><p class="supporting" style="text-align:center">Le prix ne changera plus ensuite.</p></div>
+</section>
+
+<section class="screen" data-state="deja-organisee">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Organiser la livraison</h1><p class="supporting">La Boîte à merveilles</p></div>
+    <ol class="route"><li><div class="tight"><p class="supporting">Chez Youssef Amrani</p><p class="body">Adresse déjà confirmée. Elle s’affichera après votre confirmation.</p></div></li><li><div class="field"><label for="a-deja-organisee">Votre adresse</label><div class="input"><textarea id="a-deja-organisee" rows="2" placeholder="Numéro, rue, quartier, ville">14, avenue Al Massira, Agdal, Rabat</textarea></div><p class="supporting">Finissez par la ville. Youssef Amrani et le livreur affecté verront cette adresse.</p></div></li></ol>
+    <section class="section">
+      <h2 class="title">Prix du transport</h2>
+      <div class="amount"><span class="body">Prix minimum</span><span class="body">10,00&nbsp;MAD</span></div>
+      <div class="amount"><span class="body">Supplément</span><span class="stepper"><button class="iconbtn" aria-label="Enlever 1 MAD"><i class="icon i-remove_rounded" aria-hidden="true"></i></button><output class="body">5,00&nbsp;MAD</output><button class="iconbtn" aria-label="Ajouter 1 MAD"><i class="icon i-add_rounded" aria-hidden="true"></i></button></span></div>
+      <div class="amount"><span class="label">Total</span><span class="headline">15,00&nbsp;MAD</span></div>
+      <p class="supporting">Le supplément est facultatif et revient au livreur. Vous payez le total en espèces à la remise.</p>
+    </section>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Confirmer pour 15,00&nbsp;MAD</button><p class="supporting" style="text-align:center">Le prix ne changera plus ensuite.</p></div>
+  <div class="scrim centered"><div class="dialog" role="dialog" aria-label="Livraison impossible">
+    <h2 class="title">Cet emprunt a changé</h2>
+    <p class="body">Une livraison est déjà organisée, ou l’emprunt a été annulé.</p>
+    <div class="stack"><button class="btn btn-secondary">Voir l’emprunt</button></div>
+  </div></div>
+</section>
+
+<section class="screen" data-state="retour">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="tight"><h1 class="headline">Organiser le retour</h1><p class="supporting">La Boîte à merveilles</p></div>
+    <ol class="route"><li><div class="field"><label for="a-retour">Votre adresse</label><div class="input"><textarea id="a-retour" rows="2" placeholder="Numéro, rue, quartier, ville">14, avenue Al Massira, Agdal, Rabat</textarea></div><p class="supporting">Finissez par la ville. Youssef Amrani et le livreur affecté verront cette adresse.</p></div></li><li><div class="tight"><p class="supporting">Chez Youssef Amrani</p><p class="body">Adresse déjà confirmée. Elle s’affichera après votre confirmation.</p></div></li></ol>
+    <section class="section">
+      <h2 class="title">Prix du transport</h2>
+      <div class="amount"><span class="body">Prix minimum</span><span class="body">10,00&nbsp;MAD</span></div>
+      <div class="amount"><span class="body">Supplément</span><span class="stepper"><button class="iconbtn" aria-label="Enlever 1 MAD" disabled><i class="icon i-remove_rounded" aria-hidden="true"></i></button><output class="body">0,00&nbsp;MAD</output><button class="iconbtn" aria-label="Ajouter 1 MAD"><i class="icon i-add_rounded" aria-hidden="true"></i></button></span></div>
+      <div class="amount"><span class="label">Total</span><span class="headline">10,00&nbsp;MAD</span></div>
+      <p class="supporting">Le supplément est facultatif et revient au livreur. Vous payez le total en espèces à la remise.</p>
+    </section>
+  </main>
+  <div class="bottom"><button class="btn btn-primary">Confirmer pour 10,00&nbsp;MAD</button><p class="supporting" style="text-align:center">Le prix ne changera plus ensuite.</p></div>
+</section>
+
+<section class="screen" data-state="chargement">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0" aria-busy="true">
+    <div class="tight"><h1 class="headline">Organiser la livraison</h1><span class="skel" style="width:50%;height:20px"></span></div>
+    <div class="stack"><span class="skel" style="width:80%;height:44px"></span><span class="skel" style="width:70%;height:44px"></span></div>
+    <span class="skel" style="width:100%;height:72px"></span>
+    <div class="stack"><span class="skel" style="width:60%;height:28px"></span><span class="skel" style="width:100%;height:24px"></span><span class="skel" style="width:100%;height:48px"></span><span class="skel" style="width:100%;height:36px"></span></div>
+  </main>
+</section>
+
+<section class="screen" data-state="erreur">
+  <div class="statusbar"></div>
+  <header class="appbar"><button class="iconbtn" aria-label="Retour"><i class="icon i-arrow_back_rounded" aria-hidden="true"></i></button></header>
+  <main class="content" style="padding-top:0">
+    <div class="center"><div class="tight"><h2 class="title">Connexion impossible</h2><p class="supporting">Vérifiez votre réseau, puis réessayez.</p></div><button class="btn btn-secondary">Réessayer</button></div>
+  </main>
+</section>
+
+</body>
+</html>

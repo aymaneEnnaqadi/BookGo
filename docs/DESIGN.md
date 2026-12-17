@@ -235,7 +235,7 @@ Pour chaque écran, « action » désigne l'unique bouton jaune.
 | Statut | Propriétaire | Emprunteur |
 |---|---|---|
 | PENDING | Action « Accepter », puis saisie de l'adresse de collecte dans un panneau ; « Refuser » en secondaire | Attente ; « Annuler la demande » |
-| ACCEPTED | Attente de la livraison ; « Annuler l'emprunt » tant qu'elle n'existe pas | Action « Organiser la livraison », ou « Suivre la livraison » si elle existe ; « Annuler l'emprunt » tant qu'elle n'existe pas |
+| ACCEPTED | Attente de la livraison ; « Annuler l'emprunt » tant qu'elle n'existe pas, puis « Suivre la livraison » pour lire le code de collecte | Action « Organiser la livraison », ou « Suivre la livraison » si elle existe ; « Annuler l'emprunt » tant qu'elle n'existe pas |
 | BORROWED | Livre chez l'emprunteur | Action « Organiser le retour » |
 | RETURNING | Action « Suivre le retour » | Action « Suivre le retour » |
 | COMPLETED | Dates de l'emprunt | Dates de l'emprunt |
@@ -245,13 +245,15 @@ Pour chaque écran, « action » désigne l'unique bouton jaune.
 
 **M07 — Demande de livraison.** Un seul écran pour l'aller et le retour. Trajet, adresse de l'emprunteur à saisir, puis prix : minimum, supplément, total en `headline`.
 - Action : « Confirmer pour 15,00 MAD », avec le montant réel dans le bouton.
-- L'adresse du propriétaire n'est pas modifiable : elle a été confirmée à l'acceptation.
-- Le supplément ne descend pas sous zéro. Rappeler que le prix ne changera plus après confirmation et que le paiement se fait en espèces au livreur (simulé).
+- L'adresse du propriétaire n'est pas modifiable : elle a été confirmée à l'acceptation. L'API ne la donne qu'après la confirmation : le dire à sa place.
+- Prix minimum relevé entre-temps : garder le total s'il suffit encore, sinon le remplacer par le nouveau minimum, et demander une nouvelle confirmation.
+- Les boutons − et + changent le supplément de 1 MAD. Il ne descend pas sous zéro. Rappeler que le prix ne changera plus après confirmation et que le paiement se fait en espèces au livreur (simulé).
 - Réponse perdue : « Réessayer » renvoie la même demande et ne crée pas de seconde mission.
 
 **M08 — Suivi de livraison.** Statut, code si disponible, progression avec les heures, adresses et prix.
 - Le code est l'élément le plus visible : `headline`, chiffres groupés par trois, bloc `Surface`. La personne qui remet le livre voit le code de collecte ; celle qui le reçoit voit le code de livraison. Aucune ne voit l'autre code.
 - Sous le code : « Donnez ce code au livreur uniquement au moment de la remise du livre. »
+- Demande coupée avant la création de la mission : « Livraison à confirmer », avec « Organiser la livraison » pour l'emprunteur.
 - Avant l'affectation : pas de code ; l'emprunteur peut annuler la mission. Après l'affectation : « Signaler un problème ».
 
 **M09 — Candidature livreur.** Type de véhicule et rappel des informations du profil.
@@ -271,6 +273,7 @@ Ces écrans sont utilisés debout, parfois en plein soleil et d'une seule main. 
 **L02 — Détail de la mission.** Prix en `headline`, type de trajet et zones si elles sont connues. Les adresses précises apparaissent seulement après l'acceptation : le dire clairement.
 - Action : « Accepter la mission ». Secondaire : « Refuser ». Aucun champ de prix.
 - Mission déjà prise : message, puis retour à la liste actualisée.
+- « Refuser » masque la mission pour ce livreur jusqu'au prochain démarrage de l'application. Les autres livreurs la voient toujours.
 
 **L03 — Mission en cours.** L'écran montre seulement l'étape actuelle et l'adresse utile :
 
@@ -317,6 +320,4 @@ Ordre conseillé, qui suit le parcours principal : S01, M01, M02, M05, M06, M07,
 
 Le nom du livreur (M08) et le titre du livre (L03) sont dans DeliveryDto depuis le jalon 6.
 
-Reste à décider :
-
-- le pas des boutons − et + du supplément (proposition : 1 MAD).
+Le pas du supplément est de 1 MAD (M07). Il ne reste rien à décider.

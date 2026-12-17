@@ -37,7 +37,7 @@ class Borrowing {
     required this.acceptedAt,
     required this.borrowedAt,
     required this.returnedAt,
-    required this.hasDelivery,
+    required this.outboundDeliveryId,
   });
 
   final String id;
@@ -63,8 +63,10 @@ class Borrowing {
   /// The owner received the book back.
   final DateTime? returnedAt;
 
-  /// The delivery to the borrower is already organized.
-  final bool hasDelivery;
+  /// Delivery to the borrower, null until it is organized.
+  final String? outboundDeliveryId;
+
+  bool get hasDelivery => outboundDeliveryId != null;
 
   bool get isPending => status == BorrowingStatus.pending;
 

@@ -12,7 +12,7 @@ Chaque jalon livre une fonctionnalité complète, du backend à l'écran. On ter
 - [x] Jalon 3 — Livres
 - [x] Jalon 4 — Emprunts
 - [x] Jalon 5 — Livreurs
-- [ ] Jalon 6 — Demande de livraison et affectation (backend terminé, écrans mobiles à faire)
+- [x] Jalon 6 — Demande de livraison et affectation
 - [ ] Jalon 7 — Collecte, remise et paiement
 - [ ] Jalon 8 — Retour, annulation et signalement
 - [ ] Jalon 9 — Administration web
@@ -178,14 +178,14 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 - [x] Test de reprise : Book Service arrêté puis relancé, sans doublon
 
 **Mobile**
-- [ ] M07 — Demande de livraison, ouverte par « Organiser la livraison » de M06
-- [ ] M08 — Suivi de livraison, avec le code
-- [ ] L01 — Accueil livreur et disponibilité
-- [ ] L02 — Détail de la mission
+- [x] M07 — Demande de livraison, ouverte par « Organiser la livraison » de M06 ; le retour arrive au jalon 8
+- [x] M08 — Suivi de livraison, avec le code, ouvert par « Suivre la livraison » de M06 ; « Annuler la livraison » et « Signaler un problème » arrivent au jalon 8
+- [x] L01 — Accueil livreur et disponibilité
+- [x] L02 — Détail de la mission ; L03 remplace la mission acceptée au jalon 7
 
 **Vérification**
-- [ ] TEST-04 : un prix inférieur au minimum est refusé — réussi par l'API avec le vrai backend ; reste à faire avec l'application mobile
-- [ ] TEST-06 : une mission n'est affectée qu'à un seul livreur — réussi par l'API avec le vrai backend ; reste à faire avec l'application mobile
+- [x] TEST-04 : un prix inférieur au minimum est refusé
+- [x] TEST-06 : une mission n'est affectée qu'à un seul livreur
 
 ## Jalon 7 — Collecte, remise et paiement
 
