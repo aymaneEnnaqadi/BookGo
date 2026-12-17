@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Semantic tokens color.action.primary.bg and color.text.primary. -->
+    <color name="logo_background">#FFE58F</color>
+    <color name="logo_ink">#252A34</color>
+</resources>

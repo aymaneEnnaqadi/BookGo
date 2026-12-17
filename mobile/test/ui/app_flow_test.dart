@@ -92,7 +92,7 @@ void main() {
 
     await tester.tap(find.text('Se connecter'));
     await tester.pumpAndSettle();
-    expect(find.text('BookGo'), findsOneWidget);
+    expect(find.bySemanticsLabel('BookGo'), findsOneWidget);
   });
 
   testWidgets('the password can be shown', (tester) async {
@@ -177,7 +177,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Se déconnecter').last);
     await tester.pumpAndSettle();
-    expect(find.text('BookGo'), findsOneWidget);
+    expect(find.bySemanticsLabel('BookGo'), findsOneWidget);
     expect(find.text(salma.email), findsNothing);
     expect(storage.token, isNull);
   });

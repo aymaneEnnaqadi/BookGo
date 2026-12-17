@@ -20,6 +20,17 @@ BookGo doit paraître **chaleureux, simple et fiable**. Trois idées guident tou
 
 > Application mobile de prêt de livres entre particuliers au Maroc, interface en français, mode clair. Ambiance chaleureuse, simple et fiable. Fond blanc, blocs gris très clair sans bordure ni ombre. Un jaune pastel est réservé au bouton principal et un jaune plus pâle à l'élément sélectionné ; les textes et les icônes sont bleu nuit, jamais jaunes. Police Figtree, titres semi-gras alignés à gauche, textes courts. Les couvertures de livres, au format 2:3 avec des coins à peine arrondis, sont les seules images. Boutons en forme de pilule, cartes aux coins arrondis de 12 px, barre de navigation basse avec icônes et libellés. Chaque statut est affiché par une pastille de couleur suivie d'un texte. Pas de dégradé, pas d'illustration décorative, pas de carte géographique.
 
+### Logo
+
+Le logo est un livre ouvert traversé par une route. Les sources sont dans `design/logo/`.
+
+| Version | Fichier | Utilisation |
+|---|---|---|
+| Logo complet (symbole et nom) | `bookgo-logo.svg` | Connexion (S01), sur fond blanc |
+| Symbole seul | `bookgo-symbole.svg` | Icône de l'application et écran de démarrage, sur fond `#FFE58F` |
+
+Le logo est toujours en `#252A34`, jamais en jaune. Avec les couvertures, c'est la seule image de l'application. L'icône et l'écran de démarrage sont les seuls fonds jaunes qui ne signalent pas une action.
+
 ## 2. Couleurs
 
 | Rôle | Valeur | Token | Utilisation |
@@ -197,7 +208,7 @@ Pour chaque écran, « action » désigne l'unique bouton jaune.
 
 ### 8.1 Écrans communs
 
-**S01 — Connexion.** Nom BookGo en `headline`, une phrase de présentation, email, mot de passe avec option d'affichage.
+**S01 — Connexion.** Logo BookGo (40 px de haut, il suit la taille du texte), une phrase de présentation, email, mot de passe avec option d'affichage.
 - Action : « Se connecter ». Lien secondaire : « Créer un compte ».
 - Identifiants incorrects : un seul message au-dessus du bouton, sans préciser quel champ est faux. Compte suspendu : message distinct.
 

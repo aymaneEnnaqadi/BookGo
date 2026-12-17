@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/form_page.dart';
 import '../../../core/widgets/primary_button.dart';
@@ -59,7 +60,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
         ),
       ],
       children: [
-        const Text('BookGo', style: AppTextStyles.headline),
+        const AppLogo(),
         const SizedBox(height: AppSpacing.list),
         const Text(
           'Prêtez vos livres, empruntez ceux des autres membres.',

@@ -33,6 +33,7 @@ body { display: flex; align-items: flex-start; gap: 40px; padding: 64px 40px 40p
 
 /* Text */
 .headline { font: var(--font-role-headline); text-wrap: balance; }
+.logo { display: block; height: calc(40px * var(--text-scale, 1)); max-width: 100%; object-fit: contain; object-position: left; }
 .title { font: var(--font-role-title); }
 .body { font: var(--font-role-body); }
 .supporting { font: var(--font-role-supporting); color: var(--color-text-secondary); }

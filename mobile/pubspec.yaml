@@ -70,6 +70,7 @@ flutter:
   # The font's license (SIL OFL) must ship with it.
   assets:
     - assets/fonts/Figtree-OFL.txt
+    - assets/images/logo.png
 
   # Variable font: one file covers weights 300 to 900.
   fonts:
