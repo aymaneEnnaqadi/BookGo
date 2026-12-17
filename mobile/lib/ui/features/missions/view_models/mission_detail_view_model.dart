@@ -12,7 +12,7 @@ final missionDetailViewModelProvider = AsyncNotifierProvider.autoDispose
       retry: (_, _) => null,
     );
 
-/// L02. A [Delivery] is a mission that the driver accepted.
+/// L02 and L03. A [Delivery] is a mission that the driver accepted.
 class MissionDetailViewModel extends AsyncNotifier<Mission> {
   MissionDetailViewModel(this.id);
 

@@ -82,6 +82,7 @@ class DeliveryModel extends MissionModel {
     this.pickedUpAt,
     this.deliveredAt,
     this.completedAt,
+    this.failureReason,
   });
 
   factory DeliveryModel.fromJson(Map<String, dynamic> json) => DeliveryModel(
@@ -104,6 +105,7 @@ class DeliveryModel extends MissionModel {
     pickedUpAt: json['pickedUpAt'] as String?,
     deliveredAt: json['deliveredAt'] as String?,
     completedAt: json['completedAt'] as String?,
+    failureReason: json['failureReason'] as String?,
   );
 
   final String id;
@@ -128,6 +130,8 @@ class DeliveryModel extends MissionModel {
   final String? deliveredAt;
   final String? completedAt;
 
+  final String? failureReason;
+
   @override
   Delivery toDomain() => Delivery(
     id: id,
@@ -149,6 +153,7 @@ class DeliveryModel extends MissionModel {
     pickedUpAt: _local(pickedUpAt),
     deliveredAt: _local(deliveredAt),
     completedAt: _local(completedAt),
+    failureReason: failureReason,
   );
 
   static DateTime? _local(String? date) =>

@@ -86,12 +86,12 @@ void main() {
     expect(find.text('Youssef Amrani'), findsNothing);
 
     await tap(tester, 'Accepter la mission');
-    expect(find.text('Mission acceptée'), findsOneWidget);
+    expect(find.text('Récupérez le livre'), findsOneWidget);
     expect(find.text('12, rue Ibn Batouta, Fès'), findsOneWidget);
     expect(find.text('Accepter la mission'), findsNothing);
 
     // Its place in the list is already right, without waiting.
-    await tester.tap(find.text('Voir les missions'));
+    await tester.tap(find.byType(BackButton));
     await tester.pump();
     await tester.pump();
     expect(find.text('À faire maintenant'), findsOneWidget);
@@ -101,7 +101,7 @@ void main() {
     expect(find.text('22,00${_nbsp}MAD'), findsOneWidget);
 
     await tap(tester, 'Livreur affecté');
-    expect(find.text('Mission acceptée'), findsOneWidget);
+    expect(find.text('Récupérez le livre'), findsOneWidget);
   });
 
   testWidgets('refuses a mission, which stays for the others', (tester) async {
@@ -163,7 +163,7 @@ void main() {
     expect(find.textContaining('Connexion impossible.'), findsOneWidget);
     api.beforeAnswer = () async {};
     await tap(tester, 'Accepter la mission');
-    expect(find.text('Mission acceptée'), findsOneWidget);
+    expect(find.text('Récupérez le livre'), findsOneWidget);
   });
 
   testWidgets('an unavailable driver goes back to the switch', (tester) async {
@@ -232,7 +232,7 @@ void main() {
 
   testWidgets('accessibility: the screens of a driver', (tester) async {
     final semantics = tester.ensureSemantics();
-    api.ongoing = [missionModel(id: 'ongoing', status: 'ASSIGNED')];
+    api.transported = [missionModel(id: 'ongoing', status: 'ASSIGNED')];
     final container = await open(tester);
     expect(
       tester.getSemantics(find.text('Disponible')),

@@ -10,15 +10,14 @@ import '../../../core/widgets/async_content.dart';
 import '../../../core/widgets/bottom_actions.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import '../../../core/widgets/info_card.dart';
-import '../../../core/widgets/info_line.dart';
 import '../../../core/widgets/load_error.dart';
 import '../../../core/widgets/message_block.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/route_stops.dart';
 import '../../../core/widgets/skeleton_block.dart';
-import '../../../core/widgets/status_badge.dart';
 import '../view_models/mission_answer_view_model.dart';
 import '../view_models/mission_detail_view_model.dart';
+import 'mission_progress.dart';
 
 const _padding = EdgeInsets.fromLTRB(
   AppSpacing.inset,
@@ -29,8 +28,7 @@ const _padding = EdgeInsets.fromLTRB(
 
 void _goToMissions(BuildContext context) => context.go(AppRoutes.missions);
 
-/// L02 - Détail de la mission. L03 will replace the accepted one, in
-/// milestone 7.
+/// L02 - Détail de la mission, then L03 once the driver has accepted it.
 class MissionDetailView extends ConsumerWidget {
   const MissionDetailView({super.key, required this.id});
 
@@ -62,7 +60,7 @@ class MissionDetailView extends ConsumerWidget {
       ),
       data: (mission) => switch (mission) {
         MissionSummary() => _Offer(mission),
-        Delivery() => _Accepted(mission),
+        Delivery() => MissionProgress(mission),
       },
     );
   }
@@ -203,67 +201,6 @@ Widget _missionsButton(BuildContext context) => OutlinedButton(
   onPressed: () => _goToMissions(context),
   child: const Text('Voir les missions'),
 );
-
-class _Accepted extends StatelessWidget {
-  const _Accepted(this.delivery);
-
-  final Delivery delivery;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(),
-      body: SingleChildScrollView(
-        padding: _padding,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.section,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.list,
-              children: [
-                Semantics(
-                  container: true,
-                  header: true,
-                  child: const Text(
-                    'Mission acceptée',
-                    style: AppTextStyles.headline,
-                  ),
-                ),
-                StatusBadge.delivery(delivery.status),
-              ],
-            ),
-            RouteStops(
-              from: RouteStop(
-                label: 'Collecte',
-                name: delivery.senderName,
-                address: delivery.pickupAddress,
-              ),
-              to: RouteStop(
-                label: 'Remise',
-                name: delivery.recipientName,
-                address: delivery.destinationAddress,
-              ),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.list,
-              children: [
-                InfoLine(label: 'Livre', value: delivery.bookTitle),
-                InfoLine(
-                  label: 'À encaisser à la remise',
-                  value: delivery.price.label,
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-      bottomNavigationBar: BottomActions(children: [_missionsButton(context)]),
-    );
-  }
-}
 
 class _Skeleton extends StatelessWidget {
   const _Skeleton();

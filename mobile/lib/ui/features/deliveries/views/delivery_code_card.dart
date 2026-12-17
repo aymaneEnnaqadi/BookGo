@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../domain/models/app_exception.dart';
 import '../../../../domain/models/delivery.dart';
+import '../../../core/format/code_formatter.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/async_content.dart';
 import '../view_models/delivery_code_view_model.dart';
@@ -10,6 +11,8 @@ import '../view_models/delivery_code_view_model.dart';
 /// M08, code that the member gives to the driver.
 class DeliveryCodeCard extends ConsumerWidget {
   const DeliveryCodeCard(this.codeKey, {super.key});
+
+  static const _blockedCode = 'CODE_ATTEMPTS_EXCEEDED';
 
   final CodeKey codeKey;
 
@@ -38,21 +41,26 @@ class DeliveryCodeCard extends ConsumerWidget {
               loading: const _CodeSkeleton(),
               error: (error) => _Lines([
                 Text(switch (error) {
+                  AppException(code: _blockedCode) =>
+                    'Ce code est bloqué après cinq essais incorrects du '
+                        'livreur. La mission ne peut plus continuer.',
                   AppException(code: AppException.networkCode) =>
                     "Le code n'a pas pu être chargé. Vérifiez votre réseau.",
                   AppException(:final message) => message,
                   _ => "Le code n'a pas pu être chargé.",
                 }, style: AppTextStyles.body),
-                OutlinedButton(
-                  onPressed: ref.read(provider.notifier).retry,
-                  child: const Text('Réessayer'),
-                ),
+                // Nothing unblocks a code.
+                if (error is! AppException || error.code != _blockedCode)
+                  OutlinedButton(
+                    onPressed: ref.read(provider.notifier).retry,
+                    child: const Text('Réessayer'),
+                  ),
               ]),
               data: (code) => _Lines([
                 Semantics(
                   container: true,
                   child: Text(
-                    '${code.substring(0, 3)}\u00A0${code.substring(3)}',
+                    formatCode(code),
                     // Read digit by digit.
                     semanticsLabel: code.split('').join(' '),
                     style: AppTextStyles.headline.copyWith(letterSpacing: 2.24),

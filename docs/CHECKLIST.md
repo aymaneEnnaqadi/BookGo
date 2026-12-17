@@ -199,13 +199,13 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 - [x] Échec de mission : le livre reste indisponible
 
 **Mobile**
-- [ ] L03 — Mission en cours, une étape à la fois
-- [ ] L04 — Historique
-- [ ] M06 et M08 à jour après la remise
+- [x] L03 — Mission en cours, une étape à la fois
+- [x] L04 — Historique
+- [x] M06 et M08 à jour après la remise
 
 **Vérification**
-- [ ] TEST-07 : codes faux et codes justes, à la collecte et à la remise
-- [ ] TEST-08 : paiement simulé enregistré une seule fois
+- [ ] TEST-07 : codes faux et codes justes, à la collecte et à la remise (couvert par les tests du backend et du mobile ; reste à faire dans l'application avec le vrai backend)
+- [ ] TEST-08 : paiement simulé enregistré une seule fois (même remarque)
 
 ## Jalon 8 — Retour, annulation et signalement
 

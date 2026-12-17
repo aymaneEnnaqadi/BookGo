@@ -27,6 +27,16 @@ const alreadyOrganized = AppException(
   message: 'Une autre livraison existe déjà pour cet emprunt.',
 );
 
+const invalidDeliveryState = AppException(
+  code: 'INVALID_DELIVERY_STATE',
+  message: "Cette action n'est pas possible à cette étape.",
+);
+
+const blockedCode = AppException(
+  code: 'CODE_ATTEMPTS_EXCEEDED',
+  message: 'Code bloqué après cinq essais incorrects.',
+);
+
 const priceBelowMinimum = AppException(
   code: 'PRICE_BELOW_MINIMUM',
   message: "Le prix doit être d'au moins 16,00 MAD.",
@@ -53,6 +63,7 @@ DeliveryModel deliveryModel({
   String? pickedUpAt,
   String? deliveredAt,
   String? completedAt,
+  String? failureReason,
 }) => DeliveryModel(
   id: id,
   borrowingId: borrowingId,
@@ -74,9 +85,11 @@ DeliveryModel deliveryModel({
   pickedUpAt: pickedUpAt,
   deliveredAt: deliveredAt,
   completedAt: completedAt,
+  failureReason: failureReason,
 );
 
-/// Times of the steps that [status] has passed.
+/// Times of the steps that [status] has passed. A failed one was assigned, and
+/// also collected when [isCollected].
 DeliveryModel deliveryAt(
   String status, {
   String id = 'delivery',
@@ -84,6 +97,8 @@ DeliveryModel deliveryAt(
   String senderName = 'Youssef Amrani',
   String? recipientId,
   String recipientName = 'Salma Bennani',
+  bool isCollected = false,
+  String failureReason = "Personne à l'adresse de collecte.",
 }) {
   const steps = [
     'PENDING',
@@ -93,7 +108,8 @@ DeliveryModel deliveryAt(
     'DELIVERED',
     'COMPLETED',
   ];
-  final step = status == 'FAILED' ? 1 : steps.indexOf(status);
+  final isFailed = status == 'FAILED';
+  final step = isFailed ? (isCollected ? 2 : 1) : steps.indexOf(status);
   return deliveryModel(
     id: id,
     senderId: senderId,
@@ -106,6 +122,7 @@ DeliveryModel deliveryAt(
     pickedUpAt: step >= 2 ? '2026-12-17T14:05:00' : null,
     deliveredAt: step >= 4 ? '2026-12-17T16:20:00' : null,
     completedAt: step >= 5 ? '2026-12-17T16:22:00' : null,
+    failureReason: isFailed ? failureReason : null,
   );
 }
 
@@ -121,6 +138,21 @@ DeliveryModel sentDeliveryAt(String status, {String id = 'delivery'}) =>
       recipientId: karimId,
       recipientName: 'Karim Alaoui',
     );
+
+/// Delivery of a book of Youssef to Karim, transported by [salma].
+DeliveryModel transportedAt(
+  String status, {
+  String id = 'mission',
+  bool isCollected = false,
+  String failureReason = "Personne à l'adresse de remise, après deux passages.",
+}) => deliveryAt(
+  status,
+  id: id,
+  recipientId: karimId,
+  recipientName: 'Karim Alaoui',
+  isCollected: isCollected,
+  failureReason: failureReason,
+);
 
 DeliverySummaryModel missionModel({
   String id = 'mission',
@@ -145,7 +177,7 @@ class FakeDeliveryApi implements DeliveryApi {
     this.drivers,
     this.deliveries = const [],
     this.available = const [],
-    this.ongoing = const [],
+    this.transported = const [],
   });
 
   /// A new delivery is linked to its borrowing here.
@@ -160,8 +192,11 @@ class FakeDeliveryApi implements DeliveryApi {
   /// Missions without a driver, the oldest first.
   List<DeliverySummaryModel> available;
 
-  /// Missions that [salma] transports.
-  List<DeliverySummaryModel> ongoing;
+  /// Missions of [salma] as a driver, also those that ended.
+  List<DeliverySummaryModel> transported;
+
+  /// Wrong codes received, by operation.
+  final wrongCodes = <String, int>{};
 
   /// Method names and values received, in order.
   final calls = <String>[];
@@ -220,7 +255,7 @@ class FakeDeliveryApi implements DeliveryApi {
     await beforeSearch();
     return _page(
       [
-        for (final mission in ongoing)
+        for (final mission in transported)
           if (statuses.contains(mission.status)) mission,
       ],
       page,
@@ -277,9 +312,106 @@ class FakeDeliveryApi implements DeliveryApi {
     );
     deliveries = [delivery, ...deliveries];
     take(id);
-    ongoing = [missionModel(id: id, status: 'ASSIGNED'), ...ongoing];
+    transported = [missionModel(id: id, status: 'ASSIGNED'), ...transported];
     return delivery;
   }
+
+  @override
+  Future<DeliveryModel> verifyPickup(String id, String code) =>
+      _verify(id, 'PICKUP', code, from: 'ASSIGNED', to: 'PICKED_UP');
+
+  @override
+  Future<DeliveryModel> start(String id) =>
+      _step('start', id, from: ['PICKED_UP'], to: 'IN_TRANSIT');
+
+  @override
+  Future<DeliveryModel> verifyDelivery(String id, String code) =>
+      _verify(id, 'DELIVERY', code, from: 'IN_TRANSIT', to: 'DELIVERED');
+
+  @override
+  Future<DeliveryModel> pay(String id) =>
+      _step('pay', id, from: ['DELIVERED'], to: 'COMPLETED');
+
+  @override
+  Future<DeliveryModel> fail(String id, String reason) => _step(
+    'fail $reason',
+    id,
+    from: ['ASSIGNED', 'PICKED_UP', 'IN_TRANSIT'],
+    to: 'FAILED',
+    failureReason: reason,
+  );
+
+  Future<DeliveryModel> _verify(
+    String id,
+    String operation,
+    String code, {
+    required String from,
+    required String to,
+  }) => _step(
+    'verify $operation $code',
+    id,
+    from: [from],
+    to: to,
+    check: () {
+      final wrong = wrongCodes[operation] ?? 0;
+      if (wrong >= 5) throw blockedCode;
+      if (code == _codes[operation]) return;
+      wrongCodes[operation] = wrong + 1;
+      if (wrong == 4) throw blockedCode;
+      throw AppException(
+        code: 'INVALID_CODE',
+        message: wrong == 3
+            ? 'Code incorrect. Il vous reste 1 essai.'
+            : 'Code incorrect. Il vous reste ${4 - wrong} essais.',
+      );
+    },
+  );
+
+  /// Like the server, a step that is already done gives the same mission.
+  Future<DeliveryModel> _step(
+    String call,
+    String id, {
+    required List<String> from,
+    required String to,
+    void Function()? check,
+    String failureReason = '',
+  }) async {
+    calls.add(call);
+    await beforeAnswer();
+    final old = deliveries.firstWhere(
+      (delivery) => delivery.id == id,
+      orElse: () => throw deliveryNotFound,
+    );
+    if (check == null && old.status == to) return old;
+    if (!from.contains(old.status)) throw invalidDeliveryState;
+    check?.call();
+    return advance(id, to, failureReason: failureReason);
+  }
+
+  /// Puts the mission of [salma] at [status].
+  DeliveryModel advance(String id, String status, {String failureReason = ''}) {
+    final isCollected = deliveries.any(
+      (delivery) => delivery.id == id && delivery.pickedUpAt != null,
+    );
+    final delivery = transportedAt(
+      status,
+      id: id,
+      isCollected: isCollected,
+      failureReason: failureReason,
+    );
+    deliveries = [
+      delivery,
+      for (final other in deliveries)
+        if (other.id != id) other,
+    ];
+    transported = [
+      for (final mission in transported)
+        mission.id == id ? missionModel(id: id, status: status) : mission,
+    ];
+    return delivery;
+  }
+
+  static const _codes = {'PICKUP': '482915', 'DELIVERY': '730264'};
 
   @override
   Future<void> refuse(String id) async {
@@ -293,7 +425,7 @@ class FakeDeliveryApi implements DeliveryApi {
   Future<String> getCode(String id, {required String operation}) async {
     calls.add('getCode $operation');
     await beforeCode();
-    return operation == 'PICKUP' ? '482915' : '730264';
+    return _codes[operation]!;
   }
 
   /// Another driver accepts the mission.

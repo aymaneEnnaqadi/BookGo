@@ -214,6 +214,74 @@ void main() {
     expect(changes(), (1, 0));
   });
 
+  test('sends each step of the transport', () async {
+    for (final (send, method, path, body) in [
+      (
+        () => deliveries().verifyCode('a', CodeOperation.pickup, '012345'),
+        'POST',
+        'verify-pickup',
+        {'code': '012345'},
+      ),
+      (() => deliveries().start('a'), 'PATCH', 'start', null),
+      (
+        () => deliveries().verifyCode('a', CodeOperation.delivery, '012345'),
+        'POST',
+        'verify-delivery',
+        {'code': '012345'},
+      ),
+      (() => deliveries().pay('a'), 'POST', 'payment', null),
+      (
+        () => deliveries().fail('a', ' Personne. '),
+        'POST',
+        'failure',
+        {'reason': 'Personne.'},
+      ),
+    ]) {
+      final before = changes().$1;
+      expect((await send()).senderName, 'Youssef Amrani');
+      expect(server.request.method, method);
+      expect(server.request.path, '/deliveries/a/$path');
+      expect(server.request.data, body);
+      expect(changes().$1, before + 1, reason: path);
+    }
+  });
+
+  test('a wrong code changes nothing, a step already done does', () async {
+    refuseWith(400, 'INVALID_CODE');
+    Future<void> verify() => expectLater(
+      deliveries().verifyCode('a', CodeOperation.pickup, '000000'),
+      throwsA(isA<AppException>()),
+    );
+    await verify();
+    expect(changes(), (0, 0));
+    refuseWith(409, 'CODE_ALREADY_USED');
+    await verify();
+    expect(changes(), (1, 0));
+  });
+
+  test('reads the reason of a failure', () async {
+    server.answer = {
+      ..._delivery,
+      'status': 'FAILED',
+      'failureReason': 'Adresse fermée.',
+    };
+    final delivery = await deliveries().getMission('a') as Delivery;
+    expect(delivery.status, DeliveryStatus.failed);
+    expect(delivery.failureReason, 'Adresse fermée.');
+  });
+
+  test('asks for the missions that ended', () async {
+    server.answer = {
+      'content': [_summary],
+      'totalElements': 1,
+    };
+    expect((await deliveries().getPast(page: 2)).items, hasLength(1));
+    expect(
+      server.request.uri.query,
+      'scope=driver&status=COMPLETED&status=FAILED&page=2&size=20',
+    );
+  });
+
   test('reads a code', () async {
     server.answer = {'operation': 'PICKUP', 'code': '012345'};
     expect(await deliveries().getCode('abc', CodeOperation.pickup), '012345');

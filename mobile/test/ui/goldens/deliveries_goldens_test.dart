@@ -128,6 +128,12 @@ void main() {
     server: (api) => api.beforeCode = fail,
   );
   _golden(
+    'M08-code-bloque',
+    route: m08,
+    deliveries: [deliveryAt('IN_TRANSIT')],
+    server: (api) => api.beforeCode = () async => throw blockedCode,
+  );
+  _golden(
     'M08-chargement',
     route: m08,
     server: (api) => api.beforeGet = () => never,

@@ -249,6 +249,34 @@ void main() {
   _golden('M06-refusee', borrowings: [_boite(status: 'REJECTED')]);
   _golden('M06-annulee', borrowings: [_habits(status: 'CANCELLED')]);
   _golden(
+    'M06-proprietaire-livre-emprunte',
+    borrowings: [
+      _habits(
+        bookStatus: 'BORROWED',
+        status: 'BORROWED',
+        acceptedAt: _accepted,
+        borrowedAt: '2026-12-18T12:00:00Z',
+        outboundDeliveryId: 'd',
+      ),
+    ],
+  );
+  _golden(
+    'M06-emprunteur-livre-emprunte',
+    borrowings: [
+      borrowingModel(
+        id: 'habits',
+        bookTitle: 'Atomic Habits',
+        bookAuthor: 'James Clear',
+        bookCoverUrl: 'habits',
+        bookStatus: 'BORROWED',
+        status: 'BORROWED',
+        acceptedAt: _accepted,
+        borrowedAt: '2026-12-18T12:00:00Z',
+        outboundDeliveryId: 'd',
+      ),
+    ],
+  );
+  _golden(
     'M06-restitue',
     borrowings: [
       _habits(

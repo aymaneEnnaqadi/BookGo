@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../theme/app_tokens.dart';
 import 'field_frame.dart';
@@ -21,6 +22,8 @@ class AppTextField extends StatefulWidget {
     this.isPassword = false,
     this.readOnly = false,
     this.lines = 1,
+    this.style = AppTextStyles.body,
+    this.inputFormatters,
   });
 
   final String label;
@@ -41,6 +44,10 @@ class AppTextField extends StatefulWidget {
 
   /// Lines shown. With more than one, the text can have paragraphs.
   final int lines;
+
+  /// Of the text typed by the user.
+  final TextStyle style;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -79,7 +86,8 @@ class _AppTextFieldState extends State<AppTextField> {
           autocorrect: false,
           obscureText: widget.isPassword && _isHidden,
           readOnly: widget.readOnly,
-          style: AppTextStyles.body,
+          style: widget.style,
+          inputFormatters: widget.inputFormatters,
           decoration: InputDecoration(
             hintText: widget.hint,
             hintMaxLines: isMultiline ? widget.lines : 1,

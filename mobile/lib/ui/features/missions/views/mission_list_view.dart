@@ -12,6 +12,7 @@ import '../../../core/widgets/skeleton_block.dart';
 import '../../../core/widgets/status_badge.dart';
 import '../view_models/driver_home_view_model.dart';
 import '../view_models/mission_list_view_model.dart';
+import 'mission_cities.dart';
 
 /// L01 - Accueil livreur.
 class MissionListView extends ConsumerWidget {
@@ -165,7 +166,8 @@ class _MissionCard extends StatelessWidget {
                     spacing: AppSpacing.tight,
                     children: [
                       Text(mission.price.label, style: AppTextStyles.title),
-                      ?_cities,
+                      if (MissionCities.isKnown(mission))
+                        MissionCities(mission, style: AppTextStyles.body),
                       if (isOngoing)
                         StatusBadge.delivery(mission.status)
                       else
@@ -188,33 +190,6 @@ class _MissionCard extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Widget? get _cities {
-    final MissionSummary(:pickupCity, :destinationCity) = mission;
-    if (pickupCity != null && destinationCity != null) {
-      return Wrap(
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: AppSpacing.icon,
-        children: [
-          Text(pickupCity, style: AppTextStyles.body),
-          const Icon(
-            Icons.arrow_forward_rounded,
-            size: 18,
-            color: AppColors.textSecondary,
-            semanticLabel: 'vers',
-          ),
-          Text(destinationCity, style: AppTextStyles.body),
-        ],
-      );
-    }
-    if (pickupCity != null) {
-      return Text('Depuis $pickupCity', style: AppTextStyles.body);
-    }
-    if (destinationCity != null) {
-      return Text('Vers $destinationCity', style: AppTextStyles.body);
-    }
-    return null;
   }
 }
 

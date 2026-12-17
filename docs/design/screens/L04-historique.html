@@ -7,13 +7,50 @@
 </head>
 <body>
 
-<!-- Jalon 5 : état vide seulement. La liste arrive au jalon 7. -->
+<!-- Toucher une mission ouvre L03 : « terminee » ou « echec ». -->
+
+<section class="screen" data-state="normal">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Historique</h1>
+    <ul class="stack" style="gap:24px">
+      <li><a class="mission" href="#"><div class="grow tight"><p class="title zones"><span>Fès</span><i class="icon i-arrow_forward_rounded" aria-label="vers"></i><span>Rabat</span></p><p class="supporting">Livraison, 15,00&nbsp;MAD</p><span class="status s-success">Mission terminée</span></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a></li>
+      <li><a class="mission" href="#"><div class="grow tight"><p class="title zones"><span>Casablanca</span><i class="icon i-arrow_forward_rounded" aria-label="vers"></i><span>Mohammédia</span></p><p class="supporting">Retour, 10,00&nbsp;MAD</p><span class="status s-error">Échec de livraison</span></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a></li>
+      <li><a class="mission" href="#"><div class="grow tight"><p class="title zones"><span>Vers Béni Mellal</span></p><p class="supporting">Livraison, 22,00&nbsp;MAD</p><span class="status s-success">Mission terminée</span></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a></li>
+      <li><a class="mission" href="#"><div class="grow tight"><p class="title">Livraison</p><p class="supporting">12,00&nbsp;MAD</p><span class="status s-success">Mission terminée</span></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a></li>
+      <li><a class="mission" href="#"><div class="grow tight"><p class="title zones"><span>Meknès</span><i class="icon i-arrow_forward_rounded" aria-label="vers"></i><span>Fès</span></p><p class="supporting">Retour, 18,00&nbsp;MAD</p><span class="status s-success">Mission terminée</span></div><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></a></li>
+    </ul>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-local_shipping_outlined" aria-hidden="true"></i>Missions</a><a class="tab" aria-current="page" href="#"><i class="icon i-history_rounded" aria-hidden="true"></i>Historique</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
 
 <section class="screen" data-state="vide">
   <div class="statusbar"></div>
   <main class="content">
     <h1 class="headline">Historique</h1>
     <div class="center"><div class="tight"><h2 class="title">Aucune mission terminée</h2><p class="supporting">Vos missions passées s’afficheront ici.</p></div></div>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-local_shipping_outlined" aria-hidden="true"></i>Missions</a><a class="tab" aria-current="page" href="#"><i class="icon i-history_rounded" aria-hidden="true"></i>Historique</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="chargement">
+  <div class="statusbar"></div>
+  <main class="content" aria-busy="true">
+    <h1 class="headline">Historique</h1>
+    <ul class="stack" style="gap:24px">
+      <li class="stack"><span class="skel" style="width:60%;height:28px"></span><span class="skel" style="width:45%;height:20px"></span><span class="skel" style="width:40%;height:20px"></span></li>
+      <li class="stack"><span class="skel" style="width:80%;height:28px"></span><span class="skel" style="width:45%;height:20px"></span><span class="skel" style="width:40%;height:20px"></span></li>
+      <li class="stack"><span class="skel" style="width:55%;height:28px"></span><span class="skel" style="width:45%;height:20px"></span><span class="skel" style="width:40%;height:20px"></span></li>
+    </ul>
+  </main>
+  <nav class="tabs"><a class="tab" href="#"><i class="icon i-local_shipping_outlined" aria-hidden="true"></i>Missions</a><a class="tab" aria-current="page" href="#"><i class="icon i-history_rounded" aria-hidden="true"></i>Historique</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
+</section>
+
+<section class="screen" data-state="erreur">
+  <div class="statusbar"></div>
+  <main class="content">
+    <h1 class="headline">Historique</h1>
+    <div class="center"><div class="tight"><h2 class="title">Connexion impossible</h2><p class="supporting">Vérifiez votre réseau, puis réessayez.</p></div><button class="btn btn-secondary">Réessayer</button></div>
   </main>
   <nav class="tabs"><a class="tab" href="#"><i class="icon i-local_shipping_outlined" aria-hidden="true"></i>Missions</a><a class="tab" aria-current="page" href="#"><i class="icon i-history_rounded" aria-hidden="true"></i>Historique</a><a class="tab" href="#"><i class="icon i-person_outlined" aria-hidden="true"></i>Profil</a></nav>
 </section>

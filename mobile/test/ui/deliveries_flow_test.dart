@@ -245,6 +245,53 @@ void main() {
     expect(find.text('730${_nbsp}264'), findsOneWidget);
   });
 
+  testWidgets('a blocked code cannot be asked again', (tester) async {
+    api
+      ..deliveries = [deliveryAt('IN_TRANSIT')]
+      ..beforeCode = () async => throw blockedCode;
+    await open(tester, AppRoutes.delivery('b', 'delivery'));
+    expect(find.textContaining('Ce code est bloqué'), findsOneWidget);
+    expect(find.text('Réessayer'), findsNothing);
+  });
+
+  testWidgets('both members read why a delivery failed', (tester) async {
+    api.deliveries = [
+      deliveryAt('FAILED', id: 'received'),
+      sentDeliveryAt('FAILED', id: 'sent'),
+    ];
+    final container = await open(tester, AppRoutes.delivery('b', 'received'));
+    expect(find.textContaining("Personne à l'adresse"), findsOneWidget);
+    container.read(appRouterProvider).go(AppRoutes.delivery('lent', 'sent'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining("Personne à l'adresse"), findsOneWidget);
+  });
+
+  testWidgets('M06 is right when the user comes back after the handover', (
+    tester,
+  ) async {
+    api
+      ..deliveries = [deliveryAt('IN_TRANSIT')]
+      ..borrowings!.link('b', 'delivery');
+    await open(tester, AppRoutes.borrowing('b'));
+    await tap(tester, 'Suivre la livraison');
+
+    api.borrowings!.borrowings = [
+      borrowingModel(
+        id: 'b',
+        bookStatus: 'BORROWED',
+        status: 'BORROWED',
+        acceptedAt: '2026-12-15T12:00:00Z',
+        borrowedAt: '2026-12-18T12:00:00Z',
+        outboundDeliveryId: 'delivery',
+      ),
+    ];
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Le livre est chez vous'), findsOneWidget);
+    await tap(tester, 'Voir la livraison');
+    expect(find.text('Progression'), findsOneWidget);
+  });
+
   testWidgets('a code already used shows the new step', (tester) async {
     api.deliveries = [sentDeliveryAt('ASSIGNED')];
     api.beforeCode = () async {

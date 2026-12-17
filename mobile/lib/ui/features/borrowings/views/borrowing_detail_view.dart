@@ -196,8 +196,15 @@ class _NextStep extends StatelessWidget {
         null,
         isOwner ? 'Votre livre vous a été rendu.' : 'Vous avez rendu ce livre.',
       ),
-      // Come with the deliveries, in milestones 7 and 8.
-      BorrowingStatus.borrowed || BorrowingStatus.returning => null,
+      BorrowingStatus.borrowed =>
+        isOwner
+            ? (
+                'Le livre est chez $borrowerName',
+                "$borrowerName organisera son retour jusqu'à vous.",
+              )
+            : ('Le livre est chez vous', 'Bonne lecture !'),
+      // Comes with the return, in milestone 8.
+      BorrowingStatus.returning => null,
     };
   }
 
@@ -334,6 +341,15 @@ class _Actions extends ConsumerWidget {
             AppRoutes.delivery(borrowing.id, borrowing.outboundDeliveryId!),
           ),
           child: const Text('Suivre la livraison'),
+        )
+      // The delivery can still wait for its payment.
+      else if (borrowing.status == BorrowingStatus.borrowed &&
+          borrowing.hasDelivery)
+        OutlinedButton(
+          onPressed: () => context.go(
+            AppRoutes.delivery(borrowing.id, borrowing.outboundDeliveryId!),
+          ),
+          child: const Text('Voir la livraison'),
         )
       else if (!isOwner && borrowing.status == BorrowingStatus.rejected)
         OutlinedButton(

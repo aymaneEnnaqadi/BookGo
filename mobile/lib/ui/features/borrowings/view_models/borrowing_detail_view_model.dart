@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../data/repositories/borrowing_repository.dart';
 import '../../../../data/repositories/session_repository.dart';
 import '../../../../domain/models/borrowing.dart';
+import '../../../core/lists/reload_on_return.dart';
 
 final borrowingDetailViewModelProvider = AsyncNotifierProvider.autoDispose
     .family<BorrowingDetailViewModel, Borrowing, String>(
@@ -20,7 +21,11 @@ class BorrowingDetailViewModel extends AsyncNotifier<Borrowing> {
   @override
   Future<Borrowing> build() {
     ref.listen(borrowingChangesProvider, (_, _) => ref.invalidateSelf());
-    return ref.read(borrowingRepositoryProvider).getBorrowing(id);
+    // The status follows the handovers, which the user sees in M08.
+    return ref.reloadingOnReturn(
+      () => ref.read(borrowingRepositoryProvider).getBorrowing(id),
+      reload: ref.invalidateSelf,
+    );
   }
 
   bool isOwner(Borrowing borrowing) =>

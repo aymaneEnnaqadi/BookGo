@@ -15,8 +15,8 @@ import '../../features/driver_application/views/driver_application_view.dart';
 import '../../features/driver_application/views/driver_form_view.dart';
 import '../../features/deliveries/views/delivery_request_view.dart';
 import '../../features/deliveries/views/delivery_tracking_view.dart';
-import '../../features/missions/views/empty_history_view.dart';
 import '../../features/missions/views/mission_detail_view.dart';
+import '../../features/missions/views/mission_history_view.dart';
 import '../../features/missions/views/mission_list_view.dart';
 import '../../features/profile/views/edit_profile_view.dart';
 import '../../features/profile/views/profile_view.dart';
@@ -62,8 +62,9 @@ abstract final class AppRoutes {
   static String delivery(String borrowingId, String id) =>
       '${borrowing(borrowingId)}/deliveries/$id';
 
-  /// L02.
+  /// L02, then L03.
   static String mission(String id) => '$missions/$id';
+  static String pastMission(String id) => '$missionHistory/$id';
   static String editLibraryBook(String id) => '${libraryBook(id)}/edit';
 }
 
@@ -94,6 +95,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       page('edit', (state) => EditBookView(id: state.pathParameters['id']!)),
     ],
+  );
+
+  GoRoute missionPage() => page(
+    ':id',
+    (state) => MissionDetailView(id: state.pathParameters['id']!),
   );
 
   StatefulShellBranch tab(
@@ -186,13 +192,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => SpaceTabs.driver(shell: shell),
         branches: [
-          tab(AppRoutes.missions, const MissionListView(), [
-            page(
-              ':id',
-              (state) => MissionDetailView(id: state.pathParameters['id']!),
-            ),
+          tab(AppRoutes.missions, const MissionListView(), [missionPage()]),
+          tab(AppRoutes.missionHistory, const MissionHistoryView(), [
+            missionPage(),
           ]),
-          tab(AppRoutes.missionHistory, const EmptyHistoryView()),
           tab(
             AppRoutes.driverSpaceProfile,
             const ProfileView(isInDriverSpace: true),

@@ -1,11 +1,10 @@
-import 'dart:async';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 
 import '../../../domain/models/app_exception.dart';
 import '../../../domain/models/result_page.dart';
+import 'reload_on_return.dart';
 
 /// The pages loaded so far.
 @immutable
@@ -44,25 +43,13 @@ abstract class PagedListViewModel<T> extends AsyncNotifier<PagedList<T>> {
   bool get reloadsOnReturn => false;
 
   @override
-  Future<PagedList<T>> build() async {
+  Future<PagedList<T>> build() {
     for (final change in changes) {
       ref.listen(change, (_, _) => ref.invalidateSelf());
     }
-    var isLoaded = false;
-    if (reloadsOnReturn) {
-      // The list is paused while the user is on another screen.
-      ref.onResume(
-        () => scheduleMicrotask(() {
-          // Opening the screen for the first time also resumes the list.
-          if (isLoaded && ref.mounted) reload();
-        }),
-      );
-    }
-    try {
-      return await load();
-    } finally {
-      isLoaded = true;
-    }
+    return reloadsOnReturn
+        ? ref.reloadingOnReturn(load, reload: reload)
+        : load();
   }
 
   /// Loads the beginning of the list.

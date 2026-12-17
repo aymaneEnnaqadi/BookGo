@@ -74,9 +74,31 @@ class DeliveryApi {
     return MissionModel.fromJson(response.data!);
   });
 
-  Future<DeliveryModel> accept(String id) => guardApiCall(() async {
-    final response = await _dio.patch<Map<String, dynamic>>(
-      '/deliveries/$id/accept',
+  Future<DeliveryModel> accept(String id) => _change('PATCH', '$id/accept');
+
+  Future<DeliveryModel> verifyPickup(String id, String code) =>
+      _change('POST', '$id/verify-pickup', {'code': code});
+
+  Future<DeliveryModel> start(String id) => _change('PATCH', '$id/start');
+
+  Future<DeliveryModel> verifyDelivery(String id, String code) =>
+      _change('POST', '$id/verify-delivery', {'code': code});
+
+  Future<DeliveryModel> pay(String id) => _change('POST', '$id/payment');
+
+  Future<DeliveryModel> fail(String id, String reason) =>
+      _change('POST', '$id/failure', {'reason': reason});
+
+  /// Every step of the driver answers with the mission.
+  Future<DeliveryModel> _change(
+    String method,
+    String path, [
+    Map<String, String>? data,
+  ]) => guardApiCall(() async {
+    final response = await _dio.request<Map<String, dynamic>>(
+      '/deliveries/$path',
+      data: data,
+      options: Options(method: method),
     );
     return DeliveryModel.fromJson(response.data!);
   });

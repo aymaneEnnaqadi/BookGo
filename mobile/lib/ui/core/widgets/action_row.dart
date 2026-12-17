@@ -16,7 +16,9 @@ class ActionRow extends StatelessWidget {
 
   final IconData? icon;
   final String label;
-  final VoidCallback onTap;
+
+  /// Null while the action is not possible.
+  final VoidCallback? onTap;
   final IconData? trailing;
   final bool isDestructive;
 

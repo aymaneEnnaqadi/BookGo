@@ -251,7 +251,11 @@ class _Now extends StatelessWidget {
       ),
       DeliveryStatus.failed => (
         'La livraison a échoué',
-        'Le livre reste réservé.',
+        [
+          if (delivery.failureReason case final reason?)
+            'Motif du livreur : « $reason »',
+          'Le livre reste indisponible.',
+        ].join('\n'),
       ),
       DeliveryStatus.cancelled => (
         'Livraison annulée',

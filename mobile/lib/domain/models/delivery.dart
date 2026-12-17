@@ -28,6 +28,9 @@ enum DeliveryStatus {
 
   /// The driver still has something to do.
   static const ongoing = {assigned, pickedUp, inTransit, delivered};
+
+  /// What the driver sees in their history.
+  static const past = {completed, failed};
 }
 
 /// The two handovers, each proved by the code of one member.
@@ -94,6 +97,7 @@ class Delivery extends Mission {
     required this.pickedUpAt,
     required this.deliveredAt,
     required this.completedAt,
+    required this.failureReason,
   });
 
   final String borrowingId;
@@ -115,6 +119,9 @@ class Delivery extends Mission {
   final DateTime? pickedUpAt;
   final DateTime? deliveredAt;
   final DateTime? completedAt;
+
+  /// Written by the driver, only after a failure.
+  final String? failureReason;
 
   String get payerName => payerId == senderId ? senderName : recipientName;
 

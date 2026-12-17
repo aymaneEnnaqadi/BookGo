@@ -17,7 +17,7 @@ final deliveryRepositoryProvider = Provider<DeliveryRepository>(
   ),
 );
 
-/// Changes when the user organizes, accepts or refuses a delivery, or learns
+/// Changes when the user organizes, answers or transports a delivery, or learns
 /// that what the screen shows is out of date. The screens that show deliveries
 /// listen to it, to load them again.
 final deliveryChangesProvider = NotifierProvider<DeliveryChanges, int>(
@@ -125,6 +125,15 @@ class DeliveryRepository {
     size: 100,
   )).toDomain().items;
 
+  /// Missions that the user finished or stopped, the last accepted first.
+  Future<ResultPage<MissionSummary>> getPast({required int page}) async =>
+      (await _api.search(
+        scope: 'driver',
+        statuses: [for (final status in DeliveryStatus.past) status.code],
+        page: page,
+        size: ResultPage.size,
+      )).toDomain();
+
   Future<Mission> getMission(String id) async =>
       (await _api.getDelivery(id)).toDomain();
 
@@ -137,6 +146,30 @@ class DeliveryRepository {
     await _api.refuse(id);
     _refused.add(id);
   });
+
+  /// Proves a handover with the [code] that the member showed. It must have six
+  /// digits: a wrong one uses one of the five attempts.
+  Future<Delivery> verifyCode(
+    String id,
+    CodeOperation operation,
+    String code,
+  ) => _change(
+    () async => (await switch (operation) {
+      CodeOperation.pickup => _api.verifyPickup(id, code),
+      CodeOperation.delivery => _api.verifyDelivery(id, code),
+    }).toDomain(),
+  );
+
+  Future<Delivery> start(String id) =>
+      _change(() async => (await _api.start(id)).toDomain());
+
+  /// Records the price of the mission. The server does it once.
+  Future<Delivery> pay(String id) =>
+      _change(() async => (await _api.pay(id)).toDomain());
+
+  /// Stops the mission for good. Both members read the [reason].
+  Future<Delivery> fail(String id, String reason) =>
+      _change(() async => (await _api.fail(id, reason.trim())).toDomain());
 
   /// The six digits that the user gives to the driver.
   Future<String> getCode(String id, CodeOperation operation) async {

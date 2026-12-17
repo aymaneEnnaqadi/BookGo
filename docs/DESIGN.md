@@ -295,13 +295,13 @@ Ces écrans sont utilisés debout, parfois en plein soleil et d'une seule main. 
 | PICKED_UP | Adresse de destination | « Démarrer le transport » |
 | IN_TRANSIT | Adresse de destination, saisie du code de livraison | « Valider la remise » |
 | DELIVERED | Montant à encaisser, non modifiable | « Enregistrer le paiement » |
-| COMPLETED | Récapitulatif | « Voir les missions » |
+| COMPLETED, FAILED | Récapitulatif, avec le motif après un échec | « Voir les missions » |
 
 - Code incorrect : garder la saisie, afficher l'erreur sous le champ et ne pas changer d'étape. L'API donne le nombre d'essais restants dans son message. Tentatives épuisées : remplacer la saisie par l'explication et proposer « Déclarer un échec », car un code bloqué le reste.
 - Ne jamais afficher le code attendu au livreur.
 - « Signaler un problème » reste accessible (jalon 8). « Déclarer un échec » demande un motif et une confirmation, de ASSIGNED à IN_TRANSIT. Dire que les deux membres liront ce motif.
 
-**L04 — Historique.** Missions terminées ou échouées : type, prix, statut. Pas de total des gains.
+**L04 — Historique.** Missions terminées ou échouées : villes si elles sont connues, type, prix, statut. Toucher une mission ouvre son récapitulatif (L03). Pas de total des gains.
 
 ## 9. À ne pas dessiner
 
