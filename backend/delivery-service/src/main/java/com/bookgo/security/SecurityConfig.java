@@ -27,7 +27,9 @@ public class SecurityConfig {
 				.requestMatchers("/api/v1/admin/**")
 				.hasRole("ADMIN")
 				.requestMatchers("/api/v1/deliveries/available", "/api/v1/deliveries/*/accept",
-						"/api/v1/deliveries/*/refuse")
+						"/api/v1/deliveries/*/refuse", "/api/v1/deliveries/*/verify-pickup",
+						"/api/v1/deliveries/*/start", "/api/v1/deliveries/*/verify-delivery",
+						"/api/v1/deliveries/*/payment", "/api/v1/deliveries/*/failure")
 				.hasRole("DRIVER")
 				// An administrator reads one delivery. A driver is also a member.
 				.requestMatchers(HttpMethod.GET, "/api/v1/pricing", "/api/v1/deliveries/*")

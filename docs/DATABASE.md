@@ -253,7 +253,7 @@ pricing_config est une configuration singleton indépendante ; son montant est c
 | picked_up_at | TIMESTAMPTZ | NULL avant collecte vérifiée |
 | delivered_at | TIMESTAMPTZ | NULL avant remise vérifiée |
 | completed_at | TIMESTAMPTZ | NULL avant clôture |
-| failure_reason | TEXT | NULL hors échec |
+| failure_reason | TEXT | NULL hors échec ; motif du livreur, lisible par les deux membres |
 
 CHECK sender_id <> recipient_id et CHECK payer_id IN (sender_id, recipient_id). Le service valide l'identité de l'emprunteur, le type de mission et les participants auprès de Book Service.
 
@@ -274,7 +274,7 @@ Un index unique partiel sur (borrowing_id, type) excluant CANCELLED empêche deu
 | used_at | TIMESTAMPTZ | NULL tant que non utilisé |
 | blocked_at | TIMESTAMPTZ | NULL tant que non bloqué |
 
-UQ (delivery_id, operation). Deux codes distincts sont générés par mission affectée. Le membre autorisé peut récupérer son code déchiffré via un endpoint protégé, mais le livreur ne peut pas consulter le code attendu. La clé de chiffrement (CODES_ENCRYPTION_KEY, AES-256-GCM) est conservée hors base et hors Git. Un code reste valable jusqu'à son usage ou la fin de la mission. La validation est atomique avec la transition de statut, limite les essais (maximum proposé : 5) et refuse les codes utilisés, bloqués ou liés à une mission clôturée. La procédure de déblocage nécessite un signalement ; aucun contournement de vérification.
+UQ (delivery_id, operation). Deux codes distincts sont générés par mission affectée. Le membre autorisé peut récupérer son code déchiffré via un endpoint protégé, mais le livreur ne peut pas consulter le code attendu. La clé de chiffrement (CODES_ENCRYPTION_KEY, AES-256-GCM) est conservée hors base et hors Git. Un code reste valable jusqu'à son usage ou la fin de la mission. La validation est atomique avec la transition de statut, limite les essais à 5 et refuse les codes utilisés, bloqués ou liés à une mission clôturée. Un code bloqué n'est jamais débloqué : le livreur déclare un échec. Aucun contournement de vérification.
 
 ### 4.4 payments
 
@@ -395,7 +395,6 @@ Le script d'initialisation PostgreSQL crée les trois bases, leurs propriétaire
 
 ## 9. Points à valider avant implémentation
 
-- Traitement des codes bloqués, après les cinq essais permis.
 - Validation des flux de récupération après une annulation.
 
 Ce document décrit les modèles logiques et contraintes proposés. Les migrations SQL effectives et les tests de concurrence seront réalisés pendant l'implémentation.

@@ -79,6 +79,9 @@ public class Delivery implements Persistable<UUID> {
 
 	private Instant completedAt;
 
+	@Column(columnDefinition = "text")
+	private String failureReason;
+
 	@CreationTimestamp
 	@Column(updatable = false)
 	private Instant createdAt;
@@ -131,6 +134,31 @@ public class Delivery implements Persistable<UUID> {
 
 	public boolean hasParticipant(UUID userId) {
 		return this.senderId.equals(userId) || this.recipientId.equals(userId);
+	}
+
+	public void pickUp(Instant now) {
+		this.status = DeliveryStatus.PICKED_UP;
+		this.pickedUpAt = now;
+	}
+
+	public void start() {
+		this.status = DeliveryStatus.IN_TRANSIT;
+	}
+
+	public void deliver(Instant now) {
+		this.status = DeliveryStatus.DELIVERED;
+		this.deliveredAt = now;
+	}
+
+	public void complete(Instant now) {
+		this.status = DeliveryStatus.COMPLETED;
+		this.completedAt = now;
+	}
+
+	/** The times already there keep the last proven step. */
+	public void fail(String reason) {
+		this.status = DeliveryStatus.FAILED;
+		this.failureReason = reason;
 	}
 
 	/** The address given by the borrower, who organises the delivery. */
@@ -221,6 +249,10 @@ public class Delivery implements Persistable<UUID> {
 
 	public Instant getCompletedAt() {
 		return this.completedAt;
+	}
+
+	public String getFailureReason() {
+		return this.failureReason;
 	}
 
 }

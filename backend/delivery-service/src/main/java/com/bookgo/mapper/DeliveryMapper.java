@@ -21,7 +21,7 @@ public class DeliveryMapper {
 				delivery.getPickupAddress(), delivery.getDestinationAddress(), delivery.getMinimumPrice(),
 				delivery.getProposedPrice(), CURRENCY, delivery.getStatus(), paymentStatus, delivery.getCreatedAt(),
 				delivery.getAssignedAt(), delivery.getPickedUpAt(), delivery.getDeliveredAt(),
-				delivery.getCompletedAt());
+				delivery.getCompletedAt(), delivery.getFailureReason());
 	}
 
 	public DeliverySummaryDto toSummary(Delivery delivery) {

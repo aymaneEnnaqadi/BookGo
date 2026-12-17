@@ -209,6 +209,7 @@ Après validation, la réception du livre est confirmée.
 
 - La collecte doit précéder la livraison.
 - Un code incorrect ne modifie pas le statut de la mission.
+- Après cinq codes incorrects, le code est bloqué définitivement. Le livreur déclare un échec, dont les deux membres peuvent lire le motif.
 - Chaque code correspond à une mission et une opération précises.
 - Un code utilisé ne peut pas être réutilisé.
 - Le livreur ne peut pas consulter directement la valeur attendue du code.

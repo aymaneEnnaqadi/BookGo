@@ -18,6 +18,8 @@ import org.hibernate.annotations.CreationTimestamp;
 @Table(name = "verification_codes")
 public class VerificationCode {
 
+	private static final int MAX_ATTEMPTS = 5;
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.UUID)
 	private UUID id;
@@ -61,6 +63,26 @@ public class VerificationCode {
 
 	public boolean isUsed() {
 		return this.usedAt != null;
+	}
+
+	public void use(Instant now) {
+		this.usedAt = now;
+	}
+
+	/** Nothing unblocks a code: the driver can only declare a failure. */
+	public boolean isBlocked() {
+		return this.blockedAt != null;
+	}
+
+	public void recordFailedAttempt(Instant now) {
+		this.failedAttempts++;
+		if (getRemainingAttempts() == 0) {
+			this.blockedAt = now;
+		}
+	}
+
+	public int getRemainingAttempts() {
+		return Math.max(0, MAX_ATTEMPTS - this.failedAttempts);
 	}
 
 	public String getCodeCiphertext() {

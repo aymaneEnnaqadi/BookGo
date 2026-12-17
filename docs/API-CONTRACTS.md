@@ -231,11 +231,11 @@ Réponse 201 :
 |---|---|
 | PricingDto | minimumPrice, currency ("MAD"), updatedAt |
 | DeliverySummaryDto | id, type, proposedPrice, currency, pickupCityOrArea, destinationCityOrArea, status |
-| DeliveryDto | id, borrowingId, type, bookTitle, senderId, senderName, recipientId, recipientName, payerId, driverId?, driverName?, pickupAddress, destinationAddress, minimumPrice, proposedPrice, currency, status, paymentStatus, createdAt, assignedAt?, pickedUpAt?, deliveredAt?, completedAt? |
+| DeliveryDto | id, borrowingId, type, bookTitle, senderId, senderName, recipientId, recipientName, payerId, driverId?, driverName?, pickupAddress, destinationAddress, minimumPrice, proposedPrice, currency, status, paymentStatus, createdAt, assignedAt?, pickedUpAt?, deliveredAt?, completedAt?, failureReason? |
 | CodeDto | operation, code |
 | IncidentDto | id, borrowingId, deliveryId?, category, description, status, resolution?, createdAt |
 
-DeliverySummaryDto est utilisé avant affectation : aucun code, contact ou adresse précise. Les quartiers sont facultatifs dans le résumé : ils proviennent uniquement d'une zone générale identifiable sans divulguer l'adresse précise ; sinon ils sont null. Le serveur ne renvoie qu'une ville marocaine de sa liste, reconnue à la fin de l'adresse (« Agdal, Rabat » donne « Rabat »). DeliveryDto complet est réservé aux participants autorisés et à l'administration. L'administration ne reçoit pas les codes secrets.
+DeliverySummaryDto est utilisé avant affectation : aucun code, contact ou adresse précise. Les quartiers sont facultatifs dans le résumé : ils proviennent uniquement d'une zone générale identifiable sans divulguer l'adresse précise ; sinon ils sont null. Le serveur ne renvoie qu'une ville marocaine de sa liste, reconnue à la fin de l'adresse (« Agdal, Rabat » donne « Rabat »). DeliveryDto complet est réservé aux participants autorisés et à l'administration. failureReason est le motif écrit par le livreur après un échec ; les deux membres peuvent le lire. L'administration ne reçoit pas les codes secrets.
 
 ### 4.2 Endpoints tarifaires et missions
 
@@ -323,9 +323,19 @@ Le livreur envoie POST /deliveries/{id}/verify-pickup ou verify-delivery :
 {"code":"123456"}
 ```
 
-PICKUP est le code de l'expéditeur et DELIVERY celui du destinataire. L'autre participant reçoit 403 ACCESS_DENIED et toute autre personne 404. Avant l'affectation ou après un échec, la réponse est 409 INVALID_DELIVERY_STATE ; après usage, 409 CODE_ALREADY_USED.
+PICKUP est le code de l'expéditeur et DELIVERY celui du destinataire. L'autre participant reçoit 403 ACCESS_DENIED et toute autre personne 404. Avant l'affectation ou après un échec, la réponse est 409 INVALID_DELIVERY_STATE ; après usage, 409 CODE_ALREADY_USED ; après le blocage du code, 429 CODE_ATTEMPTS_EXCEEDED.
 
 Un code reste valable jusqu'à son usage ou la fin de la mission. Il a six chiffres. Cinq essais sont permis par code ; les codes ne sont jamais inclus dans les journaux.
+
+| Réponse à un code | Cas |
+|---|---|
+| 400 VALIDATION_ERROR | Le code n'a pas six chiffres ; aucun essai n'est compté |
+| 400 INVALID_CODE | Code incorrect ; le message donne le nombre d'essais restants, et le statut ne change pas |
+| 429 CODE_ATTEMPTS_EXCEEDED | Cinquième code incorrect, puis tout essai suivant, même avec le bon code |
+| 409 CODE_ALREADY_USED | Code déjà utilisé, par exemple si la première réponse a été perdue : relire la mission |
+| 409 INVALID_DELIVERY_STATE | La mission n'est pas à cette étape ; aucun essai n'est compté |
+
+Un code bloqué le reste. Le livreur déclare alors un échec.
 
 Transitions autorisées :
 
@@ -339,7 +349,11 @@ Transitions autorisées :
 | Annuler | PENDING | CANCELLED |
 | Enregistrer échec | ASSIGNED, PICKED_UP ou IN_TRANSIT | FAILED |
 
-Le paiement ne reçoit pas de montant depuis le client : le serveur enregistre le prix confirmé de la mission. Un appel répété après paiement renvoie l'état existant, sans créer de paiement supplémentaire.
+Le paiement ne reçoit pas de montant depuis le client : le serveur enregistre le prix confirmé de la mission. Un appel répété après paiement renvoie l'état existant, sans créer de paiement supplémentaire. De même, répéter start ou failure renvoie la mission inchangée ; le premier motif est conservé.
+
+Le motif d'un échec (reason) est obligatoire, 500 caractères maximum. Après un échec, Book Service ne reçoit aucun événement : le livre reste indisponible et la mission n'est pas remplacée.
+
+Ces cinq routes exigent le rôle DRIVER et sont réservées au livreur affecté : un participant reçoit 403 ACCESS_DENIED, toute autre personne 404. Un livreur devenu indisponible ou suspendu peut terminer la mission qu'il a acceptée, car il peut avoir le livre.
 
 La réception vérifiée déclenche la synchronisation avec Book Service, indépendamment de la clôture du paiement. La remise aller démarre l'emprunt ; la remise retour termine l'emprunt et rend le livre disponible.
 

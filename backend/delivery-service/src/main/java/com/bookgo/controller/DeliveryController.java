@@ -5,16 +5,19 @@ import java.util.Set;
 import java.util.UUID;
 
 import com.bookgo.dto.CodeDto;
+import com.bookgo.dto.CodeRequest;
 import com.bookgo.dto.DeliveryDto;
 import com.bookgo.dto.DeliveryRequest;
 import com.bookgo.dto.DeliverySummaryDto;
 import com.bookgo.dto.DeliveryView;
+import com.bookgo.dto.FailureRequest;
 import com.bookgo.dto.PageDto;
 import com.bookgo.entity.CodeOperation;
 import com.bookgo.entity.DeliveryScope;
 import com.bookgo.entity.DeliveryStatus;
 import com.bookgo.service.ICodeService;
 import com.bookgo.service.IDeliveryService;
+import com.bookgo.service.ITransportService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -44,9 +47,13 @@ public class DeliveryController {
 
 	private final ICodeService codeService;
 
-	public DeliveryController(IDeliveryService deliveryService, ICodeService codeService) {
+	private final ITransportService transportService;
+
+	public DeliveryController(IDeliveryService deliveryService, ICodeService codeService,
+			ITransportService transportService) {
 		this.deliveryService = deliveryService;
 		this.codeService = codeService;
+		this.transportService = transportService;
 	}
 
 	@PostMapping
@@ -94,6 +101,34 @@ public class DeliveryController {
 	CodeDto getCode(@AuthenticationPrincipal Jwt token, @PathVariable UUID id,
 			@RequestParam CodeOperation operation) {
 		return this.codeService.getCode(userId(token), id, operation);
+	}
+
+	@PostMapping("/{id}/verify-pickup")
+	DeliveryDto verifyPickup(@AuthenticationPrincipal Jwt token, @PathVariable UUID id,
+			@Valid @RequestBody CodeRequest request) {
+		return this.transportService.verifyPickup(userId(token), id, request.code());
+	}
+
+	@PatchMapping("/{id}/start")
+	DeliveryDto start(@AuthenticationPrincipal Jwt token, @PathVariable UUID id) {
+		return this.transportService.start(userId(token), id);
+	}
+
+	@PostMapping("/{id}/verify-delivery")
+	DeliveryDto verifyDelivery(@AuthenticationPrincipal Jwt token, @PathVariable UUID id,
+			@Valid @RequestBody CodeRequest request) {
+		return this.transportService.verifyDelivery(userId(token), id, request.code());
+	}
+
+	@PostMapping("/{id}/payment")
+	DeliveryDto pay(@AuthenticationPrincipal Jwt token, @PathVariable UUID id) {
+		return this.transportService.pay(userId(token), id);
+	}
+
+	@PostMapping("/{id}/failure")
+	DeliveryDto fail(@AuthenticationPrincipal Jwt token, @PathVariable UUID id,
+			@Valid @RequestBody FailureRequest request) {
+		return this.transportService.fail(userId(token), id, request.reason());
 	}
 
 	private static UUID userId(Jwt token) {

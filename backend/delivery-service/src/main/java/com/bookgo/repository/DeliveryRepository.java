@@ -2,14 +2,17 @@ package com.bookgo.repository;
 
 import java.time.Instant;
 import java.util.Collection;
+import java.util.Optional;
 import java.util.UUID;
 
 import com.bookgo.entity.Delivery;
 import com.bookgo.entity.DeliveryStatus;
+import jakarta.persistence.LockModeType;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
@@ -42,5 +45,10 @@ public interface DeliveryRepository extends JpaRepository<Delivery, UUID> {
 			d.updatedAt = :now
 			where d.id = :id and d.status = PENDING""")
 	int assign(UUID id, UUID driverId, String driverName, Instant now);
+
+	/** The steps of one delivery run one after the other, so each sees what the previous one left. */
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("select d from Delivery d where d.id = :id")
+	Optional<Delivery> findForUpdate(UUID id);
 
 }

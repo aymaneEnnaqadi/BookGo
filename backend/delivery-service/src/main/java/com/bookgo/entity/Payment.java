@@ -46,6 +46,11 @@ public class Payment {
 		this.amount = amount;
 	}
 
+	public void pay(Instant now) {
+		this.status = PaymentStatus.PAID;
+		this.paidAt = now;
+	}
+
 	public PaymentStatus getStatus() {
 		return this.status;
 	}

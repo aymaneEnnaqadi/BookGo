@@ -16,5 +16,5 @@ public record DeliveryDto(UUID id, UUID borrowingId, DeliveryType type, String b
 		@JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal minimumPrice,
 		@JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal proposedPrice, String currency, DeliveryStatus status,
 		PaymentStatus paymentStatus, Instant createdAt, Instant assignedAt, Instant pickedUpAt, Instant deliveredAt,
-		Instant completedAt) implements DeliveryView {
+		Instant completedAt, String failureReason) implements DeliveryView {
 }

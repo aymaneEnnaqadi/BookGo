@@ -264,6 +264,7 @@ Pour chaque écran, « action » désigne l'unique bouton jaune.
 **M08 — Suivi de livraison.** Statut, code si disponible, progression avec les heures, adresses et prix.
 - Le code est l'élément le plus visible : `headline`, chiffres groupés par trois, bloc `Surface`. La personne qui remet le livre voit le code de collecte ; celle qui le reçoit voit le code de livraison. Aucune ne voit l'autre code.
 - Sous le code : « Donnez ce code au livreur uniquement au moment de la remise du livre. »
+- Échec : afficher le motif du livreur à la place du code. Code bloqué après cinq essais : l'expliquer à la place du code.
 - Demande coupée avant la création de la mission : « Livraison à confirmer », avec « Organiser la livraison » pour l'emprunteur.
 - Avant l'affectation : pas de code ; l'emprunteur peut annuler la mission. Après l'affectation : « Signaler un problème ».
 
@@ -296,9 +297,9 @@ Ces écrans sont utilisés debout, parfois en plein soleil et d'une seule main. 
 | DELIVERED | Montant à encaisser, non modifiable | « Enregistrer le paiement » |
 | COMPLETED | Récapitulatif | « Voir les missions » |
 
-- Code incorrect : garder la saisie, afficher l'erreur sous le champ et ne pas changer d'étape. Tentatives épuisées : bloquer la saisie et proposer un signalement.
+- Code incorrect : garder la saisie, afficher l'erreur sous le champ et ne pas changer d'étape. L'API donne le nombre d'essais restants dans son message. Tentatives épuisées : remplacer la saisie par l'explication et proposer « Déclarer un échec », car un code bloqué le reste.
 - Ne jamais afficher le code attendu au livreur.
-- « Signaler un problème » reste accessible. « Déclarer un échec » demande un motif et une confirmation, de ASSIGNED à IN_TRANSIT.
+- « Signaler un problème » reste accessible (jalon 8). « Déclarer un échec » demande un motif et une confirmation, de ASSIGNED à IN_TRANSIT. Dire que les deux membres liront ce motif.
 
 **L04 — Historique.** Missions terminées ou échouées : type, prix, statut. Pas de total des gains.
 

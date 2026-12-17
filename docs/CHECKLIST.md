@@ -189,12 +189,14 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 
 ## Jalon 7 — Collecte, remise et paiement
 
+- [x] Décision prise : un code bloqué après 5 essais le reste, le livreur déclare un échec ; son motif est visible des deux membres
+
 **Backend (delivery-service)**
-- [ ] Vérification de la collecte, départ, vérification de la remise, dans cet ordre uniquement
-- [ ] Code incorrect sans changement de statut, usage unique, blocage après le nombre d'essais, aucun code dans les journaux
-- [ ] Remise aller : `OUTBOUND_RECEIVED` rend l'emprunt et le livre BORROWED, même sans paiement
-- [ ] Paiement simulé du montant figé, enregistré une seule fois, puis mission COMPLETED
-- [ ] Échec de mission : le livre reste indisponible
+- [x] Vérification de la collecte, départ, vérification de la remise, dans cet ordre uniquement
+- [x] Code incorrect sans changement de statut, usage unique, blocage après le nombre d'essais, aucun code dans les journaux
+- [x] Remise aller : `OUTBOUND_RECEIVED` rend l'emprunt et le livre BORROWED, même sans paiement
+- [x] Paiement simulé du montant figé, enregistré une seule fois, puis mission COMPLETED
+- [x] Échec de mission : le livre reste indisponible
 
 **Mobile**
 - [ ] L03 — Mission en cours, une étape à la fois

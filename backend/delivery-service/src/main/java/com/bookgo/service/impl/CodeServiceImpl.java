@@ -1,6 +1,10 @@
 package com.bookgo.service.impl;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.security.SecureRandom;
+import java.time.Instant;
+import java.util.Optional;
 import java.util.UUID;
 
 import com.bookgo.dto.CodeDto;
@@ -73,7 +77,43 @@ public class CodeServiceImpl implements ICodeService {
 		if (delivery.getStatus() == DeliveryStatus.FAILED) {
 			throw conflict("INVALID_DELIVERY_STATE", "Cette livraison est terminée. Son code n'est plus valable.");
 		}
+		if (code.isBlocked()) {
+			throw blocked("Ce code est bloqué après cinq essais incorrects du livreur.");
+		}
 		return new CodeDto(operation, this.encryptor.decrypt(code.getCodeCiphertext()));
+	}
+
+	@Override
+	@Transactional(propagation = Propagation.MANDATORY)
+	public Optional<BusinessException> verify(Delivery delivery, CodeOperation operation, String code) {
+		VerificationCode expected = this.codes.findByDeliveryIdAndOperation(delivery.getId(), operation).orElseThrow();
+		if (expected.isUsed()) {
+			return Optional.of(conflict("CODE_ALREADY_USED", "Ce code a déjà servi."));
+		}
+		DeliveryStatus required = (operation == CodeOperation.PICKUP) ? DeliveryStatus.ASSIGNED
+				: DeliveryStatus.IN_TRANSIT;
+		if (delivery.getStatus() != required) {
+			return Optional
+				.of(conflict("INVALID_DELIVERY_STATE", "Cette étape n'est pas possible maintenant pour cette mission."));
+		}
+		if (!expected.isBlocked()) {
+			if (isSame(this.encryptor.decrypt(expected.getCodeCiphertext()), code)) {
+				expected.use(Instant.now());
+				return Optional.empty();
+			}
+			expected.recordFailedAttempt(Instant.now());
+		}
+		if (expected.isBlocked()) {
+			return Optional.of(blocked("Les cinq essais sont épuisés. Ce code est bloqué."));
+		}
+		int remaining = expected.getRemainingAttempts();
+		return Optional.of(new BusinessException(HttpStatus.BAD_REQUEST, "INVALID_CODE",
+				"Code incorrect. Il vous reste %d %s.".formatted(remaining, (remaining == 1) ? "essai" : "essais")));
+	}
+
+	/** Takes the same time for every wrong code, so that the time says nothing about the right one. */
+	private static boolean isSame(String expected, String code) {
+		return MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8), code.getBytes(StandardCharsets.UTF_8));
 	}
 
 	private void save(UUID deliveryId, UUID holderId, CodeOperation operation, String code) {
@@ -82,6 +122,10 @@ public class CodeServiceImpl implements ICodeService {
 
 	private String draw() {
 		return "%06d".formatted(this.random.nextInt(1_000_000));
+	}
+
+	private static BusinessException blocked(String message) {
+		return new BusinessException(HttpStatus.TOO_MANY_REQUESTS, "CODE_ATTEMPTS_EXCEEDED", message);
 	}
 
 	private static BusinessException conflict(String code, String message) {
