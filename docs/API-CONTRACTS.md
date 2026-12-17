@@ -68,9 +68,9 @@ Les informations de profil sont accessibles uniquement au titulaire et à l'admi
 | POST /drivers/apply | MEMBER | vehicleType | 201 DriverDto |
 | GET /drivers/me | SELF | — | 200 DriverDto ; 404 si aucune candidature |
 | PATCH /drivers/availability | DRIVER | available (booléen) | 200 DriverDto |
-| GET /admin/users | ADMIN | page, size, status? | 200 page de UserDto |
+| GET /admin/users | ADMIN | page, size, status? | 200 page de UserDto, par nom |
 | PATCH /admin/users/{id}/status | ADMIN | status : ACTIVE ou SUSPENDED | 200 UserDto |
-| GET /admin/drivers | ADMIN | page, size, applicationStatus? | 200 page de AdminDriverDto |
+| GET /admin/drivers | ADMIN | page, size, applicationStatus? | 200 page de AdminDriverDto ; candidatures en attente d'abord, puis la dernière modifiée |
 | PATCH /admin/drivers/{id}/status | ADMIN | applicationStatus : APPROVED ou REJECTED, rejectionReason? | 200 AdminDriverDto |
 
 L'inscription crée un compte MEMBER ; role n'est pas accepté dans le corps de la requête. L'approbation livreur ajoute DRIVER. Seul un livreur approuvé et actif peut passer disponible. La déconnexion supprime le jeton côté client ; aucun refresh token n'est exigé pour le MVP. Une nouvelle connexion actualise les rôles après une approbation. Le jeton dure 3 heures, sans renouvellement ; les opérations sensibles vérifient aussi l'état actuel du compte.
@@ -80,6 +80,12 @@ Candidature livreur :
 - Un compte a un seul profil livreur. Après un refus, POST /drivers/apply renvoie le même profil en attente (même id) et efface l'ancienne décision. Une candidature en attente ou approuvée donne 409 DRIVER_APPLICATION_EXISTS.
 - Un administrateur répond une seule fois à une candidature en attente ; une deuxième réponse donne 409 INVALID_APPLICATION_STATE. rejectionReason est facultatif (500 caractères maximum) et ignoré pour une approbation.
 - PATCH /drivers/availability vérifie le rôle DRIVER du jeton, puis relit la candidature et l'état du compte.
+
+Administration des comptes :
+
+- Les routes /admin/** relisent le compte de l'administrateur : 403 ACCOUNT_INACTIVE s'il est suspendu.
+- PATCH /admin/users/{id}/status passe un compte de ACTIVE à SUSPENDED ou l'inverse ; répéter la même décision renvoie le compte inchangé. Un compte ADMIN, y compris le sien, ne peut pas être suspendu : 409 INVALID_ACCOUNT_STATE.
+- Un compte suspendu ne peut plus se connecter, et les opérations qui relisent l'état du compte le refusent avec 403 ACCOUNT_INACTIVE, même avec un jeton encore valide. Il peut terminer une mission acceptée et signaler un problème, car il peut avoir le livre. La réactivation rend l'accès sans autre changement.
 
 Règles de saisie, appliquées à l'inscription et à la modification du profil :
 
@@ -128,7 +134,7 @@ Réponse 200 (valeurs fictives) :
 |---|---|
 | BookDto | id, ownerId, ownerName, title, author, category, description, condition, coverUrl (nullable), status |
 | BorrowingDto | id, bookId, bookTitle, bookAuthor, bookCoverUrl (nullable), bookStatus, ownerId, ownerName, borrowerId, borrowerName, status, createdAt, acceptedAt?, borrowedAt?, returnedAt?, outboundDeliveryId?, returnDeliveryId? |
-| AdminBorrowingDto | BorrowingDto + données de supervision nécessaires |
+| AdminBorrowingDto | Les mêmes champs que BorrowingDto ; l'adresse du propriétaire n'y est jamais |
 
 ownerName est un nom d'affichage ; aucun contact ou adresse n'est exposé dans le catalogue. Book Service en garde une copie, mise à jour sur tous les livres du membre quand il publie ou modifie un livre : après un changement de nom, l'ancien nom peut rester visible jusque-là. L'adresse du propriétaire confirmée à l'acceptation reste privée : aucun BorrowingDto ne la contient, et elle est transmise à Delivery Service uniquement par l'API interne.
 
@@ -165,7 +171,7 @@ Les textes affichés pour ces valeurs sont dans DESIGN.md, section 7.
 | PATCH /borrowings/{id}/accept | Propriétaire | ownerPickupAddress | 200 BorrowingDto |
 | PATCH /borrowings/{id}/reject | Propriétaire | — | 200 BorrowingDto |
 | PATCH /borrowings/{id}/cancel | Emprunteur ; propriétaire après son acceptation | — | 200 BorrowingDto après annulation valide |
-| GET /admin/borrowings | ADMIN | status?, page, size | 200 page de AdminBorrowingDto |
+| GET /admin/borrowings | ADMIN | status? (répétable), page, size | 200 page de AdminBorrowingDto, du plus récent au plus ancien ; 503 si User Service ne répond pas |
 
 La couverture est une image JPEG ou PNG de 5 Mo et 25 millions de pixels maximum ; sinon, 400 INVALID_COVER. Le contenu du fichier est vérifié, pas seulement son type annoncé. Le serveur redessine l'image en JPEG, 1 200 px au plus sur le grand côté, ce qui supprime les données cachées de la photo, dont la position GPS. Le client envoie d'abord le livre, puis la couverture.
 
@@ -234,8 +240,9 @@ Réponse 201 :
 | DeliveryDto | id, borrowingId, type, bookTitle, senderId, senderName, recipientId, recipientName, payerId, driverId?, driverName?, pickupAddress, destinationAddress, minimumPrice, proposedPrice, currency, status, paymentStatus, createdAt, assignedAt?, pickedUpAt?, deliveredAt?, completedAt?, failureReason? |
 | CodeDto | operation, code |
 | IncidentDto | id, borrowingId, deliveryId?, category, description, status, resolution?, createdAt |
+| AdminIncidentDto | IncidentDto + resolvedAt?, reporterId, reporterName?, reporterRole?, bookTitle? |
 
-category : BOOK_DAMAGED, BOOK_LOST, PERSON_ABSENT, DELAY, PAYMENT ou OTHER. resolution est la réponse d'un administrateur.
+category : BOOK_DAMAGED, BOOK_LOST, PERSON_ABSENT, DELAY, PAYMENT ou OTHER. resolution est la réponse d'un administrateur. reporterRole vaut OWNER, BORROWER ou DRIVER ; reporterName, reporterRole et bookTitle sont lus dans les missions de l'emprunt, avec les noms qu'elles ont gardés.
 
 DeliverySummaryDto est utilisé avant affectation : aucun code, contact ou adresse précise. Les quartiers sont facultatifs dans le résumé : ils proviennent uniquement d'une zone générale identifiable sans divulguer l'adresse précise ; sinon ils sont null. Le serveur ne renvoie qu'une ville marocaine de sa liste, reconnue à la fin de l'adresse (« Agdal, Rabat » donne « Rabat »). DeliveryDto complet est réservé aux participants autorisés et à l'administration. failureReason est le motif écrit par le livreur après un échec ; les deux membres peuvent le lire. L'administration ne reçoit pas les codes secrets.
 
@@ -258,7 +265,7 @@ DeliverySummaryDto est utilisé avant affectation : aucun code, contact ou adres
 | POST /deliveries/{id}/payment | Livreur affecté | — | 200 DeliveryDto |
 | PATCH /deliveries/{id}/cancel | Emprunteur, avant affectation | — | 200 DeliveryDto |
 | POST /deliveries/{id}/failure | Livreur affecté | reason | 200 DeliveryDto |
-| GET /admin/deliveries | ADMIN | status?, type?, page, size | 200 page de DeliveryDto autorisés |
+| GET /admin/deliveries | ADMIN | status? (répétable), type?, page, size | 200 page de DeliveryDto, du plus récent au plus ancien, sans aucun code |
 
 Type : OUTBOUND ou RETURN. Pour OUTBOUND, l'adresse propriétaire confirmée par Book Service est l'adresse de collecte ; pour RETURN, elle est l'adresse de destination. borrowerAddress forme l'autre adresse. Les participants et le payeur sont dérivés de l'emprunt par le serveur.
 
@@ -367,12 +374,12 @@ La réception vérifiée déclenche la synchronisation avec Book Service, indép
 |---|---|---|---|
 | POST /incidents | PARTICIPANT | borrowingId, deliveryId?, category, description | 201 IncidentDto |
 | GET /incidents | MEMBER | borrowingId?, page, size | 200 page des incidents de l'auteur, du plus récent au plus ancien |
-| GET /admin/incidents | ADMIN | status?, page, size | 200 page de IncidentDto |
-| PATCH /admin/incidents/{id}/resolve | ADMIN | resolution | 200 IncidentDto |
+| GET /admin/incidents | ADMIN | status?, page, size | 200 page de AdminIncidentDto ; ouverts d'abord, puis du plus récent au plus ancien |
+| PATCH /admin/incidents/{id}/resolve | ADMIN | resolution | 200 AdminIncidentDto |
 
 Un signalement suit l'affectation d'un livreur. Avec deliveryId, les deux membres et le livreur affecté à cette mission peuvent l'envoyer ; sans deliveryId, il concerne l'emprunt et seuls ses deux membres peuvent l'envoyer. Delivery Service le vérifie avec ses propres missions, sans appeler Book Service : une mission d'un autre emprunt, ou un emprunt dont l'utilisateur n'est pas membre, donne 404 ; tant qu'aucun livreur n'a accepté, 409 INVALID_DELIVERY_STATE. description est obligatoire, 1000 caractères maximum. Le même signalement ouvert envoyé de nouveau (réponse perdue) renvoie le premier. Un compte suspendu peut signaler un problème, car il peut avoir le livre.
 
-Chacun lit seulement ses propres signalements ; l'administration les voit tous. Un signalement ne change ni la mission ni l'emprunt, et un incident résolu ne valide pas une remise non effectuée.
+Chacun lit seulement ses propres signalements ; l'administration les voit tous. resolution est obligatoire, 1000 caractères maximum ; elle est enregistrée une seule fois, avec l'administrateur et la date : une deuxième réponse, même simultanée, donne 409 INVALID_INCIDENT_STATE. L'auteur lit la réponse dans GET /incidents. Ces routes relisent le compte de l'administrateur (403 ACCOUNT_INACTIVE). Un signalement ne change ni la mission ni l'emprunt, et un incident résolu ne valide pas une remise non effectuée.
 
 ## 5. API internes
 
@@ -411,6 +418,7 @@ reserve-delivery répété avec le même deliveryId donne la même réponse ; un
 | ACCOUNT_INACTIVE | 403 | Compte suspendu |
 | DRIVER_APPLICATION_EXISTS | 409 | Candidature déjà en attente ou approuvée |
 | INVALID_APPLICATION_STATE | 409 | Candidature qui a déjà reçu une réponse |
+| INVALID_ACCOUNT_STATE | 409 | Compte administrateur qui ne peut pas être suspendu |
 | DRIVER_NOT_APPROVED | 403 | Candidature non approuvée |
 | DRIVER_UNAVAILABLE | 409 | Livreur indisponible |
 | BOOK_UNAVAILABLE | 409 | Livre déjà réservé, emprunté ou retiré du catalogue |
@@ -421,6 +429,7 @@ reserve-delivery répété avec le même deliveryId donne la même réponse ; un
 | DELIVERY_ALREADY_EXISTS | 409 | Mission incompatible déjà présente |
 | DELIVERY_ALREADY_ASSIGNED | 409 | Mission déjà affectée |
 | INVALID_DELIVERY_STATE | 409 | Transition de livraison impossible |
+| INVALID_INCIDENT_STATE | 409 | Signalement déjà traité |
 | INVALID_CODE | 400 | Code incorrect ou non valable pour cette opération |
 | CODE_ALREADY_USED | 409 | Code déjà utilisé |
 | CODE_ATTEMPTS_EXCEEDED | 429 | Tentatives épuisées |

@@ -4,8 +4,10 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.EnumSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import com.bookgo.client.BookClient;
 import com.bookgo.client.UserClient;
@@ -22,6 +24,7 @@ import com.bookgo.entity.Delivery;
 import com.bookgo.entity.Delivery.Participant;
 import com.bookgo.entity.DeliveryScope;
 import com.bookgo.entity.DeliveryStatus;
+import com.bookgo.entity.DeliveryType;
 import com.bookgo.entity.Payment;
 import com.bookgo.entity.PricingConfig;
 import com.bookgo.entity.SyncEvent;
@@ -139,6 +142,22 @@ public class DeliveryServiceImpl implements IDeliveryService {
 			}
 		};
 		return PageDto.of(found.map(this.mapper::toSummary));
+	}
+
+	@Override
+	public PageDto<DeliveryDto> searchAll(UUID adminId, Set<DeliveryStatus> statuses, DeliveryType type, int page,
+			int size) {
+		this.users.getActiveUser(adminId);
+		Set<DeliveryStatus> wanted = (statuses == null) ? EnumSet.allOf(DeliveryStatus.class) : statuses;
+		Set<DeliveryType> types = (type == null) ? EnumSet.allOf(DeliveryType.class) : EnumSet.of(type);
+		Page<Delivery> found = this.deliveries.searchAll(wanted, types, PageRequest.of(page, size));
+		// One query for the payments of the whole page. The codes are never read here.
+		Map<UUID, Payment> payments = this.payments
+			.findByDeliveryIdIn(found.stream().map(Delivery::getId).toList())
+			.stream()
+			.collect(Collectors.toMap(Payment::getDeliveryId, (payment) -> payment));
+		return PageDto.of(found
+			.map((delivery) -> this.mapper.toDto(delivery, payments.get(delivery.getId()).getStatus())));
 	}
 
 	@Override

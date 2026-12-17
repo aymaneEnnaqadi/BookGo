@@ -2,7 +2,7 @@
 
 **Version :** 1.0  
 **Références :** PRD v1.2, SFD v1.0, SCREEN-INVENTORY v1.0, API-CONTRACTS v1.0  
-**Périmètre :** application mobile Flutter (écrans S, M et L), en mode clair uniquement. L'administration web (écrans A) n'est pas couverte.
+**Périmètre :** application mobile Flutter (écrans S, M et L), en mode clair uniquement. L'administration web (écrans A) suit les mêmes règles, avec la mise en page de la section 12.
 
 Ce guide explique comment dessiner chaque écran. Les valeurs exactes viennent de `design/bookgo-tokens.json` : en cas d'écart, ce fichier fait foi.
 
@@ -340,3 +340,40 @@ Ordre conseillé, qui suit le parcours principal : S01, M01, M02, M05, M06, M07,
 Le nom du livreur (M08) et le titre du livre (L03) sont dans DeliveryDto depuis le jalon 6.
 
 Le pas du supplément est de 1 MAD (M07). Il ne reste rien à décider.
+
+## 12. Administration web
+
+L'administration est une application React utilisée sur un ordinateur, à partir de 1 280 px de large. Elle reprend les couleurs, les tokens, la police Figtree et les textes de statut de ce guide. Maquettes : `design/admin/A01-A05.html` et ses images dans `design/admin/A01-A05/`.
+
+### Mise en page
+
+- Menu à gauche, 248 px, fond `Surface` : logo, les cinq écrans avec icône et libellé, puis le compte et « Se déconnecter » en bas. L'écran actif a un fond `Primary container`. « Signalements » affiche le nombre de signalements ouverts.
+- Page à droite : titre en `headline`, une phrase en `supporting` (nombre d'éléments ou rôle de l'écran), puis les filtres en pilules, comme sur mobile.
+- Les listes sont des tableaux : en-tête sur fond `Surface` aux coins arrondis, lignes séparées par un filet bleu nuit à 8 % d'opacité, pagination en bas à droite (« 1–20 sur 57 »).
+- Un écran de liste n'a pas de bouton jaune. Les actions d'une ligne sont des boutons secondaires (« Approuver », « Réactiver ») ou des textes rouges (« Suspendre », « Refuser ») de même largeur, alignés à droite, suivis d'une fenêtre de confirmation centrée de 480 px.
+- Connexion : le formulaire seul, centré sur fond `Surface`.
+
+### Écrans
+
+**A01 — Utilisateurs.** Nom et email, téléphone, rôles (« Membre, livreur »), statut, action. Filtres Tous, Actifs, Suspendus. Le compte administrateur affiche « Non modifiable ». La fenêtre de suspension dit ce que le compte ne pourra plus faire, et qu'il peut terminer une mission en cours.
+
+**A02 — Livreurs.** Candidat, téléphone, véhicule, statut ; les candidatures en attente d'abord. « Refuser » ouvre une fenêtre avec un motif facultatif, que le candidat lit dans M09.
+
+**A03 — Supervision.** Deux vues, « Emprunts » et « Livraisons », en lecture seule, avec un filtre de statut ; les livraisons ont aussi un filtre de type. Une livraison montre le livre, le type (« Livraison » ou « Retour »), le trajet, le livreur, le prix et le paiement (« Payé » ou « À payer »). Aucun code n'est jamais affiché.
+
+**A04 — Tarification.** Le prix actuel en `headline` et sa date, le champ du nouveau prix avec « MAD », le rappel que les missions confirmées gardent leur prix, puis « Enregistrer le prix ».
+
+**A05 — Signalements.** Liste à gauche (ouverts d'abord), détail du signalement choisi à droite : motif en titre, statut, auteur et son rôle, livre, mission ou emprunt concerné, description. Un signalement ouvert a le champ « Réponse à l'auteur » et le bouton « Marquer comme traité » ; un signalement traité montre la réponse et sa date.
+
+| Valeur | Texte affiché | Couleur |
+|---|---|---|
+| Compte ACTIVE | Actif | Success |
+| Compte SUSPENDED | Suspendu | Error |
+| Rôle MEMBER, DRIVER, ADMIN | Membre, livreur, administrateur | — |
+| Véhicule MOTORCYCLE, CAR | Moto, voiture | — |
+| Livraison OUTBOUND, RETURN | Livraison, retour | — |
+| Paiement PENDING, PAID | À payer, payé | — |
+| Auteur OWNER, BORROWER, DRIVER | Propriétaire, emprunteur, livreur | — |
+
+Les états de chargement, vide et erreur sont ceux de la section 7, dans le tableau : lignes grises pendant le chargement, une phrase quand la liste est vide, un message rouge et « Réessayer » en cas d'erreur.
+

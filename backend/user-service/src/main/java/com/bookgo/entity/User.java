@@ -16,6 +16,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.BatchSize;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -38,6 +39,8 @@ public class User {
 	@Enumerated(EnumType.STRING)
 	private UserStatus status = UserStatus.ACTIVE;
 
+	// One query for the roles of a whole page of accounts, instead of one per account.
+	@BatchSize(size = 100)
 	@ElementCollection
 	@CollectionTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"))
 	@Column(name = "role")
@@ -66,6 +69,14 @@ public class User {
 		this.fullName = fullName;
 		this.email = email;
 		this.phone = phone;
+	}
+
+	public void changeStatus(UserStatus status) {
+		this.status = status;
+	}
+
+	public boolean isAdmin() {
+		return this.roles.contains(Role.ADMIN);
 	}
 
 	public boolean isActive() {

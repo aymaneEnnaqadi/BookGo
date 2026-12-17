@@ -65,6 +65,8 @@ class BorrowingApiTests {
 
 	private static final UUID NADIA = UUID.fromString("10000000-0000-4000-8000-000000000003");
 
+	private static final UUID ADMIN = UUID.fromString("10000000-0000-4000-8000-000000000009");
+
 	private static final String ADDRESS = "12, rue Ibn Batouta, Fès";
 
 	private static final FakeUserService users = new FakeUserService();
@@ -99,6 +101,7 @@ class BorrowingApiTests {
 		users.addAccount(SALMA, "Salma Bennani", true);
 		users.addAccount(YOUSSEF, "Youssef Amrani", true);
 		users.addAccount(NADIA, "Nadia El Fassi", true);
+		users.addAccount(ADMIN, "Administrateur", true);
 	}
 
 	// Request
@@ -436,6 +439,49 @@ class BorrowingApiTests {
 		}
 	}
 
+	// Administration (A03)
+
+	@Test
+	void adminSeesEveryBorrowingNewestFirst() throws Exception {
+		String habits = publish("Atomic Habits");
+		String mine = publish(YOUSSEF, "La Boîte à merveilles");
+		String first = id(request(YOUSSEF, habits));
+		id(request(NADIA, mine));
+		String refused = id(request(NADIA, habits));
+		accept(SALMA, first);
+		reject(SALMA, refused);
+
+		asAdmin("").andExpect(status().isOk())
+			.andExpect(jsonPath("$.totalElements").value(3))
+			.andExpect(jsonPath("$.content[*].bookTitle",
+					contains("Atomic Habits", "La Boîte à merveilles", "Atomic Habits")))
+			.andExpect(jsonPath("$.content[*].status", contains("REJECTED", "PENDING", "ACCEPTED")))
+			// The same fields as for a member: the owner's address is never sent.
+			.andExpect(jsonPath("$.content[2].length()").value(17))
+			.andExpect(jsonPath("$.content[2].ownerName").value("Salma Bennani"))
+			.andExpect(jsonPath("$.content[2].borrowerName").value("Youssef Amrani"));
+		asAdmin("?status=ACCEPTED&status=PENDING")
+			.andExpect(jsonPath("$.content[*].status", contains("PENDING", "ACCEPTED")));
+		asAdmin("?size=1&page=2").andExpect(jsonPath("$.content[*].id", contains(first)))
+			.andExpect(jsonPath("$.totalElements").value(3));
+		for (String invalid : List.of("size=101", "page=-1", "status=LOST")) {
+			asAdmin("?" + invalid).andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.code").value("INVALID_REQUEST"));
+		}
+	}
+
+	@Test
+	void onlyAnActiveAdministratorSupervises() throws Exception {
+		this.mvc.perform(get("/api/v1/admin/borrowings")).andExpect(status().isUnauthorized());
+		perform(get("/api/v1/admin/borrowings"), SALMA).andExpect(status().isForbidden())
+			.andExpect(jsonPath("$.code").value("ACCESS_DENIED"));
+		users.addAccount(ADMIN, "Administrateur", false);
+		asAdmin("").andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("ACCOUNT_INACTIVE"));
+		users.breakDown();
+		asAdmin("").andExpect(status().isServiceUnavailable())
+			.andExpect(jsonPath("$.code").value("SERVICE_UNAVAILABLE"));
+	}
+
 	// Same time
 
 	@RepeatedTest(5)
@@ -509,7 +555,9 @@ class BorrowingApiTests {
 			.andExpect(jsonPath("$.paths['/api/v1/borrowings/{id}'].get").exists())
 			.andExpect(jsonPath("$.paths['/api/v1/borrowings/{id}/accept'].patch.requestBody").exists())
 			.andExpect(jsonPath("$.paths['/api/v1/borrowings/{id}/reject'].patch").exists())
-			.andExpect(jsonPath("$.paths['/api/v1/borrowings/{id}/cancel'].patch").exists());
+			.andExpect(jsonPath("$.paths['/api/v1/borrowings/{id}/cancel'].patch").exists())
+			.andExpect(jsonPath("$.paths['/api/v1/admin/borrowings'].get.parameters[*].name",
+					containsInAnyOrder("status", "page", "size")));
 	}
 
 	private List<ResultActions> allChanges(String book, String borrowing) throws Exception {
@@ -613,6 +661,11 @@ class BorrowingApiTests {
 
 	private ResultActions perform(AbstractMockHttpServletRequestBuilder<?> request, UUID member) throws Exception {
 		return this.mvc.perform(request.header("Authorization", "Bearer " + TestTokens.create(member, "MEMBER")));
+	}
+
+	private ResultActions asAdmin(String query) throws Exception {
+		return this.mvc.perform(get("/api/v1/admin/borrowings" + query).header("Authorization",
+				"Bearer " + TestTokens.create(ADMIN, "ADMIN")));
 	}
 
 	private AbstractMockHttpServletRequestBuilder<?> withBody(AbstractMockHttpServletRequestBuilder<?> request,

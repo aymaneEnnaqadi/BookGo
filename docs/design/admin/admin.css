@@ -1,0 +1,76 @@
+/* BookGo admin mockups: the mobile kit, laid out for a desktop browser (docs/DESIGN.md, section 12). */
+@import url('../screens/_kit/bookgo.css');
+
+/* Board: one state under the other, each at the width given to the render script (1280 px). */
+body { flex-direction: column; }
+.screen { flex-direction: row; min-height: 800px; }
+
+/* Side menu */
+.side { width: 248px; flex: none; display: flex; flex-direction: column; gap: var(--spacing-section); padding: var(--spacing-section) var(--spacing-inset); background: var(--color-bg-surface); }
+.side .logo { height: 32px; margin: 0 var(--spacing-list); }
+.nav { display: flex; flex-direction: column; gap: var(--spacing-tight); }
+.nav a { display: flex; align-items: center; gap: var(--spacing-list); min-height: var(--size-touch); padding: 0 var(--spacing-list); border-radius: 999px; font: var(--font-role-label); }
+.nav a[aria-current] { background: var(--color-bg-selected); }
+.nav a .grow { flex: 1; }
+.count { min-width: 24px; padding: 0 var(--spacing-icon); border-radius: 999px; background: var(--color-bg-app); font: var(--font-role-label); text-align: center; }
+.side .me { margin-top: auto; display: flex; flex-direction: column; gap: var(--spacing-tight); padding: 0 var(--spacing-list); }
+.side .me .nav { margin: var(--spacing-icon) calc(-1 * var(--spacing-list)) 0; }
+
+/* Page */
+.page { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-section); padding: var(--spacing-group) 40px; }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-section); }
+.filters { display: flex; flex-wrap: wrap; gap: var(--spacing-icon); }
+.filters .input.select { width: 240px; }
+.segmented { display: inline-flex; gap: var(--spacing-tight); padding: var(--spacing-tight); border-radius: 999px; background: var(--color-bg-surface); }
+.segmented .chip { background: none; }
+.segmented .chip[aria-pressed='true'] { background: var(--color-bg-app); }
+
+/* Table: no card around it, lines only between rows */
+.table { width: 100%; border-collapse: collapse; }
+.table th { padding: var(--spacing-list) var(--spacing-inset); font: var(--font-role-label); color: var(--color-text-secondary); text-align: left; white-space: nowrap; background: var(--color-bg-surface); }
+.table th:first-child { border-radius: var(--radius-field) 0 0 var(--radius-field); }
+.table th:last-child { border-radius: 0 var(--radius-field) var(--radius-field) 0; }
+.table td { padding: var(--spacing-list) var(--spacing-inset); vertical-align: middle; border-bottom: 1px solid rgb(37 42 52 / .08); }
+.table td.actions { width: 1%; white-space: nowrap; }
+.table td.actions .row { justify-content: flex-end; gap: var(--spacing-icon); }
+.table .btn { width: auto; }
+.table .num, .table .status, .table .nowrap { white-space: nowrap; }
+/* Actions of the same width, so they line up from one row to the next */
+.table td.actions .btn { min-width: 136px; }
+.table .skel { height: 20px; }
+.pager { display: flex; align-items: center; justify-content: flex-end; gap: var(--spacing-icon); }
+
+/* Two panes (A05): the list on the left, the selected report on the right */
+.split { flex: 1; display: grid; grid-template-columns: 420px 1fr; gap: var(--spacing-group); align-items: start; }
+.reports { display: flex; flex-direction: column; gap: var(--spacing-icon); }
+.report { display: flex; flex-direction: column; gap: var(--spacing-tight); padding: var(--spacing-inset); border-radius: var(--radius-card); }
+.report[aria-current] { background: var(--color-bg-selected); }
+.report .row { justify-content: space-between; }
+.detail { display: flex; flex-direction: column; gap: var(--spacing-section); padding: var(--spacing-section); border-radius: var(--radius-card); background: var(--color-bg-surface); }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--spacing-icon) var(--spacing-section); }
+.facts dt { font: var(--font-role-supporting); color: var(--color-text-secondary); }
+.facts dd { font: var(--font-role-body); }
+.detail .input { background: var(--color-bg-app); }
+.answer { display: flex; flex-direction: column; gap: var(--spacing-tight); padding: var(--spacing-inset); border-radius: var(--radius-card); background: var(--color-bg-app); }
+
+/* Form page (A04) */
+.narrow { max-width: 560px; display: flex; flex-direction: column; gap: var(--spacing-section); }
+.narrow .btn { width: auto; align-self: flex-start; }
+.note { display: flex; gap: var(--spacing-icon); font: var(--font-role-supporting); color: var(--color-text-secondary); }
+.note .icon { font-size: 20px; width: 20px; height: 20px; }
+.done { display: flex; align-items: center; gap: var(--spacing-icon); font: var(--font-role-label); }
+.done .icon { color: var(--color-status-success); }
+
+/* Login: the form alone, in the middle */
+.login { flex: 1; display: flex; align-items: center; justify-content: center; background: var(--color-bg-surface); }
+.login form { width: 400px; display: flex; flex-direction: column; gap: var(--spacing-section); padding: 40px; border-radius: var(--radius-dialog); background: var(--color-bg-app); }
+
+/* Messages in place of a list */
+.message { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-inset); padding: var(--spacing-group) 0; }
+.message .btn { width: auto; }
+
+/* Dialog on a desktop: centered, with a fixed width */
+.scrim.centered { justify-content: center; }
+.scrim .dialog { width: 480px; }
+.dialog .buttons { display: flex; justify-content: flex-end; gap: var(--spacing-icon); }
+.dialog .buttons .btn { width: auto; }

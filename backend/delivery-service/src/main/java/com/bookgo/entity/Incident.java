@@ -46,6 +46,10 @@ public class Incident {
 	@Column(columnDefinition = "text")
 	private String resolution;
 
+	private UUID resolvedBy;
+
+	private Instant resolvedAt;
+
 	@CreationTimestamp
 	@Column(updatable = false)
 	private Instant createdAt;
@@ -62,6 +66,18 @@ public class Incident {
 		this.description = description;
 	}
 
+	/** Only once: the answer stays as the administrator wrote it. */
+	public void resolve(UUID adminId, String resolution, Instant now) {
+		this.status = IncidentStatus.RESOLVED;
+		this.resolution = resolution;
+		this.resolvedBy = adminId;
+		this.resolvedAt = now;
+	}
+
+	public boolean isOpen() {
+		return this.status == IncidentStatus.OPEN;
+	}
+
 	public UUID getId() {
 		return this.id;
 	}
@@ -72,6 +88,10 @@ public class Incident {
 
 	public UUID getDeliveryId() {
 		return this.deliveryId;
+	}
+
+	public UUID getReporterId() {
+		return this.reporterId;
 	}
 
 	public IncidentCategory getCategory() {
@@ -92,6 +112,10 @@ public class Incident {
 
 	public Instant getCreatedAt() {
 		return this.createdAt;
+	}
+
+	public Instant getResolvedAt() {
+		return this.resolvedAt;
 	}
 
 }

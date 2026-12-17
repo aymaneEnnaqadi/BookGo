@@ -66,6 +66,14 @@ public class BorrowingServiceImpl implements IBorrowingService {
 
 	@Override
 	@Transactional(readOnly = true)
+	public PageDto<BorrowingDto> searchAll(UUID adminId, Set<BorrowingStatus> statuses, int page, int size) {
+		this.users.getActiveUser(adminId);
+		Set<BorrowingStatus> wanted = (statuses == null) ? EnumSet.allOf(BorrowingStatus.class) : statuses;
+		return PageDto.of(this.borrowings.searchAll(wanted, PageRequest.of(page, size)).map(this.mapper::toDto));
+	}
+
+	@Override
+	@Transactional(readOnly = true)
 	public BorrowingDto getBorrowing(UUID userId, UUID borrowingId) {
 		return this.mapper.toDto(find(userId, borrowingId));
 	}

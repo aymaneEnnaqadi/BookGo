@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>BookGo — Administration (A01 à A05)</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<section class="screen" data-state="connexion">
+  <div class="login">
+    <form>
+      <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+      <div class="tight"><h1 class="headline">Administration</h1><p class="supporting">Réservé à l'équipe BookGo.</p></div>
+      <div class="field"><label for="email">Email</label><div class="input active"><input id="email" value="admin.bookgo@example.com"></div></div>
+      <div class="field"><label for="password">Mot de passe</label><div class="input"><input id="password" type="password" value="motdepasse"><i class="icon i-visibility_off_rounded" aria-hidden="true"></i></div></div>
+      
+      <button class="btn btn-primary">Se connecter</button>
+    </form>
+  </div>
+</section>
+<section class="screen" data-state="connexion-refusee">
+  <div class="login">
+    <form>
+      <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+      <div class="tight"><h1 class="headline">Administration</h1><p class="supporting">Réservé à l'équipe BookGo.</p></div>
+      <div class="field"><label for="email">Email</label><div class="input"><input id="email" value="salma.bennani@example.com"></div></div>
+      <div class="field"><label for="password">Mot de passe</label><div class="input"><input id="password" type="password" value="motdepasse"><i class="icon i-visibility_off_rounded" aria-hidden="true"></i></div></div>
+      <p class="error"><i class="icon i-error_outline_rounded" aria-hidden="true"></i>Ce compte n'a pas accès à l'administration.</p>
+      <button class="btn btn-primary">Se connecter</button>
+    </form>
+  </div>
+</section>
+<section class="screen" data-state="a01-utilisateurs">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#" aria-current="page"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Utilisateurs</h1><p class="supporting">57 comptes</p></div>
+    </div><div class="filters"><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Tous</button><button class="chip" aria-pressed="false">Actifs</button><button class="chip" aria-pressed="false">Suspendus</button></div><table class="table"><thead><tr><th>Nom</th><th>Téléphone</th><th>Rôles</th><th>Statut</th><th></th></tr></thead><tbody><tr><td><div class="tight"><span class="clamp-1">Administrateur</span><span class="supporting clamp-1">admin.bookgo@example.com</span></div></td><td><span class="num">+212 600 000 000</span></td><td>Administrateur</td><td><span class="status s-success">Actif</span></td><td class="actions"><span class="supporting">Non modifiable</span></td></tr><tr><td><div class="tight"><span class="clamp-1">Amine Tazi</span><span class="supporting clamp-1">amine.tazi@example.com</span></div></td><td><span class="num">+212 661 234 567</span></td><td>Membre</td><td><span class="status s-success">Actif</span></td><td class="actions"><div class="row"><button class="btn btn-danger">Suspendre</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Hamza Berrada</span><span class="supporting clamp-1">hamza.berrada@example.com</span></div></td><td><span class="num">+212 662 845 120</span></td><td>Membre, livreur</td><td><span class="status s-success">Actif</span></td><td class="actions"><div class="row"><button class="btn btn-danger">Suspendre</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Imane Chraibi</span><span class="supporting clamp-1">imane.chraibi@example.com</span></div></td><td><span class="num">+212 670 112 908</span></td><td>Membre</td><td><span class="status s-error">Suspendu</span></td><td class="actions"><div class="row"><button class="btn btn-secondary">Réactiver</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Karim Alaoui</span><span class="supporting clamp-1">karim.alaoui@example.com</span></div></td><td><span class="num">+212 655 300 411</span></td><td>Membre, livreur</td><td><span class="status s-success">Actif</span></td><td class="actions"><div class="row"><button class="btn btn-danger">Suspendre</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Nadia El Fassi</span><span class="supporting clamp-1">nadia.elfassi@example.com</span></div></td><td><span class="num">+212 668 774 052</span></td><td>Membre, livreur</td><td><span class="status s-success">Actif</span></td><td class="actions"><div class="row"><button class="btn btn-danger">Suspendre</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Salma Bennani</span><span class="supporting clamp-1">salma.bennani@example.com</span></div></td><td><span class="num">+212 661 908 233</span></td><td>Membre</td><td><span class="status s-success">Actif</span></td><td class="actions"><div class="row"><button class="btn btn-danger">Suspendre</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Youssef Amrani</span><span class="supporting clamp-1">youssef.amrani@example.com</span></div></td><td><span class="num">+212 677 450 316</span></td><td>Membre</td><td><span class="status s-success">Actif</span></td><td class="actions"><div class="row"><button class="btn btn-danger">Suspendre</button></div></td></tr></tbody></table><div class="pager"><span class="supporting">1–8 sur 57</span><button class="iconbtn" aria-label="Page précédente" disabled><i class="icon i-chevron_left_rounded" aria-hidden="true"></i></button><button class="iconbtn" aria-label="Page suivante"><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div></main>
+</section>
+<section class="screen" data-state="a01-suspension">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#" aria-current="page"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Utilisateurs</h1><p class="supporting">57 comptes</p></div>
+    </div><div class="filters"><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Tous</button><button class="chip" aria-pressed="false">Actifs</button><button class="chip" aria-pressed="false">Suspendus</button></div><table class="table"><thead><tr><th>Nom</th><th>Téléphone</th><th>Rôles</th><th>Statut</th><th></th></tr></thead><tbody><tr><td><div class="tight"><span class="clamp-1">Administrateur</span><span class="supporting clamp-1">admin.bookgo@example.com</span></div></td><td><span class="num">+212 600 000 000</span></td><td>Administrateur</td><td><span class="status s-success">Actif</span></td><td class="actions"><span class="supporting">Non modifiable</span></td></tr><tr><td><div class="tight"><span class="clamp-1">Amine Tazi</span><span class="supporting clamp-1">amine.tazi@example.com</span></div></td><td><span class="num">+212 661 234 567</span></td><td>Membre</td><td><span class="status s-success">Actif</span></td><td class="actions"><div class="row"><button class="btn btn-danger">Suspendre</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Hamza Berrada</span><span class="supporting clamp-1">hamza.berrada@example.com</span></div></td><td><span class="num">+212 662 845 120</span></td><td>Membre, livreur</td><td><span class="status s-success">Actif</span></td><td class="actions"><div class="row"><button class="btn btn-danger">Suspendre</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Imane Chraibi</span><span class="supporting clamp-1">imane.chraibi@example.com</span></div></td><td><span class="num">+212 670 112 908</span></td><td>Membre</td><td><span class="status s-error">Suspendu</span></td><td class="actions"><div class="row"><button class="btn btn-secondary">Réactiver</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Karim Alaoui</span><span class="supporting clamp-1">karim.alaoui@example.com</span></div></td><td><span class="num">+212 655 300 411</span></td><td>Membre, livreur</td><td><span class="status s-success">Actif</span></td><td class="actions"><div class="row"><button class="btn btn-danger">Suspendre</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Nadia El Fassi</span><span class="supporting clamp-1">nadia.elfassi@example.com</span></div></td><td><span class="num">+212 668 774 052</span></td><td>Membre, livreur</td><td><span class="status s-success">Actif</span></td><td class="actions"><div class="row"><button class="btn btn-danger">Suspendre</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Salma Bennani</span><span class="supporting clamp-1">salma.bennani@example.com</span></div></td><td><span class="num">+212 661 908 233</span></td><td>Membre</td><td><span class="status s-success">Actif</span></td><td class="actions"><div class="row"><button class="btn btn-danger">Suspendre</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Youssef Amrani</span><span class="supporting clamp-1">youssef.amrani@example.com</span></div></td><td><span class="num">+212 677 450 316</span></td><td>Membre</td><td><span class="status s-success">Actif</span></td><td class="actions"><div class="row"><button class="btn btn-danger">Suspendre</button></div></td></tr></tbody></table><div class="pager"><span class="supporting">1–8 sur 57</span><button class="iconbtn" aria-label="Page précédente" disabled><i class="icon i-chevron_left_rounded" aria-hidden="true"></i></button><button class="iconbtn" aria-label="Page suivante"><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div></main>
+  <div class="scrim centered">
+    <div class="dialog" role="dialog" aria-label="Suspendre le compte">
+      <h2 class="title">Suspendre le compte de Karim Alaoui&nbsp;?</h2>
+      <p class="body">Il ne pourra plus se connecter ni publier, emprunter ou accepter de mission. S'il transporte un livre, il pourra terminer cette mission. Vous pourrez le réactiver à tout moment.</p>
+      <div class="buttons"><button class="btn btn-secondary">Annuler</button><button class="btn btn-danger">Suspendre le compte</button></div>
+    </div>
+  </div>
+</section>
+<section class="screen" data-state="a01-chargement">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#" aria-current="page"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Utilisateurs</h1><p class="supporting">Chargement…</p></div>
+    </div><div class="filters"><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Tous</button><button class="chip" aria-pressed="false">Actifs</button><button class="chip" aria-pressed="false">Suspendus</button></div><table class="table"><thead><tr><th>Nom</th><th>Téléphone</th><th>Rôles</th><th>Statut</th><th></th></tr></thead><tbody><tr><td><span class="skel" style="width:70%"></span></td><td><span class="skel" style="width:60%"></span></td><td><span class="skel" style="width:50%"></span></td><td><span class="skel" style="width:40%"></span></td><td><span class="skel" style="width:30%"></span></td></tr><tr><td><span class="skel" style="width:70%"></span></td><td><span class="skel" style="width:60%"></span></td><td><span class="skel" style="width:50%"></span></td><td><span class="skel" style="width:40%"></span></td><td><span class="skel" style="width:30%"></span></td></tr><tr><td><span class="skel" style="width:70%"></span></td><td><span class="skel" style="width:60%"></span></td><td><span class="skel" style="width:50%"></span></td><td><span class="skel" style="width:40%"></span></td><td><span class="skel" style="width:30%"></span></td></tr><tr><td><span class="skel" style="width:70%"></span></td><td><span class="skel" style="width:60%"></span></td><td><span class="skel" style="width:50%"></span></td><td><span class="skel" style="width:40%"></span></td><td><span class="skel" style="width:30%"></span></td></tr><tr><td><span class="skel" style="width:70%"></span></td><td><span class="skel" style="width:60%"></span></td><td><span class="skel" style="width:50%"></span></td><td><span class="skel" style="width:40%"></span></td><td><span class="skel" style="width:30%"></span></td></tr><tr><td><span class="skel" style="width:70%"></span></td><td><span class="skel" style="width:60%"></span></td><td><span class="skel" style="width:50%"></span></td><td><span class="skel" style="width:40%"></span></td><td><span class="skel" style="width:30%"></span></td></tr></tbody></table></main>
+</section>
+<section class="screen" data-state="a01-vide">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#" aria-current="page"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Utilisateurs</h1><p class="supporting">0 compte suspendu</p></div>
+    </div><div class="filters"><button class="chip" aria-pressed="false">Tous</button><button class="chip" aria-pressed="false">Actifs</button><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Suspendus</button></div><div class="message"><p class="body">Aucun compte suspendu.</p></div></main>
+</section>
+<section class="screen" data-state="a01-erreur">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#" aria-current="page"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Utilisateurs</h1><p class="supporting">Comptes indisponibles</p></div>
+    </div><div class="filters"><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Tous</button><button class="chip" aria-pressed="false">Actifs</button><button class="chip" aria-pressed="false">Suspendus</button></div><div class="message"><p class="error"><i class="icon i-error_outline_rounded" aria-hidden="true"></i>Impossible de charger les comptes. Vérifiez la connexion, puis réessayez.</p><button class="btn btn-secondary"><i class="icon i-refresh_rounded" aria-hidden="true"></i>Réessayer</button></div></main>
+</section>
+<section class="screen" data-state="a02-livreurs">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#" aria-current="page"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Livreurs</h1><p class="supporting">2 candidatures à traiter</p></div>
+    </div><div class="filters"><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Tous</button><button class="chip" aria-pressed="false">En attente</button><button class="chip" aria-pressed="false">Approuvés</button><button class="chip" aria-pressed="false">Refusés</button></div><table class="table"><thead><tr><th>Candidat</th><th>Téléphone</th><th>Véhicule</th><th>Statut</th><th></th></tr></thead><tbody><tr><td><div class="tight"><span class="clamp-1">Omar Idrissi</span><span class="supporting clamp-1">omar.idrissi@example.com</span></div></td><td><span class="num">+212 664 219 870</span></td><td>Moto</td><td><div class="tight"><span class="status s-pending">En attente de validation</span></div></td><td class="actions"><div class="row"><button class="btn btn-danger">Refuser</button><button class="btn btn-secondary">Approuver</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Zineb Tazi</span><span class="supporting clamp-1">zineb.tazi@example.com</span></div></td><td><span class="num">+212 672 003 518</span></td><td>Voiture</td><td><div class="tight"><span class="status s-pending">En attente de validation</span></div></td><td class="actions"><div class="row"><button class="btn btn-danger">Refuser</button><button class="btn btn-secondary">Approuver</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Karim Alaoui</span><span class="supporting clamp-1">karim.alaoui@example.com</span></div></td><td><span class="num">+212 655 300 411</span></td><td>Voiture</td><td><div class="tight"><span class="status s-success">Livreur approuvé</span></div></td><td class="actions"></td></tr><tr><td><div class="tight"><span class="clamp-1">Nadia El Fassi</span><span class="supporting clamp-1">nadia.elfassi@example.com</span></div></td><td><span class="num">+212 668 774 052</span></td><td>Moto</td><td><div class="tight"><span class="status s-success">Livreur approuvé</span></div></td><td class="actions"></td></tr><tr><td><div class="tight"><span class="clamp-1">Mehdi Lahlou</span><span class="supporting clamp-1">mehdi.lahlou@example.com</span></div></td><td><span class="num">+212 669 551 207</span></td><td>Moto</td><td><div class="tight"><span class="status s-error">Candidature refusée</span><p class="supporting">Numéro injoignable.</p></div></td><td class="actions"></td></tr></tbody></table><div class="pager"><span class="supporting">1–5 sur 5</span><button class="iconbtn" aria-label="Page précédente" disabled><i class="icon i-chevron_left_rounded" aria-hidden="true"></i></button><button class="iconbtn" aria-label="Page suivante" disabled><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div></main>
+</section>
+<section class="screen" data-state="a02-refus">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#" aria-current="page"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Livreurs</h1><p class="supporting">2 candidatures à traiter</p></div>
+    </div><div class="filters"><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Tous</button><button class="chip" aria-pressed="false">En attente</button><button class="chip" aria-pressed="false">Approuvés</button><button class="chip" aria-pressed="false">Refusés</button></div><table class="table"><thead><tr><th>Candidat</th><th>Téléphone</th><th>Véhicule</th><th>Statut</th><th></th></tr></thead><tbody><tr><td><div class="tight"><span class="clamp-1">Omar Idrissi</span><span class="supporting clamp-1">omar.idrissi@example.com</span></div></td><td><span class="num">+212 664 219 870</span></td><td>Moto</td><td><div class="tight"><span class="status s-pending">En attente de validation</span></div></td><td class="actions"><div class="row"><button class="btn btn-danger">Refuser</button><button class="btn btn-secondary">Approuver</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Zineb Tazi</span><span class="supporting clamp-1">zineb.tazi@example.com</span></div></td><td><span class="num">+212 672 003 518</span></td><td>Voiture</td><td><div class="tight"><span class="status s-pending">En attente de validation</span></div></td><td class="actions"><div class="row"><button class="btn btn-danger">Refuser</button><button class="btn btn-secondary">Approuver</button></div></td></tr><tr><td><div class="tight"><span class="clamp-1">Karim Alaoui</span><span class="supporting clamp-1">karim.alaoui@example.com</span></div></td><td><span class="num">+212 655 300 411</span></td><td>Voiture</td><td><div class="tight"><span class="status s-success">Livreur approuvé</span></div></td><td class="actions"></td></tr><tr><td><div class="tight"><span class="clamp-1">Nadia El Fassi</span><span class="supporting clamp-1">nadia.elfassi@example.com</span></div></td><td><span class="num">+212 668 774 052</span></td><td>Moto</td><td><div class="tight"><span class="status s-success">Livreur approuvé</span></div></td><td class="actions"></td></tr><tr><td><div class="tight"><span class="clamp-1">Mehdi Lahlou</span><span class="supporting clamp-1">mehdi.lahlou@example.com</span></div></td><td><span class="num">+212 669 551 207</span></td><td>Moto</td><td><div class="tight"><span class="status s-error">Candidature refusée</span><p class="supporting">Numéro injoignable.</p></div></td><td class="actions"></td></tr></tbody></table><div class="pager"><span class="supporting">1–5 sur 5</span><button class="iconbtn" aria-label="Page précédente" disabled><i class="icon i-chevron_left_rounded" aria-hidden="true"></i></button><button class="iconbtn" aria-label="Page suivante" disabled><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div></main>
+  <div class="scrim centered">
+    <div class="dialog" role="dialog" aria-label="Refuser la candidature">
+      <h2 class="title">Refuser la candidature d'Omar Idrissi&nbsp;?</h2>
+      <div class="field">
+        <label for="reason">Motif (facultatif)</label>
+        <div class="input active"><textarea id="reason" rows="3">Le numéro de téléphone ne répond pas.</textarea></div>
+        <p class="supporting">Le candidat lit ce motif dans l'application. 500 caractères au plus.</p>
+      </div>
+      <div class="buttons"><button class="btn btn-secondary">Annuler</button><button class="btn btn-danger">Refuser la candidature</button></div>
+    </div>
+  </div>
+</section>
+<section class="screen" data-state="a03-emprunts">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#" aria-current="page"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Supervision</h1><p class="supporting">Lecture seule. Les codes de vérification ne sont jamais affichés.</p></div><div class="segmented"><button class="chip" aria-pressed="true">Emprunts</button><button class="chip" aria-pressed="false">Livraisons</button></div>
+    </div><div class="filters"><button class="input select" aria-label="Statut de l'emprunt"><span class="grow">Tous les statuts</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button></div><table class="table"><thead><tr><th>Livre</th><th>Propriétaire</th><th>Emprunteur</th><th>Statut</th><th>Demande</th></tr></thead><tbody><tr><td><span class="clamp-2">Atomic Habits</span></td><td><span class="nowrap">Salma Bennani</span></td><td><span class="nowrap">Youssef Amrani</span></td><td><span class="status s-progress">Retour en cours</span></td><td><span class="num">16 déc. 2026</span></td></tr><tr><td><span class="clamp-2"><span dir="rtl" lang="ar">الخبز الحافي</span></span></td><td><span class="nowrap">Karim Alaoui</span></td><td><span class="nowrap">Imane Chraibi</span></td><td><span class="status s-pending">En attente de réponse</span></td><td><span class="num">16 déc. 2026</span></td></tr><tr><td><span class="clamp-2">Les Misérables, tome premier&nbsp;: Fantine</span></td><td><span class="nowrap">Amine Tazi</span></td><td><span class="nowrap">Salma Bennani</span></td><td><span class="status s-progress">Livre emprunté</span></td><td><span class="num">14 déc. 2026</span></td></tr><tr><td><span class="clamp-2">Le Passé simple</span></td><td><span class="nowrap">Youssef Amrani</span></td><td><span class="nowrap">Hamza Berrada</span></td><td><span class="status s-progress">Demande acceptée</span></td><td><span class="num">13 déc. 2026</span></td></tr><tr><td><span class="clamp-2">La Boîte à merveilles</span></td><td><span class="nowrap">Imane Chraibi</span></td><td><span class="nowrap">Nadia El Fassi</span></td><td><span class="status s-success">Livre restitué</span></td><td><span class="num">9 déc. 2026</span></td></tr><tr><td><span class="clamp-2">Le Petit Prince</span></td><td><span class="nowrap">Salma Bennani</span></td><td><span class="nowrap">Amine Tazi</span></td><td><span class="status s-error">Demande refusée</span></td><td><span class="num">8 déc. 2026</span></td></tr><tr><td><span class="clamp-2">L'Alchimiste</span></td><td><span class="nowrap">Hamza Berrada</span></td><td><span class="nowrap">Youssef Amrani</span></td><td><span class="status s-neutral">Emprunt annulé</span></td><td><span class="num">5 déc. 2026</span></td></tr></tbody></table><div class="pager"><span class="supporting">1–7 sur 42</span><button class="iconbtn" aria-label="Page précédente" disabled><i class="icon i-chevron_left_rounded" aria-hidden="true"></i></button><button class="iconbtn" aria-label="Page suivante"><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div></main>
+</section>
+<section class="screen" data-state="a03-livraisons">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#" aria-current="page"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Supervision</h1><p class="supporting">Lecture seule. Les codes de vérification ne sont jamais affichés.</p></div><div class="segmented"><button class="chip" aria-pressed="false">Emprunts</button><button class="chip" aria-pressed="true">Livraisons</button></div>
+    </div><div class="filters"><button class="input select" aria-label="Statut de la livraison"><span class="grow">Tous les statuts</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Tous les types</button><button class="chip" aria-pressed="false">Livraisons</button><button class="chip" aria-pressed="false">Retours</button></div><table class="table"><thead><tr><th>Livre</th><th>Trajet</th><th>Livreur</th><th>Prix</th><th>Statut</th><th>Création</th></tr></thead><tbody><tr><td><div class="tight"><span class="clamp-1">Atomic Habits</span><span class="supporting">Retour</span></div></td><td><div class="tight"><span class="supporting clamp-1">De Agdal, Rabat</span><span class="supporting clamp-1">À 12, rue Ibn Batouta, Fès</span></div></td><td><span class="nowrap">—</span></td><td><div class="tight"><span class="num">15,00 MAD</span><span class="supporting">À payer</span></div></td><td><span class="status s-pending">En attente d'un livreur</span></td><td><span class="num">16 déc. 2026</span></td></tr><tr><td><div class="tight"><span class="clamp-1">Les Misérables, tome premier&nbsp;: Fantine</span><span class="supporting">Livraison</span></div></td><td><div class="tight"><span class="supporting clamp-1">De 8, avenue Hassan II, Casablanca</span><span class="supporting clamp-1">À Maârif, Casablanca</span></div></td><td><span class="nowrap">Karim Alaoui</span></td><td><div class="tight"><span class="num">18,00 MAD</span><span class="supporting">À payer</span></div></td><td><span class="status s-progress">Transport en cours</span></td><td><span class="num">15 déc. 2026</span></td></tr><tr><td><div class="tight"><span class="clamp-1">Le Passé simple</span><span class="supporting">Livraison</span></div></td><td><div class="tight"><span class="supporting clamp-1">De Hay Riad, Rabat</span><span class="supporting clamp-1">À Souissi, Rabat</span></div></td><td><span class="nowrap">Nadia El Fassi</span></td><td><div class="tight"><span class="num">12,00 MAD</span><span class="supporting">À payer</span></div></td><td><span class="status s-progress">Livreur affecté</span></td><td><span class="num">14 déc. 2026</span></td></tr><tr><td><div class="tight"><span class="clamp-1">Atomic Habits</span><span class="supporting">Livraison</span></div></td><td><div class="tight"><span class="supporting clamp-1">De 12, rue Ibn Batouta, Fès</span><span class="supporting clamp-1">À Agdal, Rabat</span></div></td><td><span class="nowrap">Karim Alaoui</span></td><td><div class="tight"><span class="num">15,00 MAD</span><span class="supporting">Payé</span></div></td><td><span class="status s-success">Mission terminée</span></td><td><span class="num">10 déc. 2026</span></td></tr><tr><td><div class="tight"><span class="clamp-1">La Boîte à merveilles</span><span class="supporting">Retour</span></div></td><td><div class="tight"><span class="supporting clamp-1">De Gueliz, Marrakech</span><span class="supporting clamp-1">À Hivernage, Marrakech</span></div></td><td><span class="nowrap">Hamza Berrada</span></td><td><div class="tight"><span class="num">10,00 MAD</span><span class="supporting">À payer</span></div></td><td><span class="status s-error">Échec de livraison</span></td><td><span class="num">7 déc. 2026</span></td></tr></tbody></table><div class="pager"><span class="supporting">1–5 sur 31</span><button class="iconbtn" aria-label="Page précédente" disabled><i class="icon i-chevron_left_rounded" aria-hidden="true"></i></button><button class="iconbtn" aria-label="Page suivante"><i class="icon i-chevron_right_rounded" aria-hidden="true"></i></button></div></main>
+</section>
+<section class="screen" data-state="a03-erreur">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#" aria-current="page"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Supervision</h1><p class="supporting">Lecture seule. Les codes de vérification ne sont jamais affichés.</p></div><div class="segmented"><button class="chip" aria-pressed="false">Emprunts</button><button class="chip" aria-pressed="true">Livraisons</button></div>
+    </div><div class="filters"><button class="input select" aria-label="Statut de la livraison"><span class="grow">Tous les statuts</span><i class="icon i-expand_more_rounded" aria-hidden="true"></i></button><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Tous les types</button><button class="chip" aria-pressed="false">Livraisons</button><button class="chip" aria-pressed="false">Retours</button></div><div class="message"><p class="error"><i class="icon i-error_outline_rounded" aria-hidden="true"></i>Les livraisons ne répondent pas. Réessayez dans un instant.</p><button class="btn btn-secondary"><i class="icon i-refresh_rounded" aria-hidden="true"></i>Réessayer</button></div></main>
+</section>
+<section class="screen" data-state="a04-tarification">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#" aria-current="page"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Tarification</h1><p class="supporting">Le prix minimum qu'un emprunteur doit proposer pour une livraison.</p></div>
+    </div>
+    <div class="narrow">
+      <div class="card"><div class="tight"><span class="supporting">Prix minimum actuel</span><span class="headline">10,00&nbsp;MAD</span><span class="supporting">Modifié le 1 déc. 2026</span></div></div>
+      <div class="field">
+        <label for="price">Nouveau prix minimum</label>
+        <div class="input active"><input id="price" value="12" inputmode="decimal"><span class="supporting">MAD</span></div>
+        
+      </div>
+      <p class="note"><i class="icon i-info_outline_rounded" aria-hidden="true"></i>Les missions déjà confirmées gardent leur prix. Le nouveau minimum vaut pour les prochaines demandes.</p>
+      <button class="btn btn-primary">Enregistrer le prix</button>
+    </div></main>
+</section>
+<section class="screen" data-state="a04-envoi">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#" aria-current="page"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Tarification</h1><p class="supporting">Le prix minimum qu'un emprunteur doit proposer pour une livraison.</p></div>
+    </div>
+    <div class="narrow">
+      <div class="card"><div class="tight"><span class="supporting">Prix minimum actuel</span><span class="headline">10,00&nbsp;MAD</span><span class="supporting">Modifié le 1 déc. 2026</span></div></div>
+      <div class="field">
+        <label for="price">Nouveau prix minimum</label>
+        <div class="input active"><input id="price" value="12" inputmode="decimal"><span class="supporting">MAD</span></div>
+        
+      </div>
+      <p class="note"><i class="icon i-info_outline_rounded" aria-hidden="true"></i>Les missions déjà confirmées gardent leur prix. Le nouveau minimum vaut pour les prochaines demandes.</p>
+      <button class="btn btn-primary" disabled><i class="spinner" aria-hidden="true"></i>Enregistrement</button>
+    </div></main>
+</section>
+<section class="screen" data-state="a04-erreur">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#" aria-current="page"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Tarification</h1><p class="supporting">Le prix minimum qu'un emprunteur doit proposer pour une livraison.</p></div>
+    </div>
+    <div class="narrow">
+      <div class="card"><div class="tight"><span class="supporting">Prix minimum actuel</span><span class="headline">10,00&nbsp;MAD</span><span class="supporting">Modifié le 1 déc. 2026</span></div></div>
+      <div class="field">
+        <label for="price">Nouveau prix minimum</label>
+        <div class="input invalid"><input id="price" value="-5" inputmode="decimal"><span class="supporting">MAD</span></div>
+        <p class="error"><i class="icon i-error_outline_rounded" aria-hidden="true"></i>Saisissez un montant positif, avec deux décimales au plus.</p>
+      </div>
+      <p class="note"><i class="icon i-info_outline_rounded" aria-hidden="true"></i>Les missions déjà confirmées gardent leur prix. Le nouveau minimum vaut pour les prochaines demandes.</p>
+      <button class="btn btn-primary">Enregistrer le prix</button>
+    </div></main>
+</section>
+<section class="screen" data-state="a04-enregistre">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#" aria-current="page"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Tarification</h1><p class="supporting">Le prix minimum qu'un emprunteur doit proposer pour une livraison.</p></div>
+    </div>
+    <div class="narrow">
+      <div class="card"><div class="tight"><span class="supporting">Prix minimum actuel</span><span class="headline">12,00&nbsp;MAD</span><span class="supporting">Modifié aujourd'hui</span></div></div>
+      <div class="field">
+        <label for="price">Nouveau prix minimum</label>
+        <div class="input active"><input id="price" value="" inputmode="decimal"><span class="supporting">MAD</span></div>
+        
+      </div>
+      <p class="note"><i class="icon i-info_outline_rounded" aria-hidden="true"></i>Les missions déjà confirmées gardent leur prix. Le nouveau minimum vaut pour les prochaines demandes.</p>
+      <p class="done"><i class="icon i-check_circle_rounded" aria-hidden="true"></i>Nouveau prix minimum enregistré.</p><button class="btn btn-primary">Enregistrer le prix</button>
+    </div></main>
+</section>
+<section class="screen" data-state="a05-signalements">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#" aria-current="page"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Signalements</h1><p class="supporting">2 signalements ouverts</p></div>
+    </div><div class="filters"><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Ouverts</button><button class="chip" aria-pressed="false">Traités</button><button class="chip" aria-pressed="false">Tous</button></div><div class="split"><div class="reports"><a class="report" href="#">
+          <div class="row"><span class="label">Retard</span><span class="status s-pending">Signalement ouvert</span></div>
+          <span class="clamp-1">Atomic Habits</span>
+          <span class="supporting clamp-1">Karim Alaoui · Livreur · 17 déc. 2026, 10:42</span>
+        </a><a class="report" href="#" aria-current="true">
+          <div class="row"><span class="label">Problème de paiement</span><span class="status s-pending">Signalement ouvert</span></div>
+          <span class="clamp-1">Les Misérables, tome premier&nbsp;: Fantine</span>
+          <span class="supporting clamp-1">Youssef Amrani · Emprunteur · 16 déc. 2026, 18:05</span>
+        </a><a class="report" href="#">
+          <div class="row"><span class="label">Livre abîmé</span><span class="status s-success">Signalement traité</span></div>
+          <span class="clamp-1">Atomic Habits</span>
+          <span class="supporting clamp-1">Salma Bennani · Propriétaire · 12 déc. 2026, 09:30</span>
+        </a></div><div class="detail">
+      <div class="tight"><h2 class="title">Problème de paiement</h2><span class="status s-pending">Signalement ouvert</span></div>
+      <dl class="facts">
+        <dt>Auteur</dt><dd>Youssef Amrani, emprunteur</dd>
+        <dt>Livre</dt><dd>Les Misérables, tome premier&nbsp;: Fantine</dd>
+        <dt>Concerne</dt><dd>La livraison aller</dd>
+        <dt>Envoyé le</dt><dd>16 déc. 2026, 18:05</dd>
+      </dl><div class="tight"><span class="label">Description</span><p class="body">Le livreur demande 25,00&nbsp;MAD alors que j'ai confirmé 18,00&nbsp;MAD. Je n'ai pas encore payé.</p></div><div class="field">
+          <label for="answer">Réponse à l'auteur</label>
+          <div class="input active"><textarea id="answer" rows="4">Nous avons rappelé au livreur que le prix confirmé est de 18,00&nbsp;MAD. Payez ce montant à la remise.</textarea></div>
+          <p class="supporting">L'auteur lit cette réponse dans l'application. 1&nbsp;000 caractères au plus.</p>
+        </div>
+        <p class="note"><i class="icon i-info_outline_rounded" aria-hidden="true"></i>Traiter le signalement ne change ni la mission ni l'emprunt.</p>
+        <div class="row" style="justify-content:flex-end"><button class="btn btn-primary">Marquer comme traité</button></div>
+    </div></div></main>
+</section>
+<section class="screen" data-state="a05-envoi">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#" aria-current="page"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Signalements</h1><p class="supporting">2 signalements ouverts</p></div>
+    </div><div class="filters"><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Ouverts</button><button class="chip" aria-pressed="false">Traités</button><button class="chip" aria-pressed="false">Tous</button></div><div class="split"><div class="reports"><a class="report" href="#">
+          <div class="row"><span class="label">Retard</span><span class="status s-pending">Signalement ouvert</span></div>
+          <span class="clamp-1">Atomic Habits</span>
+          <span class="supporting clamp-1">Karim Alaoui · Livreur · 17 déc. 2026, 10:42</span>
+        </a><a class="report" href="#" aria-current="true">
+          <div class="row"><span class="label">Problème de paiement</span><span class="status s-pending">Signalement ouvert</span></div>
+          <span class="clamp-1">Les Misérables, tome premier&nbsp;: Fantine</span>
+          <span class="supporting clamp-1">Youssef Amrani · Emprunteur · 16 déc. 2026, 18:05</span>
+        </a><a class="report" href="#">
+          <div class="row"><span class="label">Livre abîmé</span><span class="status s-success">Signalement traité</span></div>
+          <span class="clamp-1">Atomic Habits</span>
+          <span class="supporting clamp-1">Salma Bennani · Propriétaire · 12 déc. 2026, 09:30</span>
+        </a></div><div class="detail">
+      <div class="tight"><h2 class="title">Problème de paiement</h2><span class="status s-pending">Signalement ouvert</span></div>
+      <dl class="facts">
+        <dt>Auteur</dt><dd>Youssef Amrani, emprunteur</dd>
+        <dt>Livre</dt><dd>Les Misérables, tome premier&nbsp;: Fantine</dd>
+        <dt>Concerne</dt><dd>La livraison aller</dd>
+        <dt>Envoyé le</dt><dd>16 déc. 2026, 18:05</dd>
+      </dl><div class="tight"><span class="label">Description</span><p class="body">Le livreur demande 25,00&nbsp;MAD alors que j'ai confirmé 18,00&nbsp;MAD. Je n'ai pas encore payé.</p></div><div class="field">
+          <label for="answer">Réponse à l'auteur</label>
+          <div class="input active"><textarea id="answer" rows="4">Nous avons rappelé au livreur que le prix confirmé est de 18,00&nbsp;MAD. Payez ce montant à la remise.</textarea></div>
+          <p class="supporting">L'auteur lit cette réponse dans l'application. 1&nbsp;000 caractères au plus.</p>
+        </div>
+        <p class="note"><i class="icon i-info_outline_rounded" aria-hidden="true"></i>Traiter le signalement ne change ni la mission ni l'emprunt.</p>
+        <div class="row" style="justify-content:flex-end"><button class="btn btn-primary" disabled><i class="spinner" aria-hidden="true"></i>Envoi en cours</button></div>
+    </div></div></main>
+</section>
+<section class="screen" data-state="a05-reponse-vide">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#" aria-current="page"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="2 ouverts">2</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Signalements</h1><p class="supporting">2 signalements ouverts</p></div>
+    </div><div class="filters"><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Ouverts</button><button class="chip" aria-pressed="false">Traités</button><button class="chip" aria-pressed="false">Tous</button></div><div class="split"><div class="reports"><a class="report" href="#">
+          <div class="row"><span class="label">Retard</span><span class="status s-pending">Signalement ouvert</span></div>
+          <span class="clamp-1">Atomic Habits</span>
+          <span class="supporting clamp-1">Karim Alaoui · Livreur · 17 déc. 2026, 10:42</span>
+        </a><a class="report" href="#" aria-current="true">
+          <div class="row"><span class="label">Problème de paiement</span><span class="status s-pending">Signalement ouvert</span></div>
+          <span class="clamp-1">Les Misérables, tome premier&nbsp;: Fantine</span>
+          <span class="supporting clamp-1">Youssef Amrani · Emprunteur · 16 déc. 2026, 18:05</span>
+        </a><a class="report" href="#">
+          <div class="row"><span class="label">Livre abîmé</span><span class="status s-success">Signalement traité</span></div>
+          <span class="clamp-1">Atomic Habits</span>
+          <span class="supporting clamp-1">Salma Bennani · Propriétaire · 12 déc. 2026, 09:30</span>
+        </a></div><div class="detail">
+      <div class="tight"><h2 class="title">Problème de paiement</h2><span class="status s-pending">Signalement ouvert</span></div>
+      <dl class="facts">
+        <dt>Auteur</dt><dd>Youssef Amrani, emprunteur</dd>
+        <dt>Livre</dt><dd>Les Misérables, tome premier&nbsp;: Fantine</dd>
+        <dt>Concerne</dt><dd>La livraison aller</dd>
+        <dt>Envoyé le</dt><dd>16 déc. 2026, 18:05</dd>
+      </dl><div class="tight"><span class="label">Description</span><p class="body">Le livreur demande 25,00&nbsp;MAD alors que j'ai confirmé 18,00&nbsp;MAD. Je n'ai pas encore payé.</p></div><div class="field">
+          <label for="answer">Réponse à l'auteur</label>
+          <div class="input invalid"><textarea id="answer" rows="4"></textarea></div>
+          <p class="error"><i class="icon i-error_outline_rounded" aria-hidden="true"></i>Écrivez une réponse.</p>
+        </div>
+        <p class="note"><i class="icon i-info_outline_rounded" aria-hidden="true"></i>Traiter le signalement ne change ni la mission ni l'emprunt.</p>
+        <div class="row" style="justify-content:flex-end"><button class="btn btn-primary">Marquer comme traité</button></div>
+    </div></div></main>
+</section>
+<section class="screen" data-state="a05-traite">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#" aria-current="page"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span><span class="count" aria-label="1 ouverts">1</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Signalements</h1><p class="supporting">1 signalement ouvert</p></div>
+    </div><div class="filters"><button class="chip" aria-pressed="false">Ouverts</button><button class="chip" aria-pressed="false">Traités</button><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Tous</button></div><div class="split"><div class="reports"><a class="report" href="#">
+          <div class="row"><span class="label">Retard</span><span class="status s-pending">Signalement ouvert</span></div>
+          <span class="clamp-1">Atomic Habits</span>
+          <span class="supporting clamp-1">Karim Alaoui · Livreur · 17 déc. 2026, 10:42</span>
+        </a><a class="report" href="#" aria-current="true">
+          <div class="row"><span class="label">Problème de paiement</span><span class="status s-success">Signalement traité</span></div>
+          <span class="clamp-1">Les Misérables, tome premier&nbsp;: Fantine</span>
+          <span class="supporting clamp-1">Youssef Amrani · Emprunteur · 16 déc. 2026, 18:05</span>
+        </a><a class="report" href="#">
+          <div class="row"><span class="label">Livre abîmé</span><span class="status s-success">Signalement traité</span></div>
+          <span class="clamp-1">Atomic Habits</span>
+          <span class="supporting clamp-1">Salma Bennani · Propriétaire · 12 déc. 2026, 09:30</span>
+        </a></div><div class="detail">
+      <div class="tight"><h2 class="title">Problème de paiement</h2><span class="status s-success">Signalement traité</span></div>
+      <dl class="facts">
+        <dt>Auteur</dt><dd>Youssef Amrani, emprunteur</dd>
+        <dt>Livre</dt><dd>Les Misérables, tome premier&nbsp;: Fantine</dd>
+        <dt>Concerne</dt><dd>La livraison aller</dd>
+        <dt>Envoyé le</dt><dd>16 déc. 2026, 18:05</dd>
+      </dl><div class="tight"><span class="label">Description</span><p class="body">Le livreur demande 25,00&nbsp;MAD alors que j'ai confirmé 18,00&nbsp;MAD. Je n'ai pas encore payé.</p></div><div class="answer"><span class="label">Votre réponse, le 17 déc. 2026</span><p class="body">Nous avons rappelé au livreur que le prix confirmé est de 18,00&nbsp;MAD. Payez ce montant à la remise.</p></div>
+    </div></div></main>
+</section>
+<section class="screen" data-state="a05-vide">
+  <aside class="side">
+    <img class="logo" src="../logo/bookgo-logo.svg" alt="BookGo">
+    <nav class="nav"><a href="#"><i class="icon i-group_rounded" aria-hidden="true"></i><span class="grow">Utilisateurs</span></a><a href="#"><i class="icon i-two_wheeler_rounded" aria-hidden="true"></i><span class="grow">Livreurs</span></a><a href="#"><i class="icon i-fact_check_rounded" aria-hidden="true"></i><span class="grow">Supervision</span></a><a href="#"><i class="icon i-sell_rounded" aria-hidden="true"></i><span class="grow">Tarification</span></a><a href="#" aria-current="page"><i class="icon i-flag_rounded" aria-hidden="true"></i><span class="grow">Signalements</span></a></nav>
+    <div class="me">
+      <span class="label">Administrateur</span>
+      <span class="supporting">admin.bookgo@example.com</span>
+      <nav class="nav"><a href="#"><i class="icon i-logout_rounded" aria-hidden="true"></i><span class="grow">Se déconnecter</span></a></nav>
+    </div>
+  </aside>
+  <main class="page">
+    <div class="page-head">
+      <div class="tight"><h1 class="headline">Signalements</h1><p class="supporting">0 signalement ouvert</p></div>
+    </div><div class="filters"><button class="chip" aria-pressed="true"><i class="icon i-check_rounded" aria-hidden="true"></i>Ouverts</button><button class="chip" aria-pressed="false">Traités</button><button class="chip" aria-pressed="false">Tous</button></div><div class="message"><p class="body">Aucun signalement ouvert.</p></div></main>
+</section>
+</body>
+</html>

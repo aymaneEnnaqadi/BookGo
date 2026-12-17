@@ -1,19 +1,25 @@
 package com.bookgo.service.impl;
 
+import java.util.EnumSet;
+import java.util.Set;
 import java.util.UUID;
 
 import com.bookgo.dto.InternalUserDto;
+import com.bookgo.dto.PageDto;
 import com.bookgo.dto.RegisterRequest;
 import com.bookgo.dto.UpdateProfileRequest;
 import com.bookgo.dto.UserDto;
 import com.bookgo.entity.Role;
 import com.bookgo.entity.User;
+import com.bookgo.entity.UserStatus;
 import com.bookgo.exception.BusinessException;
 import com.bookgo.mapper.UserMapper;
 import com.bookgo.repository.UserRepository;
 import com.bookgo.service.IUserService;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -74,6 +80,29 @@ public class UserServiceImpl implements IUserService {
 		return this.users.findById(userId)
 			.map(this.mapper::toInternalDto)
 			.orElseThrow(() -> AccountErrors.notFound("Ressource introuvable."));
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public PageDto<UserDto> searchUsers(UUID adminId, UserStatus status, int page, int size) {
+		this.accounts.findActive(adminId);
+		Set<UserStatus> statuses = (status == null) ? EnumSet.allOf(UserStatus.class) : EnumSet.of(status);
+		Sort byName = Sort.by(Sort.Order.asc("fullName").ignoreCase(), Sort.Order.asc("id"));
+		return PageDto
+			.of(this.users.findByStatusIn(statuses, PageRequest.of(page, size, byName)).map(this.mapper::toDto));
+	}
+
+	@Override
+	@Transactional
+	public UserDto changeStatus(UUID adminId, UUID userId, UserStatus status) {
+		this.accounts.findActive(adminId);
+		User user = this.users.findById(userId).orElseThrow(() -> AccountErrors.notFound("Compte introuvable."));
+		if (status == UserStatus.SUSPENDED && user.isAdmin()) {
+			throw new BusinessException(HttpStatus.CONFLICT, "INVALID_ACCOUNT_STATE",
+					"Un compte administrateur ne peut pas être suspendu.");
+		}
+		user.changeStatus(status);
+		return this.mapper.toDto(this.users.saveAndFlush(user));
 	}
 
 	private User create(RegisterRequest request, Role role) {

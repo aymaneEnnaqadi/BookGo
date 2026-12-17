@@ -8,6 +8,7 @@ import java.util.UUID;
 
 import com.bookgo.entity.Delivery;
 import com.bookgo.entity.DeliveryStatus;
+import com.bookgo.entity.DeliveryType;
 import jakarta.persistence.LockModeType;
 
 import org.springframework.data.domain.Page;
@@ -39,6 +40,14 @@ public interface DeliveryRepository extends JpaRepository<Delivery, UUID> {
 	Page<Delivery> searchByDriver(UUID driverId, Collection<DeliveryStatus> statuses, Pageable pageable);
 
 	List<Delivery> findByBorrowingId(UUID borrowingId);
+
+	List<Delivery> findByBorrowingIdIn(Collection<UUID> borrowingIds);
+
+	/** Every delivery, the newest first, for an administrator. */
+	@Query("""
+			select d from Delivery d where d.status in :statuses and d.type in :types
+			order by d.createdAt desc, d.id""")
+	Page<Delivery> searchAll(Collection<DeliveryStatus> statuses, Collection<DeliveryType> types, Pageable pageable);
 
 	/** Returns 1 for the first driver, and 0 for all the others: the database decides. */
 	@Modifying(clearAutomatically = true)

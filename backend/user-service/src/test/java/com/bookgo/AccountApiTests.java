@@ -258,9 +258,10 @@ class AccountApiTests {
 		perform(get("/api/v1/admin/users"), token(this.jwtEncoder, Instant.now(), "MEMBER"))
 			.andExpect(status().isForbidden())
 			.andExpect(jsonPath("$.code").value("ACCESS_DENIED"));
-		// Allowed, but this route does not exist yet.
+		// The role is enough to pass the filter, but the account behind the token is read again.
 		perform(get("/api/v1/admin/users"), token(this.jwtEncoder, Instant.now(), "ADMIN"))
-			.andExpect(status().isNotFound());
+			.andExpect(status().isUnauthorized())
+			.andExpect(jsonPath("$.code").value("UNAUTHENTICATED"));
 	}
 
 	// Internal endpoint

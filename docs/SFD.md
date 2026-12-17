@@ -304,6 +304,14 @@ L'administrateur dispose d'un espace permettant de :
 
 L'administrateur ne peut pas déclarer une livraison réussie sans vérification de la remise.
 
+### Règles de l'administration
+
+- L'espace d'administration est une application web réservée au rôle ADMIN ; un membre ou un livreur qui s'y connecte est refusé.
+- Suspendre un compte l'empêche de se connecter et d'agir. Il peut encore terminer une mission acceptée et signaler un problème, car il peut avoir le livre. La réactivation lui rend l'accès.
+- Un compte administrateur ne peut pas être suspendu.
+- La supervision montre les emprunts et les livraisons, sans aucun code de vérification. La liste des livres n'en fait pas partie dans le MVP.
+- Un signalement reçoit une seule réponse, que son auteur lit dans l'application. Le traiter ne change ni la mission ni l'emprunt.
+
 ## 12. Scénarios de validation
 
 | ID | Scénario |

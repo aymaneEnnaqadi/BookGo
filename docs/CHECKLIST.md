@@ -231,13 +231,16 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 
 ## Jalon 9 — Administration web
 
-`DESIGN.md` et le skill `bookgo-screens` ne couvrent pas ces écrans.
+`DESIGN.md` (section 12) et les maquettes de `design/admin/` décrivent ces écrans ; le skill `bookgo-screens` reste pour le mobile.
 
-- [ ] Décision prise : outils React
+- [x] Décision prise : outils React — Vite, TypeScript, React Router, SWR, CSS avec les variables des tokens, Vitest et Testing Library ; Node.js 24 installé avec nvm (24.24.0). Le skill `vercel-react-best-practices` guide le code. Les versions exactes s'ajoutent à `TECH-STACK.md` à la création du projet
+- [x] Décision prise : un compte ADMIN ne peut pas être suspendu (409 `INVALID_ACCOUNT_STATE`) ; un signalement reçoit une seule réponse (409 `INVALID_INCIDENT_STATE`) ; A03 montre les emprunts et les livraisons, sans la liste des livres
+- [x] Décision prise : en développement, Vite renvoie `/api` vers la Gateway (port 8080), donc le CORS ne change pas ; le jeton est gardé dans `sessionStorage`
+- [ ] Maquettes A01 à A05 validées par l'équipe — faites (`design/admin/A01-A05.html`, 21 états à 1 280 px), en attente de validation
 
 **Backend**
-- [ ] Listes d'administration : comptes, candidatures, emprunts, livraisons, signalements
-- [ ] Suspension d'un compte et traitement d'un signalement
+- [x] Listes d'administration : comptes, candidatures, emprunts, livraisons, signalements
+- [x] Suspension d'un compte et traitement d'un signalement
 
 **Web**
 - [ ] Projet React créé, avec `package-lock.json`, tests et règles de design

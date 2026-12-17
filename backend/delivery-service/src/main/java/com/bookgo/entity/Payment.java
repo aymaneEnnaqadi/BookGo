@@ -51,6 +51,10 @@ public class Payment {
 		this.paidAt = now;
 	}
 
+	public UUID getDeliveryId() {
+		return this.deliveryId;
+	}
+
 	public PaymentStatus getStatus() {
 		return this.status;
 	}

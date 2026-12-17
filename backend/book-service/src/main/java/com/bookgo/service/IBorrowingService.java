@@ -8,12 +8,15 @@ import com.bookgo.dto.PageDto;
 import com.bookgo.entity.BorrowingScope;
 import com.bookgo.entity.BorrowingStatus;
 
-/** In every method, userId is the authenticated member. */
+/** In every method, userId is the authenticated member and adminId an administrator. */
 public interface IBorrowingService {
 
 	/** Every status when statuses is null, every book when bookId is null. */
 	PageDto<BorrowingDto> search(UUID userId, BorrowingScope scope, Set<BorrowingStatus> statuses, UUID bookId,
 			int page, int size);
+
+	/** Every borrowing, the newest first, for an administrator. Every status when statuses is null. */
+	PageDto<BorrowingDto> searchAll(UUID adminId, Set<BorrowingStatus> statuses, int page, int size);
 
 	BorrowingDto getBorrowing(UUID userId, UUID borrowingId);
 

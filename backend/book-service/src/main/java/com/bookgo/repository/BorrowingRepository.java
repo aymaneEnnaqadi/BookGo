@@ -27,6 +27,14 @@ public interface BorrowingRepository extends JpaRepository<Borrowing, UUID> {
 	Page<Borrowing> search(UUID ownerId, UUID borrowerId, Collection<BorrowingStatus> statuses, UUID bookId,
 			Pageable pageable);
 
+	/** Every borrowing with its book, the newest first. */
+	@Query(value = """
+			select b from Borrowing b join fetch b.book
+			where b.status in :statuses
+			order by b.createdAt desc, b.id""",
+			countQuery = "select count(b) from Borrowing b where b.status in :statuses")
+	Page<Borrowing> searchAll(Collection<BorrowingStatus> statuses, Pageable pageable);
+
 	@Query("select b.book.id from Borrowing b where b.id = :id")
 	Optional<UUID> findBookId(UUID id);
 

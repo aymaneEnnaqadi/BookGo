@@ -45,6 +45,8 @@ Les versions des packages Flutter doivent être compatibles avec le SDK retenu e
 | Node.js | 24 LTS | Environnement de développement |
 | npm | Version compatible avec Node.js 24 | Gestion des dépendances |
 
+Outils choisis au jalon 9 : Vite, TypeScript, React Router, SWR, Vitest et Testing Library. Leurs versions exactes sont ajoutées ici à la création du projet `admin/`. Node.js 24 est installé avec nvm.
+
 Les dépendances JavaScript sont verrouillées dans package-lock.json.
 
 ## 4. Infrastructure et base de données

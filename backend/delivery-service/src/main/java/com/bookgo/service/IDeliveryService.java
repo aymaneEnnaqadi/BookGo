@@ -10,6 +10,7 @@ import com.bookgo.dto.DeliveryView;
 import com.bookgo.dto.PageDto;
 import com.bookgo.entity.DeliveryScope;
 import com.bookgo.entity.DeliveryStatus;
+import com.bookgo.entity.DeliveryType;
 
 public interface IDeliveryService {
 
@@ -21,6 +22,9 @@ public interface IDeliveryService {
 			int size);
 
 	/** Complete for its participants, its driver and an administrator, and a summary for a driver who can accept it. */
+	/** Every delivery, the newest first, for an administrator. Null filters match everything. */
+	PageDto<DeliveryDto> searchAll(UUID adminId, Set<DeliveryStatus> statuses, DeliveryType type, int page, int size);
+
 	DeliveryView getDelivery(UUID userId, boolean isAdmin, boolean isDriver, UUID deliveryId);
 
 	PageDto<DeliverySummaryDto> findAvailable(UUID userId, int page, int size);

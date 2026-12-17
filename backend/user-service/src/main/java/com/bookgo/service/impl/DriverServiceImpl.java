@@ -1,11 +1,14 @@
 package com.bookgo.service.impl;
 
+import java.util.EnumSet;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 import com.bookgo.dto.AdminDriverDto;
 import com.bookgo.dto.DriverDto;
 import com.bookgo.dto.DriverEligibilityDto;
+import com.bookgo.dto.PageDto;
 import com.bookgo.dto.ReviewApplicationRequest;
 import com.bookgo.entity.ApplicationStatus;
 import com.bookgo.entity.Driver;
@@ -17,6 +20,7 @@ import com.bookgo.repository.DriverRepository;
 import com.bookgo.service.IDriverService;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -87,6 +91,15 @@ public class DriverServiceImpl implements IDriverService {
 			case REJECTED -> driver.reject(admin, request.rejectionReason());
 		}
 		return this.mapper.toAdminDto(driver);
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public PageDto<AdminDriverDto> searchApplications(UUID adminId, ApplicationStatus status, int page, int size) {
+		this.accounts.findActive(adminId);
+		Set<ApplicationStatus> statuses = (status == null) ? EnumSet.allOf(ApplicationStatus.class)
+				: EnumSet.of(status);
+		return PageDto.of(this.drivers.search(statuses, PageRequest.of(page, size)).map(this.mapper::toAdminDto));
 	}
 
 	@Override
