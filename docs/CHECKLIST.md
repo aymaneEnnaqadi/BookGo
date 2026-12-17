@@ -13,7 +13,7 @@ Chaque jalon livre une fonctionnalité complète, du backend à l'écran. On ter
 - [x] Jalon 4 — Emprunts
 - [x] Jalon 5 — Livreurs
 - [x] Jalon 6 — Demande de livraison et affectation
-- [ ] Jalon 7 — Collecte, remise et paiement
+- [x] Jalon 7 — Collecte, remise et paiement
 - [ ] Jalon 8 — Retour, annulation et signalement
 - [ ] Jalon 9 — Administration web
 - [ ] Jalon 10 — Recette finale
@@ -204,8 +204,8 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 - [x] M06 et M08 à jour après la remise
 
 **Vérification**
-- [ ] TEST-07 : codes faux et codes justes, à la collecte et à la remise (couvert par les tests du backend et du mobile ; reste à faire dans l'application avec le vrai backend)
-- [ ] TEST-08 : paiement simulé enregistré une seule fois (même remarque)
+- [x] TEST-07 : codes faux et codes justes, à la collecte et à la remise
+- [x] TEST-08 : paiement simulé enregistré une seule fois
 
 ## Jalon 8 — Retour, annulation et signalement
 
