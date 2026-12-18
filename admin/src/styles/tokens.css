@@ -1,0 +1,36 @@
+/* Generated from docs/design/bookgo-tokens.json by build_tokens.py. Do not edit. */
+:root {
+  --spacing-tight: 4px;
+  --spacing-icon: 8px;
+  --spacing-list: 12px;
+  --spacing-inset: 16px;
+  --spacing-section: 24px;
+  --spacing-group: 32px;
+  --radius-flat: 0px;
+  --radius-cover: 4px;
+  --radius-field: 8px;
+  --radius-card: 12px;
+  --radius-dialog: 16px;
+  --radius-sheet: 24px;
+  --elevation-card: 0;
+  --elevation-bar: 1;
+  --elevation-menu: 3;
+  --elevation-modal: 6;
+  --size-touch: 48px;
+  --font-role-headline: 600 calc(28px * var(--text-scale, 1))/calc(36px * var(--text-scale, 1)) 'Figtree', system-ui, sans-serif;
+  --font-role-title: 600 calc(20px * var(--text-scale, 1))/calc(28px * var(--text-scale, 1)) 'Figtree', system-ui, sans-serif;
+  --font-role-body: 400 calc(16px * var(--text-scale, 1))/calc(24px * var(--text-scale, 1)) 'Figtree', system-ui, sans-serif;
+  --font-role-supporting: 400 calc(14px * var(--text-scale, 1))/calc(20px * var(--text-scale, 1)) 'Figtree', system-ui, sans-serif;
+  --font-role-label: 500 calc(14px * var(--text-scale, 1))/calc(20px * var(--text-scale, 1)) 'Figtree', system-ui, sans-serif;
+  --color-action-primary-bg: #FFE58F;
+  --color-action-primary-fg: #252A34;
+  --color-bg-selected: #FFF4CC;
+  --color-bg-app: #FFFFFF;
+  --color-bg-surface: #F7F8FA;
+  --color-text-primary: #252A34;
+  --color-text-secondary: #626671;
+  --color-status-pending: #B45309;
+  --color-status-progress: #2563EB;
+  --color-status-success: #16A34A;
+  --color-status-error: #DC2626;
+}

@@ -41,11 +41,17 @@ Les versions des packages Flutter doivent être compatibles avec le SDK retenu e
 
 | Technologie | Version de référence | Utilisation |
 |---|---|---|
-| React | 19.3.0 | Interface web |
-| Node.js | 24 LTS | Environnement de développement |
-| npm | Version compatible avec Node.js 24 | Gestion des dépendances |
+| React et React DOM | 19.3.1 | Interface web |
+| React Router | 8.5.5 | Navigation entre les écrans A01 à A05 et la connexion |
+| SWR | 2.5.1 | Lecture des listes, avec cache et rechargement après une action |
+| TypeScript | 7.1.2 | Typage, vérifié par `npm run typecheck` |
+| Vite | 8.4.4 | Serveur de développement, proxy vers la Gateway, build |
+| Vitest | 5.1.2 | Tests |
+| Testing Library (React 16.3.3, user-event 14.6.15, jest-dom 8.0.0) et jsdom 31.3.0 | — | Tests des écrans, sans navigateur |
+| Node.js | 24 LTS (24.24.0, installé avec nvm) | Environnement de développement |
+| npm | 11.21.3 | Gestion des dépendances |
 
-Outils choisis au jalon 9 : Vite, TypeScript, React Router, SWR, Vitest et Testing Library. Leurs versions exactes sont ajoutées ici à la création du projet `admin/`. Node.js 24 est installé avec nvm.
+L'administration n'a pas d'autre dépendance : pas de bibliothèque de composants ni de CSS. Les styles reprennent les tokens du design (`docs/design/screens/_kit/tokens.css`, copié et vérifié par un test). La police d'icônes est réduite aux icônes utilisées par `admin/scripts/subset-icons.py` (fontTools).
 
 Les dépendances JavaScript sont verrouillées dans package-lock.json.
 

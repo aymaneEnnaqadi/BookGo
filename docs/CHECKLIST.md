@@ -15,7 +15,7 @@ Chaque jalon livre une fonctionnalité complète, du backend à l'écran. On ter
 - [x] Jalon 6 — Demande de livraison et affectation
 - [x] Jalon 7 — Collecte, remise et paiement
 - [x] Jalon 8 — Retour, annulation et signalement
-- [ ] Jalon 9 — Administration web
+- [x] Jalon 9 — Administration web
 - [ ] Jalon 10 — Recette finale
 
 ## Règles
@@ -236,25 +236,25 @@ Ces choix ne bloquent pas le jalon 0. Chacun a sa case au début du jalon indiqu
 - [x] Décision prise : outils React — Vite, TypeScript, React Router, SWR, CSS avec les variables des tokens, Vitest et Testing Library ; Node.js 24 installé avec nvm (24.24.0). Le skill `vercel-react-best-practices` guide le code. Les versions exactes s'ajoutent à `TECH-STACK.md` à la création du projet
 - [x] Décision prise : un compte ADMIN ne peut pas être suspendu (409 `INVALID_ACCOUNT_STATE`) ; un signalement reçoit une seule réponse (409 `INVALID_INCIDENT_STATE`) ; A03 montre les emprunts et les livraisons, sans la liste des livres
 - [x] Décision prise : en développement, Vite renvoie `/api` vers la Gateway (port 8080), donc le CORS ne change pas ; le jeton est gardé dans `sessionStorage`
-- [ ] Maquettes A01 à A05 validées par l'équipe — faites (`design/admin/A01-A05.html`, 21 états à 1 280 px), en attente de validation
+- [x] Maquettes A01 à A05 validées par l'équipe (`design/admin/A01-A05.html`, 21 états à 1 280 px)
 
 **Backend**
 - [x] Listes d'administration : comptes, candidatures, emprunts, livraisons, signalements
 - [x] Suspension d'un compte et traitement d'un signalement
 
 **Web**
-- [ ] Projet React créé, avec `package-lock.json`, tests et règles de design
-- [ ] Connexion réservée au rôle ADMIN
-- [ ] A01 — Utilisateurs
-- [ ] A02 — Livreurs
-- [ ] A03 — Supervision, sans aucun code de vérification
-- [ ] A04 — Tarification
-- [ ] A05 — Signalements
+- [x] Projet React créé, avec `package-lock.json`, tests et règles de design (tokens identiques à ceux des maquettes et aucune couleur hors tokens, vérifiés par un test)
+- [x] Connexion réservée au rôle ADMIN
+- [x] A01 — Utilisateurs
+- [x] A02 — Livreurs
+- [x] A03 — Supervision, sans aucun code de vérification
+- [x] A04 — Tarification
+- [x] A05 — Signalements
 
 **Vérification**
-- [ ] TEST-11 : un membre signale un problème, l'administrateur le traite
-- [ ] Un nouveau prix minimum ne change pas les missions existantes
-- [ ] Chaque écran a été regardé dans le navigateur, avec les états chargement, vide et erreur
+- [x] TEST-11 : un membre signale un problème, l'administrateur le traite ; l'auteur lit la réponse, et une deuxième réponse est refusée
+- [x] Un nouveau prix minimum ne change pas les missions existantes
+- [x] Chaque écran a été regardé dans le navigateur, avec les états chargement, vide et erreur ; le chargement et l'erreur sont provoqués en retenant ou en refusant les requêtes dans Chrome
 
 ## Jalon 10 — Recette finale
 
